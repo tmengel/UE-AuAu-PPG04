@@ -1,0 +1,2 @@
+product of merge.sh knee, 2026-12-18 17:19:51 on sphnxuser07, ana.589, jstgtf03 install_v4_ana589
+inputs /sphenix/user/tmengel/UE-AuAu-PPG04/final_result/calib/oo/knee.files (180 job outputs of /sphenix/user/tmengel/UE-AuAu-PPG04/final_result/condor/lists/oo_payload.list)

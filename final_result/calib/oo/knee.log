@@ -1,0 +1,3 @@
+
+Processing /sphenix/user/tmengel/jstgtf03/calibrations/campaign_v4set/batches/frozen_v5/macros/make_mean_knee_table.C("/sphenix/tg/tg01/jets/tmengel/ppg04/oo/payload_v001/sums/knee_all.root","/sphenix/user/tmengel/UE-AuAu-PPG04/final_result/calib/oo/knee.txt",3.26)...
+make_mean_knee_table - 3 runs, 0 with too few events (knee -1) -> /sphenix/user/tmengel/UE-AuAu-PPG04/final_result/calib/oo/knee.txt

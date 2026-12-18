@@ -1,0 +1,5 @@
+# MBD charge reference (3.26 x mean minimum-bias charge) and main-bunch t0 centre per run (/sphenix/tg/tg01/jets/tmengel/ppg04/oo/payload_v001/sums/knee_all.root)
+# run knee knee_err sigma chi2ndf status events t0 t0_rms
+82546 167.62 0.0700989 0 0 0 3.19686e+06 -0.0145262 0.786991
+82548 167.342 0.0688592 0 0 0 3.30548e+06 0.00473841 0.799031
+82571 167.373 0.0702367 0 0 0 3.17683e+06 -0.0126664 0.806102
