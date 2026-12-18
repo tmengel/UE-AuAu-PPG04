@@ -1,0 +1,16 @@
+# PPG-04 overlay, step 1 (prep). Submit from the project directory (mkdir condor/logs/<tag> first):
+#   condor_submit condor/overlay/prep.job joblist=<abs list> njobs=<lines> outdir=<abs dir> species=auau tag=<name>
+# O+O Run 2025 raw DSTs (prep_oo.job; prep.job is the Au+Au version).
+Universe        = vanilla
+initialDir      = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable      = condor/overlay/prep.sh
+Arguments       = "$(joblist) $(Process) $(outdir) $(species)"
+environment     = "PPG04_ANA=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result PPG04_INSTALL=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result/install/ppg04_v3 PPG04_RAW_PATTERN=/sphenix/lustre01/sphnxpro/production/run3oo/physics/pro002_pcdb003_v001/DST_TRIGGERED_EVENT_SEB/run_00082500_00082600/DST_TRIGGERED_EVENT_SEB_run3oo_pro002_pcdb003_v001-RUN8-SEG5.root PPG04_RAW_STREAMS='seb00 seb01 seb02 seb03 seb04 seb05 seb06 seb07 seb08 seb09 seb10 seb11 seb12 seb13 seb14 seb15 seb16 seb17 seb18 seb20'"
+request_memory  = 4GB
+request_disk    = 6GB
+PeriodicHold    = (NumJobStarts>=1 && JobStatus == 1)
+batch_name      = ppg04_$(tag)
+Output          = condor/logs/$(tag)/job_$(Process).out
+Error           = condor/logs/$(tag)/job_$(Process).err
+Log             = /tmp/condorjob-tmengel.log
+Queue $(njobs)
