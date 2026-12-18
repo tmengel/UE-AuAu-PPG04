@@ -1,0 +1,3 @@
+# O+O simulation payloads (HIJING O+O run 35, MDC2): the v4 set "oomb" of jstgtf03 (derived on MB HIJING without pileup).
+# variant smap ue status
+unscaled /sphenix/user/tmengel/jstgtf03/calibrations/rho_ue_cdb_v4/JET_RHO_TOWER_SHAPE/jet_rho_tower_shape_oo_mb_hijing35_unscaled_v4_000035_000035.root /sphenix/user/tmengel/jstgtf03/calibrations/rho_ue_cdb_v4/JET_RHO_UE_CALIB/jet_rho_ue_calib_oo_mb_hijing35_unscaled_v4_000035_000035.root ready
