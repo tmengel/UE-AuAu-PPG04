@@ -1,0 +1,7 @@
+build/
+install/
+condor/logs/
+*.root
+conf_note/
+note/
+paper/
