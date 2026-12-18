@@ -1,6 +1,8 @@
 #include "PPG04Treev1.h"
 
+#include <fun4all/Fun4AllInputManager.h>
 #include <fun4all/Fun4AllReturnCodes.h>
+#include <fun4all/Fun4AllServer.h>
 #include <fun4all/PHTFileServer.h>
 
 #include <phool/PHCompositeNode.h>
@@ -37,6 +39,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <exception>
 #include <iostream>
 
 namespace
@@ -151,6 +154,8 @@ int PPG04Treev1::Init( PHCompositeNode * /*topNode*/ )
         m_tree -> Branch( "sim_b", &m_sim_b, "sim_b/F" );
         m_tree -> Branch( "sim_npart", &m_sim_npart, "sim_npart/I" );
         m_tree -> Branch( "sim_ncoll", &m_sim_ncoll, "sim_ncoll/I" );
+        m_tree -> Branch( "sim_segment", &m_sim_segment, "sim_segment/I" );
+        m_tree -> Branch( "sim_half", &m_sim_half, "sim_half/I" );
     }
     if ( !m_gl1_node.empty() )
     {
@@ -407,7 +412,8 @@ int PPG04Treev1::fill_event( PHCompositeNode * topNode )
     auto * vertices = findNode::getClass< GlobalVertexMap >( topNode, "GlobalVertexMap" );
     auto * mbd = findNode::getClass< MbdOut >( topNode, "MbdOut" );
     auto * pmts = findNode::getClass< MbdPmtContainer >( topNode, "MbdPmtContainer" );
-    if ( !header || !vertices || !mbd || !pmts )
+    // the simulation DSTs carry MbdOut only: the PMT branches then stay at their defaults
+    if ( !header || !vertices || !mbd || ( !pmts && !m_is_sim ) )
     {
         std::cout << "PPG04Treev1::process_event - missing EventHeader, GlobalVertexMap, MbdOut or MbdPmtContainer. Abort." << std::endl;
         return Fun4AllReturnCodes::ABORTRUN;
@@ -420,6 +426,39 @@ int PPG04Treev1::fill_event( PHCompositeNode * topNode )
         m_sim_b = header -> get_ImpactParameter();
         m_sim_npart = header -> get_npart();
         m_sim_ncoll = header -> get_ncoll();
+        if ( !m_sim_input_manager.empty() )
+        {
+            auto * input = Fun4AllServer::instance() -> getInputManager( m_sim_input_manager );
+            const std::string file = input ? input -> FileName() : "";
+            if ( file != m_sim_file )
+            {
+                // "...-<segment>-<half>.root"
+                m_sim_file = file;
+                m_sim_segment = -1;
+                m_sim_half = -1;
+                const auto dot = file.rfind( ".root" );
+                const auto dash2 = file.rfind( '-', dot );
+                const auto dash1 = ( dash2 == std::string::npos || dash2 == 0 ) ? std::string::npos : file.rfind( '-', dash2 - 1 );
+                if ( dot != std::string::npos && dash1 != std::string::npos )
+                {
+                    try
+                    {
+                        m_sim_segment = std::stoi( file.substr( dash1 + 1, dash2 - dash1 - 1 ) );
+                        m_sim_half = std::stoi( file.substr( dash2 + 1, dot - dash2 - 1 ) );
+                    }
+                    catch ( const std::exception & )
+                    {
+                        m_sim_segment = -1;
+                        m_sim_half = -1;
+                    }
+                }
+            }
+            if ( m_sim_segment < 0 || m_sim_half < 0 )
+            {
+                std::cout << "PPG04Treev1::process_event - no segment and half in input file \"" << file << "\". Abort." << std::endl;
+                return Fun4AllReturnCodes::ABORTRUN;
+            }
+        }
     }
 
     // MBD vertex, the one the jet reconstruction uses
@@ -456,7 +495,7 @@ int PPG04Treev1::fill_event( PHCompositeNode * topNode )
         m_mbd_npmt[ a ] = mbd -> get_npmt( a );
     }
     m_mbd_t0 = mbd -> get_t0();
-    for ( int i = 0; i < pmts -> get_npmt() && i < k_npmt; ++i )
+    for ( int i = 0; pmts && i < pmts -> get_npmt() && i < k_npmt; ++i )
     {
         auto * hit = pmts -> get_pmt( i );
         if ( !hit )
@@ -558,7 +597,9 @@ int PPG04Treev1::fill_towers( PHCompositeNode * topNode )
 void PPG04Treev1::fill_cones()
 {
     // independent of the job splitting: seeded from the event itself
-    const unsigned int seed = ( static_cast< unsigned int >( m_run ) * 1000003U + static_cast< unsigned int >( m_evtseq ) + m_seed_offset * 7919U ) ^ 0x9e3779b9U;
+    // simulation: run and event sequence repeat from file to file, the file key makes the seed unique
+    const unsigned int file_key = ( m_sim_segment >= 0 ) ? static_cast< unsigned int >( 2 * m_sim_segment + m_sim_half + 1 ) * 2654435761U : 0U;
+    const unsigned int seed = ( static_cast< unsigned int >( m_run ) * 1000003U + static_cast< unsigned int >( m_evtseq ) + m_seed_offset * 7919U + file_key ) ^ 0x9e3779b9U;
     TRandom3 rng( seed == 0 ? 1 : seed );
     m_rc_u = rng.Uniform( 0.0, 1.0 );
     m_rc_phi = rng.Uniform( -M_PI, M_PI );

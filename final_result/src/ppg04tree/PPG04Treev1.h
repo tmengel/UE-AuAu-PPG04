@@ -69,6 +69,9 @@ class PPG04Treev1 : public SubsysReco
     void set_save_towers( const bool val ) { m_save_towers = val; }
     void set_is_sim( const bool val ) { m_is_sim = val; }
     void set_minbias_node( const std::string & name ) { m_minbias_node = name; }
+    // simulation: the segment and half of the input file ("...-<segment>-<half>.root") of this input manager go
+    // into sim_segment and sim_half (event key of the truth trees) and into the random-cone seed
+    void set_sim_input_manager( const std::string & name ) { m_sim_input_manager = name; }
     void set_gl1_node( const std::string & name ) { m_gl1_node = name; }
     void set_eventplane_node( const std::string & name ) { m_eventplane_node = name; }
 
@@ -142,6 +145,8 @@ class PPG04Treev1 : public SubsysReco
     bool m_is_sim { false };
     bool m_have_geometry { false };
     std::string m_minbias_node { "MinimumBiasInfo" };
+    std::string m_sim_input_manager { "" };
+    std::string m_sim_file { "" };
     std::string m_gl1_node { "14001" };
     std::string m_eventplane_node { "EventplaneinfoMap" };
 
@@ -180,6 +185,8 @@ class PPG04Treev1 : public SubsysReco
     float m_sim_b { -999.0 };
     int m_sim_npart { -999 };
     int m_sim_ncoll { -999 };
+    int m_sim_segment { -1 };
+    int m_sim_half { -1 };
 
     // event planes: [ sEPD S, N, NS ][ order 2, 3 ]
     float m_ep_psi[ 3 ][ 2 ] {};

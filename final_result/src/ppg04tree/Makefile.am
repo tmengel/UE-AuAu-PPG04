@@ -14,12 +14,14 @@ AM_LDFLAGS = \
   -L$(ROOTSYS)/lib
 
 pkginclude_HEADERS = \
+  PPG04HijingMixv1.h \
   PPG04Treev1.h
 
 lib_LTLIBRARIES = \
   libppg04tree.la
 
 libppg04tree_la_SOURCES = \
+  PPG04HijingMixv1.cc \
   PPG04Treev1.cc
 
 libppg04tree_la_LIBADD = \

@@ -1,0 +1,15 @@
+# PPG-04 simulation trees. Submit from the project directory:
+#   condor_submit condor/sim/tree_sim.job joblist=<abs list> njobs=<lines> outdir=<abs dir> mode=<embed|hijing> variant=<unscaled|scaled> tag=<name>
+# PPG04_INSTALL: the build of src/ppg04tree with the simulation additions (install/ppg04 stays as the data jobs loaded it).
+Universe        = vanilla
+initialDir      = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable      = condor/sim/tree_sim.sh
+Arguments       = "$(joblist) $(Process) $(outdir) $(mode) $(variant)"
+environment     = "PPG04_ANA=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result PPG04_INSTALL=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result/install/ppg04_v2"
+request_memory  = 2GB
+PeriodicHold    = (NumJobStarts>=1 && JobStatus == 1)
+batch_name      = ppg04_$(tag)
+Output          = condor/logs/$(tag)/job_$(Process).out
+Error           = condor/logs/$(tag)/job_$(Process).err
+Log             = /tmp/condorjob-tmengel.log
+Queue $(njobs)
