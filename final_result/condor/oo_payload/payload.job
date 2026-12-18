@@ -1,0 +1,16 @@
+# PPG-04 final: O+O rho payloads (knee, s-map, UE) on ana588_pcdb004 / calo004. One job per line
+# "run segment list skip nevents" of $(joblist). The job is the frozen wrapper and drivers of the jstgtf03 v4
+# payload set (candidate 6, install_v4_ana589), unchanged; only inputs, options and output places are ours.
+#   mkdir -p condor/logs/<tag> <marks>; condor_submit condor/oo_payload/payload.job step=<knee|smap|ue2> \
+#       joblist=<abs> outdir=<abs tg01 dir> marks=<abs> tag=<name> opts="<key=value ...>"
+Universe       = vanilla
+initialDir     = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable     = /sphenix/user/tmengel/jstgtf03/calibrations/campaign_v4set/batches/frozen_v5/v4set_job.sh
+request_memory = 2GB
+batch_name     = ppg04_$(tag)
+Output         = condor/logs/$(tag)/$(run)_$(seg).out
+Error          = condor/logs/$(tag)/$(run)_$(seg).err
+Log            = /tmp/condorjob-tmengel.log
+PeriodicHold   = (NumJobStarts >= 1 && JobStatus == 1)
+Arguments      = "step=$(step) list=$(list) marker=$(marks)/$(step)_$(run)_$(seg) rootout=$(outdir)/$(step)_$(run)_$(seg).root cluster=$(ClusterId) process=$(ProcId) skip=$(skip) nevents=$(nev) kind=data cdbtag=calo004 dataset=run3oo_ppg04 species=oo zdc=dst tag=ana588_pcdb004_v001 tdc=auto bunch=auto $(opts)"
+Queue run, seg, list, skip, nev from $(joblist)
