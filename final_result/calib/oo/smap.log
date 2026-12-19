@@ -1,0 +1,24 @@
+
+Info in <TUnixSystem::ACLiC>: creating shared library /tmp/claude-100884/-gpfs-mnt-gpfs02-sphenix-user-tmengel-UE-AuAu-PPG04-final-result/8c225214-f04e-53a4-9dfc-1f4873c67721/scratchpad/per_BrNsVU/./make_smap_period_C.so
+RhoUECalibPayload::MakeTowerShapePayload - CEMC: 1049136 of 1351680 (class, tower) cells s = 1, 593 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - HCALIN: 1052160 of 1351680 (class, tower) cells s = 1, 583 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - HCALOUT: 1061943 of 1351680 (class, tower) cells s = 1, 602 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - /sphenix/tg/tg01/jets/tmengel/ppg04/oo/payload_v001/smap_period/payloads/smap_payload_82546_a.root
+RhoUECalibPayload::MakeTowerShapePayload - CEMC: 7960 of 61440 (class, tower) cells s = 1, 5 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - HCALIN: 12480 of 61440 (class, tower) cells s = 1, 6 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - HCALOUT: 30780 of 61440 (class, tower) cells s = 1, 20 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - /sphenix/tg/tg01/jets/tmengel/ppg04/oo/payload_v001/smap_period/payloads/smap_payload_82546_b.root
+RhoUECalibPayload::MakeTowerShapePayload - CEMC: 6272 of 30720 (class, tower) cells s = 1, 4 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - HCALIN: 4800 of 30720 (class, tower) cells s = 1, 2 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - HCALOUT: 7725 of 30720 (class, tower) cells s = 1, 5 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - /sphenix/tg/tg01/jets/tmengel/ppg04/oo/payload_v001/smap_period/payloads/smap_payload_82546_c.root
+RhoUECalibPayload::MakeTowerShapePayload - CEMC: 60296 of 135168 (class, tower) cells s = 1, 39 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - HCALIN: 79008 of 135168 (class, tower) cells s = 1, 49 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - HCALOUT: 89178 of 135168 (class, tower) cells s = 1, 58 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - /sphenix/tg/tg01/jets/tmengel/ppg04/oo/payload_v001/smap_period/payloads/smap_payload_82546_d.root
+RhoUECalibPayload::MakeTowerShapePayload - CEMC: 195656 of 307200 (class, tower) cells s = 1, 127 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - HCALIN: 203520 of 307200 (class, tower) cells s = 1, 128 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - HCALOUT: 239748 of 307200 (class, tower) cells s = 1, 156 classes set to s = 1 (halves differ by > 0.25)
+RhoUECalibPayload::MakeTowerShapePayload - /sphenix/tg/tg01/jets/tmengel/ppg04/oo/payload_v001/smap_period/payloads/smap_payload_82546_e.root
+make_smap_period: run 82546 done (180 files, 9679184 events)
+make_smap_period: 1 runs -> /sphenix/tg/tg01/jets/tmengel/ppg04/oo/payload_v001/smap_period/tables/fallback_82546.txt

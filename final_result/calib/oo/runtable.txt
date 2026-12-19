@@ -1,0 +1,4 @@
+# run smap_payload ue_payload knee_file(CDBTTree, not used: x) status ; O+O payloads re-derived on ana588_pcdb004_v001 / calo004 with ana.589 (merge.sh, *.PROVENANCE.txt); s-map binning b, IHCal fall-back 6.5 % (NOT_MET)
+82546 /sphenix/user/tmengel/UE-AuAu-PPG04/final_result/calib/oo/smap_payload.root /sphenix/user/tmengel/UE-AuAu-PPG04/final_result/calib/oo/rho_ue_payload_2pass.root x ready
+82548 /sphenix/user/tmengel/UE-AuAu-PPG04/final_result/calib/oo/smap_payload.root /sphenix/user/tmengel/UE-AuAu-PPG04/final_result/calib/oo/rho_ue_payload_2pass.root x ready
+82571 /sphenix/user/tmengel/UE-AuAu-PPG04/final_result/calib/oo/smap_payload.root /sphenix/user/tmengel/UE-AuAu-PPG04/final_result/calib/oo/rho_ue_payload_2pass.root x ready
