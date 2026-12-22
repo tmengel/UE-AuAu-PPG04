@@ -19,9 +19,9 @@ reuse of the preliminary analysis code.
 - Job lists: `condor/lists/`. Payloads: `calib/<species>/runtable.txt` and `knee.txt`.
 
 ## Layout
-- `src/` modules (PPG04Treev1, PPG04SyncCopyv1), `macros/fun4all/{data,sim,overlay}`, `macros/checks`.
+- `src/ppg04tree` modules (PPG04Treev1, PPG04SyncCopyv1), `macros/fun4all/{common,data,sim,overlay}`, `macros/checks`.
 - `condor/{data,sim,overlay,oo_payload}`: one wrapper + .job per pass; `condor/logs/<tag>/`.
-- `calib/{auau,oo,sim}`: payloads and run tables. `install/ppg04` (data), `ppg04_v2` (Au+Au sim), `ppg04_v3` (overlay, O+O sim).
+- `calib/{auau,oo,sim,oo_sim}`: payloads and run tables. `install/ppg04` (data), `ppg04_v2` (Au+Au sim), `ppg04_v3` (overlay, O+O sim).
 
 ## Build and run
 - `source setup.sh` first, always (a bare shell gets release new, not ana.589). `PPG04_INSTALL` selects the install.
