@@ -1,10 +1,24 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-22 (17:40)_
+_Last updated: 2026-12-22 (19:00)_
 
 ## Current focus
-TTree productions for the random-cone and calorimeter-window analyses (Au+Au Run 2024, O+O Run 2025) are
-complete and verified. Next is the analysis on these trees. Decisions and build notes: `CLAUDE.md`.
+Analysis on the finished trees: histogram macro and plotting macros for random cones and calorimeter windows are
+written and tested on 6000-event samples. The full histogram pass (517 condor jobs) waits for Tanner's approval.
+
+## Analysis chain (2026-12-22, tested on dev samples only)
+- `macros/analysis/PPG04Hists.C` (compiled, 18 ms/event): one tree file or a list -> histograms in `z60`, `z10`,
+  centrality in 1 % bins. Cones `h2_rc_<set>_r0X` (sets raw, rho, sub1, mult = raw - sum_L rho_L N_L; Au+Au also
+  rhonf, sub1fl), shuffled cones `h2_rcshuf`, cones without masked towers `h2_rcclean`; tower moments `p_tow`;
+  windows `h2_winsig`, `p_winsig`, `h2_windet` (1x1 to 12x12 and matched 3x4, 5x6, 7x8, 9x10, 11x12); jets; event QA.
+- Condor: `condor/hists/hists.sh` + `hists.job`, 16 lists `condor/lists/hists_*.list` (517 jobs, <= 15 min each,
+  about 130 CPU-h). One job tested locally (O+O sim hijing line 0, 200 events, OK line). NOT submitted.
+  Planned output: /sphenix/tg/tg01/jets/tmengel/ppg04/<species>/hists_v001/<block>/, then hadd per block.
+- Plot macros (`macros/plotting/`, PDFs in `plots/{rc,window,validation}/`, untracked): `plot_rc_width.C` (sigma
+  against centrality with shuffled cones and predictions), `plot_rc_dist.C` (distributions + Gamma fits),
+  `plot_window_scaling.C` (power-law k), `plot_validation.C` (overlays of blocks: zvtx, centrality, MBD charge,
+  rho, calo sum E_T, jets). All rendered and looked at on the dev samples.
+- Stored cone sums agree with sums recomputed from the tower maps to 1e-6 GeV in all six block types.
 
 ## State: production complete (2026-12-22), nothing running
 All under /sphenix/tg/tg01/jets/tmengel/ppg04/ (README.md there has the same table). Every job has its "OK" line
@@ -17,15 +31,17 @@ All under /sphenix/tg/tg01/jets/tmengel/ppg04/ (README.md there has the same tab
 | O+O data | oo/data_v001 | 90 | 9.00M read, 4.84M selected | 233 GB |
 | O+O sim hijing / Jet12 / Jet20 / Jet30 | oo/sim_v001/<sample> | 100 + 3 x 50 | 500k + 3 x 250k | 60 GB |
 | O+O overlay trees Jet10 / Jet20 / Jet30 | oo/overlay_v001/trees/<sample> | 3 x 39 | 1.56M per sample | 230 GB |
-Intermediate: overlay prep (389 + 362 GB) and embed DSTs (O+O 624 GB) in <species>/overlay_v001/{prep,embed}.
+Intermediate: overlay prep (389 + 362 GB) and embed DSTs (O+O 624 GB) in <species>/overlay_v001/{prep,embed}: kept for now
+(Tanner, 2026-12-22).
 Content check (first 20k entries) of one tree per block for data and overlay, both species: vertex, centrality,
 MBD charge, bunch class and rho / iterative jets at R = 0.2 to 0.6 filled and sensible. Simulation trees were
 checked at submission (2026-12-18) only by job counts and the local tests.
 
 ## Next steps
-1. Analysis macros on the trees: random cones and calo windows (delta pT widths, predicted sigma, gamma fits).
-2. Fuller validation plots per block (centrality, zvtx, rho, jet spectra; data against overlay and simulation).
-3. Decide whether the prep and embed DSTs (about 1.4 TB plus the Au+Au embed) are kept after validation.
+1. After approval: submit the histogram pass, check OK lines, hadd per block, update the tg01 README.
+2. Rerun all plot macros on the full statistics for R = 0.2 to 0.6; copy the curated ones to `plots/final/`.
+3. Add the flow terms (v2, v3 from `p_v2_cent` / event plane) to the predicted sigma; cross-section weights for
+   combining the simulation Jet samples; embedded-probe delta pT from the overlay (not in this pass).
 
 ## Facts found during production
 - O+O knees (3.26 x mean MB charge): 82546 167.62, 82548 167.34, 82571 167.37 (old pro001 values 165.1-165.6).
@@ -44,7 +60,28 @@ checked at submission (2026-12-18) only by job counts and the local tests.
   Retry lists (same seeds) for lines without output: overlay_{auau,oo}_embed_retry1.list; nothing was overwritten.
 
 ## Open questions (need Tanner)
-1. Keep or remove the overlay prep / embed DSTs once the overlay trees are validated?
+1. Approve the 517-job histogram pass (above).
+2. Predicted sigma: geometric cones have fixed N, so the uncorrelated limit is sqrt( sum_L N_L sigma_L^2 )
+   (shuffled cones agree with it); the preliminary form sqrt( N ( sigma^2 + mu^2 ) ) on raw towers overshoots in
+   central Au+Au. Which one is quoted as "the prediction" in the final result (both are histogrammed)?
+3. Masked towers: 8 always-dead towers plus the z-dependent eta range put >= 1 masked tower in 62 % of R = 0.4
+   cones in Au+Au data (10 % at R = 0.2, 77 % at R = 0.6). Default now: keep all cones, sum over good towers,
+   `h2_rcclean` as the cross-check. OK, or require clean cones / correct for the missing area?
+4. Overlay: rho and calorimeter sum E_T sit above data (O+O Jet10: rho_EM about +0.006 GeV/tower at all
+   centralities, OHCal sum E_T about +6 GeV). Expected from the embedded PYTHIA event, but it means the rho
+   estimate moves with the jet; to be quantified on full statistics (jet contribution against possible noise
+   double counting).
 
-## Key results
-None yet (productions only).
+## Key results (dev samples, 6000 events per species: indicative only)
+- R = 0.4 sigma( delta E_T ) [GeV], 0-10 % to 70-80 %, |z| < 60 cm (`plot_rc_width.C`):
+  Au+Au iterative 5.17, 4.42, 3.63, 3.07, 2.26, 1.90, 1.38, 1.09; tower rho 5.23 ... 1.16; multiplicity 5.71 ... 1.16;
+  shuffled 3.80, 3.37, 2.74, 2.28, 1.81, 1.42, 1.17, 0.99; fixed-N prediction 3.87 ... 0.98; Poisson form 7.07 ... 1.00.
+  O+O iterative 1.39, 1.29, 1.20, 1.07, 1.02, 0.96, 0.89, 0.92; shuffled 1.16 ... 0.79.
+  Central Au+Au cones are 1.36 times the uncorrelated limit; O+O 1.2.
+- Window scaling k (iterative set, `plot_window_scaling.C`): Au+Au 0.554 (0-10 %), 0.562, 0.545, 0.520 (60-70 %);
+  raw set about 0.015 higher; O+O 0.51 to 0.52.
+- Gamma fits (`plot_rc_dist.C`): sqrt(p)/b reproduces sigma; p not constrained with 600 cones per class.
+- Validation (dev): Au+Au simulation has lower MBD charge (factor about 1.7), about 10 % lower rho_EM at fixed
+  centrality and about 30 % lower OHCal sum E_T in central events than data. Data centrality 0-5 % and 90-95 %
+  bins look low (2 to 3 sigma on the dev sample): recheck on full statistics.
+- About 6 % of Au+Au simulation events and 3 % of O+O simulation events have no centrality and are skipped.

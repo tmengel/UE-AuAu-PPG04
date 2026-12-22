@@ -22,3 +22,14 @@
 - Problems: O+O pedestal DSTs carry a RunHeader (embed v2 strips it); GPFS outage 2026-12-19 killed running embed
   jobs and held 7551 (retried only lines without output, same seeds); a few Au+Au Jet30 embed jobs took 15 h.
 - Left open: analysis macros, fuller validation plots, whether to keep the prep / embed DSTs.
+
+## 2026-12-22: analysis histogram macro, condor pass prepared, first plots
+- `macros/analysis/PPG04Hists.C` (cones, shuffled cones, tower moments, windows, jets, QA), plot macros
+  `macros/plotting/plot_{rc_width,rc_dist,window_scaling,validation}.C`, condor wrapper `condor/hists/` and 16 job
+  lists (517 jobs). Tested on 6000-event dev samples of Au+Au and O+O data and 1500 events of each other block type;
+  one wrapper job tested locally. Histogram pass not submitted (needs approval).
+- Decision (Tanner): overlay prep and embed DSTs are kept for now.
+- Choice made, to be confirmed: cones containing masked towers are kept (sum over good towers), clean cones as
+  cross-check; 62 % of R = 0.4 cones in Au+Au data touch a masked tower.
+- Finding: shuffled cones match sqrt( sum_L N_L sigma_L^2 ); the preliminary Poisson form overshoots in central Au+Au.
+- Open: which prediction to quote, flow terms, overlay rho shift from the embedded jet, simulation / data scale differences.
