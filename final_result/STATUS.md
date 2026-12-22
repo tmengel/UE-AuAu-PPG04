@@ -21,11 +21,11 @@ analyses, Au+Au Run 2024 and O+O Run 2025. Condor plan approved by Tanner 2026-1
 |---|---|---|---|
 | A1 Au+Au data trees | 669124 | 76 | done, 76 OK, 7.52M events read, 3.36M selected, 280 GB |
 | A2 Au+Au sim hijing / Jet10 / Jet30 | 669125-7 | 3 x 380 | done, 380 OK each, 5.69M events read, 506 GB |
-| A2 Au+Au sim Jet20 | 669215 | 380 | submitted 2026-12-22 (tag sim_auau_Jet20_v001, 20-event local test passed) |
+| A2 Au+Au sim Jet20 | 669215 | 380 | done, 380 OK |
 | A3 Au+Au overlay prep | 669128 | 304 | done, 304 OK, 1.70M selected events, 389 GB |
-| A3 Au+Au overlay embed | 669138, retry 669189 | 9120 | Jet10 3040/3040, Jet20 3040/3040, Jet30 3029/3040 (11 slow retry jobs still running) |
+| A3 Au+Au overlay embed | 669138, retry 669189 | 9120 | done, 3040/3040 per sample |
 | A3 Au+Au overlay trees Jet10 / Jet20 | 669214 | 152 | running since 2026-12-22 (tag overlay_auau_tree_v001) |
-| A3 Au+Au overlay trees Jet30 | - | 76 | NOT SUBMITTED: needs the last 11 embed DSTs |
+| A3 Au+Au overlay trees Jet30 | 669216 | 76 | submitted 2026-12-22 13:25 (tag overlay_auau_tree_jet30_v001) |
 | B1 O+O knee / s-map / UE 2 pass | 669129, 669135, 669145 | 3 x 180 | done, merged: calib/oo/{knee.txt, smap_payload.root, rho_ue_payload_2pass.root, runtable.txt} |
 | B2 O+O data trees | 669159 | 90 | done, 90 OK, 9.00M events read, 4.84M selected, 233 GB |
 | B3 O+O overlay prep | 669136 | 312 | done, 312 OK, 2.10M selected events, 362 GB |
