@@ -13,6 +13,7 @@ analyses, Au+Au Run 2024 and O+O Run 2025. Condor plan approved by Tanner 2026-1
 - O+O: rho payloads re-derived on ana588/calo004; calo004 centrality approved, MBD charge and bunch stored for rebinning.
 - Runs: Au+Au 54911, 54912, 54913. O+O 82546, 82548, 82571.
 - Vertex |z| < 60 cm in the trees, eta acceptance moves with z. Tower maps stored for all selected events.
+- 2026-12-22: Au+Au Jet20 simulation trees yes; no scaled-HIJING pass; O+O sim payloads from no-pileup HIJING accepted for the 220 kHz samples; branch Working pushed.
 - Outputs: /sphenix/tg/tg01/jets/tmengel/ppg04/ (README.md there).
 
 ## Production state (cluster, jobs, result) at 2026-12-22 12:30
@@ -20,6 +21,7 @@ analyses, Au+Au Run 2024 and O+O Run 2025. Condor plan approved by Tanner 2026-1
 |---|---|---|---|
 | A1 Au+Au data trees | 669124 | 76 | done, 76 OK, 7.52M events read, 3.36M selected, 280 GB |
 | A2 Au+Au sim hijing / Jet10 / Jet30 | 669125-7 | 3 x 380 | done, 380 OK each, 5.69M events read, 506 GB |
+| A2 Au+Au sim Jet20 | 669215 | 380 | submitted 2026-12-22 (tag sim_auau_Jet20_v001, 20-event local test passed) |
 | A3 Au+Au overlay prep | 669128 | 304 | done, 304 OK, 1.70M selected events, 389 GB |
 | A3 Au+Au overlay embed | 669138, retry 669189 | 9120 | Jet10 3040/3040, Jet20 3040/3040, Jet30 3029/3040 (11 slow retry jobs still running) |
 | A3 Au+Au overlay trees Jet10 / Jet20 | 669214 | 152 | running since 2026-12-22 (tag overlay_auau_tree_v001) |
@@ -38,7 +40,7 @@ Content check done for one data tree per species (54912 seg 9: 44.9k entries, 16
 ## Next steps
 1. When 669189 is empty: check Jet30 = 3040, make_tree_list.sh for Jet30 (76 lines x 40), submit with tree.job
    (outdir .../auau/overlay_v001/trees, new tag). Resubmit only failed lines if any of the 11 fail.
-2. When 669213 and 669214 are empty: OK counts (117, 152), resubmit failures only, content check of one overlay tree per species.
+2. When 669213, 669214 and 669215 are empty: OK counts (117, 152, 380), resubmit failures only, content check of one overlay tree per species.
 3. /checkpoint, tg01 README update.
 
 ## Facts found during production
@@ -60,10 +62,7 @@ Content check done for one data tree per species (54912 seg 9: 44.9k entries, 16
 - A few Au+Au Jet30 embed jobs need more than 14 h (normal: 5 to 6 h); they progress (checked with condor_ssh_to_job).
 
 ## Open questions (need Tanner)
-1. Au+Au Jet20 simulation trees (380 jobs, list ready) were not in the approved plan (Jet10/Jet30): run them?
-2. Scaled-HIJING variant of the Au+Au simulation trees as a second pass?
-3. O+O sim payloads from no-pileup HIJING applied to 220 kHz samples: accept, or re-derive on the pileup sample?
-4. Push of branch Working (commits are local only).
+None.
 
 ## Key results
 None yet (productions only).
