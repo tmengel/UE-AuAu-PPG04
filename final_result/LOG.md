@@ -8,3 +8,17 @@
 - Decisions made and the reason for each.
 - What was left open.
 -->
+
+## 2026-12-22: tree productions complete (data, simulation, overlay; Au+Au and O+O)
+- Wrote own tree code (PPG04Treev1, overlay prep / embed / tree chain, O+O payload derivation) and ran the
+  approved condor plan 2026-12-18 to 2026-12-22. Outputs and counts: /sphenix/tg/tg01/jets/tmengel/ppg04/README.md.
+  Au+Au: data 76 files (3.36M selected), sim 4 x 380 (1.90M each), overlay trees 3 x 76 (1.52M each).
+  O+O: data 90 files (4.84M selected), sim 100 + 3 x 50, overlay trees 3 x 39 (1.56M each). All jobs OK, 0 errors.
+- Clusters: data 669124, 669159; sim 669125-7, 669215 (Jet20), 669130-3; prep 669128, 669136; embed 669138, 669147,
+  retries 669189, 669190; overlay trees 669213, 669214, 669216; O+O payloads 669129, 669135, 669145.
+- Decisions (Tanner): rho (cand6 + v4) and iterative, R = 0.2 to 0.6; waveform overlay with ZS 60/30/15; Jet10/20/30
+  1.5M each; O+O payloads re-derived; 60 cm trees; noise mismatch as systematic; 2026-12-22: Au+Au Jet20 sim trees
+  added, no scaled-HIJING pass, O+O no-pileup sim payloads accepted, branch pushed.
+- Problems: O+O pedestal DSTs carry a RunHeader (embed v2 strips it); GPFS outage 2026-12-19 killed running embed
+  jobs and held 7551 (retried only lines without output, same seeds); a few Au+Au Jet30 embed jobs took 15 h.
+- Left open: analysis macros, fuller validation plots, whether to keep the prep / embed DSTs.
