@@ -1,14 +1,27 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-23 (simulation event weights written, waiting for submission)_
+_Last updated: 2026-12-23 (simulation weights derived, v3 pass waits for submission on sphnxuser01)_
 
 ## Current focus
+Simulation weights, state 2026-12-23 15:00: weight-input pass 343 / 343 OK (merged files in
+`<species>/winput_v001/merged/`), probe pass 237 / 237 OK (not merged yet). Weight files written:
+`calib/{sim,oo_sim}/weights_<sample>_v1.root` (min-bias target) and `weights_<sample>_jet_v1.root` (jet target, classes
+with < 500 target events get weight 0 = fall back to the min-bias weight). v3 simulation histogram pass (177 jobs,
+`condor/hists/submit_v3_sim.sh`) handed to the wsl2-user session: it submits on sphnxuser01 after Tanner's go there.
+Weight results: Au+Au HIJING sum E'_T is 6 % (0-10 %) to 15-18 % (10-50 %) below data, 12 % above at 70-80 %; after the
+weight the mean and RMS agree to < 0.1 %; N_eff / N = 0.79, 0.49, 0.46, 0.49, 0.61, 0.77, 0.89, 0.85 (0-10 to 70-80 %),
+max w_x about 10 (10-40 %). O+O HIJING within 7 % of data, N_eff / N about 0.69. z cap of 3 touches < 0.05 % of events.
+Jet target (leading R = 0.4 rho jet above 20 GeV): 8057 Au+Au data events, usable only in 0-10 % (N_eff / N 0.66) and
+10-20 % (0.23); 436 events in 20-30 %; 7 events in O+O (no jet weight in O+O).
+O+O Jet12/20/30 trees have no HIJING-only towers: sum E'_T contains the PYTHIA event (mean 94 to 134 GeV against 70 in
+data, 0-10 %), the E'_T weight does not close (N_eff 1-25 %). These samples get the z weight only (x_rebin = 1200).
+Control figures: `plots/weights/sim_weights_{x,z}_<tag>_c<lo>_<hi>.pdf`, five copies and the two k plots in `plots/final/`.
 Simulation weights (Tanner, 2026-12-23): every simulation histogram is filled with w = w_z x w_x as in PPG-14: z-vertex
 ratio data / simulation per centrality class (cap 3), times a weight in sum E'_T of the HIJING-only towers within the
 class (bins with < 20 simulated events take the nearest used bin, mean 1 per class). Chain, tested locally only:
-`PPG04WeightInput.C` (`condor/weights/submit_winput_v001.sh`, 343 jobs, NOT submitted) -> hadd -> `PPG04Weights.C`
+`PPG04WeightInput.C` (`condor/weights/submit_winput_v001.sh`, done) -> hadd -> `PPG04Weights.C`
 (-> `calib/{sim,oo_sim}/weights_<sample>_v1.root`) -> `plot_sim_weights.C` (control figure) -> `PPG04Hists_v3.C`
-(`condor/hists/hists_v3.{sh,job}`, weights=<file>, output `hists_v003/sim_<sample>`, NOT submitted). v2 simulation
+(`condor/hists/hists_v3.{sh,job}`, weights=<file>, output `hists_v003/sim_<sample>`). v2 simulation
 blocks are superseded (one z weight per species, raw-tower E'_T at plot stage); v2 data and overlay blocks are complete
 (76, 3 x 38, 90, 3 x 20 OK). Target: min-bias data of the class by default; jet-like target (`h3_cent_z_xjet`, leading
 R = 0.4 rho jet above 20 GeV, jet E_T removed) is filled too.
@@ -23,8 +36,7 @@ Drafts live in the final Overleaf projects: `overleaf_final/note/main.tex` (20 p
 Compile with `TEXINPUTS=.:/sphenix/user/tmengel/jstgtf03/note/ananote/localtex//: BSTINPUTS=.:<same>:`.
 v2 histogram pass: 305 of 517 OK at 2026-12-23 11:05; the 185 idle jobs were moved to sphnxuser01 by Tanner (line lists in
 `condor/hists/move_v2/`, job file `hists_v2_lines.job`). Read other schedds with `condor_q -name sphnxuser01.sdcc.bnl.gov`.
-Probe pass (`condor/probe/`, 228 Au+Au + 9 O+O jobs, `submit_v001.sh`) is tested and waits for Tanner's go in the
-wsl2-user session. Do not edit `PPG04Hists_v2.C`, `condor/hists/hists_v2*`, `PPG04Probe.C`, `condor/probe/*` while jobs run.
+Do not edit `PPG04Hists_v2.C`, `condor/hists/hists_v2*`, `PPG04Probe.C`, `condor/probe/*` while jobs run.
 Rho-method systematics (R = 0.4, Au+Au 0-10 / 40-50 / 60-70 %): total 3.9 / 4.5 / 3.9 %; O+O 3.3 / 3.0 / 2.9 %.
 sigma (rho default) 0-10 %: Au+Au 2.35, 3.73, 5.17, 6.63, 8.08 GeV (R = 0.2 to 0.6); O+O 0.68, 1.06, 1.46, 1.85, 2.23.
 Window k (rho): Au+Au 0.550, 0.551, 0.539, 0.521; O+O 0.534 to 0.521.
