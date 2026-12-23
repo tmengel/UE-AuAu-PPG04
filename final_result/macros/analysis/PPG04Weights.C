@@ -38,7 +38,8 @@ int PPG04Weights( const std::string & data_file = "winput_data.root",
                   const int x_rebin             = 0,
                   const double z_cap            = 3.,
                   const double x_cap            = 0.,
-                  const double min_entries      = 20. )
+                  const double min_entries      = 20.,
+                  const double min_target       = 0. )
 {
     auto * fd = TFile::Open( data_file.c_str() );
     auto * fs = TFile::Open( sim_file.c_str() );
@@ -57,8 +58,7 @@ int PPG04Weights( const std::string & data_file = "winput_data.root",
     }
     if ( h3d -> GetEntries() == 0 )
     {
-        std::cout << "PPG04Weights - empty target " << h3d -> GetName() << std::endl;
-        return 1;
+        std::cout << "PPG04Weights - empty target " << h3d -> GetName() << ": all weights 0" << std::endl;
     }
     const int nz = h3s -> GetNbinsY();
     const int nx_fine = h3s -> GetNbinsZ();
@@ -138,6 +138,12 @@ int PPG04Weights( const std::string & data_file = "winput_data.root",
         if ( h_xt -> Integral() <= 0 || h_xsz -> Integral() <= 0 )
         {
             std::cout << "ROW " << clo << "-" << chi << " empty target or simulation in E'_T, weights 0" << std::endl;
+            continue;
+        }
+        // a class with fewer than min_target target events gets no weight ( the user of the file falls back )
+        if ( h_xt -> Integral() < min_target )
+        {
+            std::cout << "ROW " << clo << "-" << chi << " target has " << h_xt -> Integral() << " events, below " << min_target << ", weights 0" << std::endl;
             continue;
         }
         h_xt -> Scale( 1. / h_xt -> Integral() );

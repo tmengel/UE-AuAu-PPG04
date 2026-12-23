@@ -116,7 +116,8 @@ int plot_sim_weights( const std::string & infile = "weights.root",
             auto * r = dynamic_cast< TH1D * >( hx[ i ] -> Clone( Form( "%s_ratio", hx[ i ] -> GetName() ) ) );
             r -> SetDirectory( nullptr );
             r -> Divide( hx[ 0 ] );
-            r -> Draw( i == 3 ? "PE same" : "hist same" );
+            for ( int ib = 0; ib <= r -> GetNbinsX() + 1; ++ib ) { r -> SetBinError( ib, 0. ); }
+            r -> Draw( i == 3 ? "P same" : "hist same" );
         }
         pads.second -> RedrawAxis();
         PlotUtils::Save( c_x, Form( "plots/weights/sim_weights_x_%s_c%d_%d.pdf", tag.c_str(), clo, chi ) );
