@@ -38,12 +38,17 @@ reuse of the preliminary analysis code.
 - 2026-12-18: overlay at waveform level, software ZS 60/30/15 (EMCal/IHCal/OHCal).
 - 2026-12-18: simulation EMCal noise mismatch is a systematic for now; run 31 DSTs used as they are.
 - 2026-12-18: Au+Au flow subtraction uses the ppg14 event-plane calibrations (read-only from the ppg14 area).
+- 2026-12-23: default method is the rho method, with flow modulation in Au+Au (set `rho`) and without in O+O; the
+  method comparison (rho / iterative, with / without flow) is a result of the paper, not an uncertainty. The
+  predicted-width decomposition stays on iterative without flow (the v2 term applies there).
 - 2026-12-22: no scaled-HIJING pass. O+O sim rho payloads from no-pileup HIJING accepted for the 220 kHz samples.
 
 ## Where things live
 - Outputs: `/sphenix/tg/tg01/jets/tmengel/ppg04/` (README.md there). Repo tmengel/UE-AuAu-PPG04, branch Working.
 - References, read-only: `/sphenix/user/tmengel/ppg14`, `/sphenix/user/tmengel/jstgtf03`.
-- `paper/`, `note/`, `conf_note/` are Overleaf checkouts: never commit them or print their remotes.
+- `paper/`, `note/`, `conf_note/` are checkouts of the OLD Overleaf projects: read-only references, never edit or push.
+- `overleaf_final/note` and `overleaf_final/paper` are the final analysis-note and paper Overleaf projects: drafts are
+  `main.tex` there (old text kept as `main_prelim.tex`); commit and push there with git. Never commit them to this repo.
 
 ## Working agreement
 1. Start from `STATUS.md` and `git log --oneline -10`.

@@ -1,15 +1,19 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-23 evening (systematics, analysis-note and PRC drafts written; v2 pass still queued)_
+_Last updated: 2026-12-23 (rho method default, drafts in the final Overleaf projects)_
 
 ## Current focus
-Drafts for review: analysis note `note/main_final.tex` (20 pages) and PRC draft `paper/main_final.tex` (10 pages), new
-files in the Overleaf checkouts (not committed, not pushed to Overleaf; `main.tex` untouched). Both compile with
-`TEXINPUTS=.:/sphenix/user/tmengel/jstgtf03/note/ananote/localtex//: BSTINPUTS=.:<same>:` (silence.sty, unsrturl.bst);
-REVTeX is not installed on SDCC, the paper uses the sphenix class (class line for revtex4-2 is in its header).
-Systematics evaluated on hists_v001 (below); energy-scale and centrality rows use placeholder inputs.
-`_v2` histogram pass still queued (clusters 669298-669313): 7 of 517 done, 8 running, 502 idle, 0 held at the last
-check. Do not edit `PPG04Hists_v2.C` or `condor/hists/hists_v2.{sh,job}` while jobs run.
+Drafts live in the final Overleaf projects: `overleaf_final/note/main.tex` (20 pages) and `overleaf_final/paper/main.tex`
+(10 pages), pushed 2026-12-23 with the rho method as default (tables, figures, systematics redone for set `rho`).
+`note/main_final.tex` and `paper/main_final.tex` in the old checkouts are superseded: do not edit them.
+Compile with `TEXINPUTS=.:/sphenix/user/tmengel/jstgtf03/note/ananote/localtex//: BSTINPUTS=.:<same>:`.
+v2 histogram pass: 305 of 517 OK at 2026-12-23 11:05; the 185 idle jobs were moved to sphnxuser01 by Tanner (line lists in
+`condor/hists/move_v2/`, job file `hists_v2_lines.job`). Read other schedds with `condor_q -name sphnxuser01.sdcc.bnl.gov`.
+Probe pass (`condor/probe/`, 228 Au+Au + 9 O+O jobs, `submit_v001.sh`) is tested and waits for Tanner's go in the
+wsl2-user session. Do not edit `PPG04Hists_v2.C`, `condor/hists/hists_v2*`, `PPG04Probe.C`, `condor/probe/*` while jobs run.
+Rho-method systematics (R = 0.4, Au+Au 0-10 / 40-50 / 60-70 %): total 3.9 / 4.5 / 3.9 %; O+O 3.3 / 3.0 / 2.9 %.
+sigma (rho default) 0-10 %: Au+Au 2.35, 3.73, 5.17, 6.63, 8.08 GeV (R = 0.2 to 0.6); O+O 0.68, 1.06, 1.46, 1.85, 2.23.
+Window k (rho): Au+Au 0.550, 0.551, 0.539, 0.521; O+O 0.534 to 0.521.
 
 ## State
 - Tree production complete (2026-12-22): table in the tg01 README (/sphenix/tg/tg01/jets/tmengel/ppg04/README.md).
@@ -52,7 +56,6 @@ check. Do not edit `PPG04Hists_v2.C` or `condor/hists/hists_v2.{sh,job}` while j
 8. Per-layer tower energy-scale uncertainties (EMCal, IHCal, OHCal, and their correlation) for this calibration tag.
    Placeholder used: 3 % EMCal, 10 % HCals fully correlated.
 9. Centrality uncertainty: placeholder is a shift of the class edges by one percentile.
-10. Default method for the paper: iterative without flow modulation (used now), or with flow?
 
 ## Systematics (R = 0.4, iterative, hists_v001; `PPG04Syst.C`, `PPG04LayerCov.C`)
 - Relative changes of sigma, Au+Au 0-10 / 40-50 / 60-70 %: |z| < 10 cm +0.65 / +1.02 / +0.64 %; clean cones +0.02 /
