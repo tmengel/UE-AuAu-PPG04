@@ -1,8 +1,19 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-23 (rho method default, drafts in the final Overleaf projects)_
+_Last updated: 2026-12-23 (simulation event weights written, waiting for submission)_
 
 ## Current focus
+Simulation weights (Tanner, 2026-12-23): every simulation histogram is filled with w = w_z x w_x as in PPG-14: z-vertex
+ratio data / simulation per centrality class (cap 3), times a weight in sum E'_T of the HIJING-only towers within the
+class (bins with < 20 simulated events take the nearest used bin, mean 1 per class). Chain, tested locally only:
+`PPG04WeightInput.C` (`condor/weights/submit_winput_v001.sh`, 343 jobs, NOT submitted) -> hadd -> `PPG04Weights.C`
+(-> `calib/{sim,oo_sim}/weights_<sample>_v1.root`) -> `plot_sim_weights.C` (control figure) -> `PPG04Hists_v3.C`
+(`condor/hists/hists_v3.{sh,job}`, weights=<file>, output `hists_v003/sim_<sample>`, NOT submitted). v2 simulation
+blocks are superseded (one z weight per species, raw-tower E'_T at plot stage); v2 data and overlay blocks are complete
+(76, 3 x 38, 90, 3 x 20 OK). Target: min-bias data of the class by default; jet-like target (`h3_cent_z_xjet`, leading
+R = 0.4 rho jet above 20 GeV, jet E_T removed) is filled too. Open: which target for the Jet samples.
+Window k against centrality: `plot_window_k.C`, `plots/window/window_k_full_{auau,oo}_data_z60.pdf` (fit-range spread
+about 0.02 on k); not yet in the drafts.
 Drafts live in the final Overleaf projects: `overleaf_final/note/main.tex` (20 pages) and `overleaf_final/paper/main.tex`
 (10 pages), pushed 2026-12-23 with the rho method as default (tables, figures, systematics redone for set `rho`).
 `note/main_final.tex` and `paper/main_final.tex` in the old checkouts are superseded: do not edit them.
