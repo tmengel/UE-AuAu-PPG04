@@ -1,15 +1,15 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-23 (full-statistics v001 results, overlay rho shift quantified, v2 pass still queued)_
+_Last updated: 2026-12-23 evening (systematics, analysis-note and PRC drafts written; v2 pass still queued)_
 
 ## Current focus
-`_v2` histogram pass RUNNING on condor (submitted 2026-12-23, clusters 669298-669313, 517 jobs, logs
-`condor/logs/hists2_<block>/`, outputs <species>/hists_v002/<block>/). Pool saturated: 5 OK lines at the last check,
-0 held. Do not edit `PPG04Hists_v2.C` or `condor/hists/hists_v2.{sh,job}` while jobs run. Memory request lowered to
-1500 MB by condor_qedit (jobs use 0.7 GB; the .job file still says 4 GB).
-Everything else on the 2026-12-22 to-do list is done on the hists_v001 merges (below).
-Tanner 2026-12-23: next are the systematic uncertainties (energy scale, JES / JER, other terms), an updated analysis
-note and a paper draft for PRC, based on the existing note and conference note (local `note/`, `paper/` checkouts).
+Drafts for review: analysis note `note/main_final.tex` (20 pages) and PRC draft `paper/main_final.tex` (10 pages), new
+files in the Overleaf checkouts (not committed, not pushed to Overleaf; `main.tex` untouched). Both compile with
+`TEXINPUTS=.:/sphenix/user/tmengel/jstgtf03/note/ananote/localtex//: BSTINPUTS=.:<same>:` (silence.sty, unsrturl.bst);
+REVTeX is not installed on SDCC, the paper uses the sphenix class (class line for revtex4-2 is in its header).
+Systematics evaluated on hists_v001 (below); energy-scale and centrality rows use placeholder inputs.
+`_v2` histogram pass still queued (clusters 669298-669313): 7 of 517 done, 8 running, 502 idle, 0 held at the last
+check. Do not edit `PPG04Hists_v2.C` or `condor/hists/hists_v2.{sh,job}` while jobs run.
 
 ## State
 - Tree production complete (2026-12-22): table in the tg01 README (/sphenix/tg/tg01/jets/tmengel/ppg04/README.md).
@@ -25,10 +25,13 @@ note and a paper draft for PRC, based on the existing note and conference note (
   `plot_rc_sumet.C` (n_data,c(x)/n_sim(x) weighting; mechanics tested, needs the merged v002 files).
 - Plots (PDF): `plots/{rc,window,thresh,flow,validation}/` with tags `full_*` and `full2pct_*`, R = 0.2 to 0.6
   for widths (10 % and 2 % bins), distributions, thresholds, jet validation. Curated copies in `plots/final/` (28).
-- Local commits not pushed: `c23f4a1` and this checkpoint.
+- Systematics macros: `PPG04Syst.C` (variations from merged and per-run files), `PPG04LayerCov.C` (layer covariance
+  from trees). Note tables `note/tab/*.tex` were generated from their ROW output.
+- Local commits not pushed: `c23f4a1`, `90e5ca1` and this checkpoint.
 
 ## Next steps
-1. Systematic uncertainties, then the analysis note and the PRC draft (Tanner, 2026-12-23).
+1. Tanner reads the note and PRC drafts; replace the placeholder systematics inputs (open questions 8, 9); evaluate the
+   missing terms (zero suppression / noise, pileup and bunch class, calibration version, window-fit range).
 2. v2 pass: check 517 OK lines; resubmit missing lines only (ask first); official hadd; run `plot_rc_sumet.C`
    (data against weighted HIJING, both species, all R) and re-check its legend.
 3. Embedded probe: condor pass of `PPG04Probe.C` over the matched overlay / data files (needs approval), plot macro.
@@ -46,10 +49,29 @@ note and a paper draft for PRC, based on the existing note and conference note (
 7. Data centrality: Au+Au 0-5 % bin 20 % below flat and 90-95 % low; HIJING 0-5 % high. Centrality calibration of
    these runs or the selection?
 
+8. Per-layer tower energy-scale uncertainties (EMCal, IHCal, OHCal, and their correlation) for this calibration tag.
+   Placeholder used: 3 % EMCal, 10 % HCals fully correlated.
+9. Centrality uncertainty: placeholder is a shift of the class edges by one percentile.
+10. Default method for the paper: iterative without flow modulation (used now), or with flow?
+
+## Systematics (R = 0.4, iterative, hists_v001; `PPG04Syst.C`, `PPG04LayerCov.C`)
+- Relative changes of sigma, Au+Au 0-10 / 40-50 / 60-70 %: |z| < 10 cm +0.65 / +1.02 / +0.64 %; clean cones +0.02 /
+  -0.20 / -0.32 %; class edges +-1 percentile 0.7 / 2.7 / 2.4 %; largest single-run deviation 0.43 / 0.24 / 0.37 %
+  (single-run statistical 0.2 %, none assigned). O+O: z < 0.15 %, clean within 0.6 %, edges 0.2-0.8 %, runs <= 0.47 %.
+- Energy scale: d sigma / sigma = sum_L c_L eps_L, c_L = Cov(S_L, S) / Var(S). Au+Au 0-10 %: c = 0.69 / 0.05 / 0.26
+  (EM / IH / OH), 60-70 %: 0.80 / 0.03 / 0.17; O+O 0-10 %: 0.80 / 0.03 / 0.18. Independent of R and method.
+  With the placeholders: 3.7 / 3.4 / 3.1 % (Au+Au), 3.2 / 2.9 / 2.9 % (O+O). Totals 3.8 / 4.5 / 4.0 % and 3.2 / 3.0 / 2.9 %.
+- Class width: 10 % class sigma exceeds the rms average of its 1 % sub-classes by < 0.01 %.
+- Methods at the same flow setting: rho is 4-6 % above iterative (both species); flow modulation lowers sigma by 3-4 %
+  (0-10 %) and 7 % (20-30 %); iterative with flow is larger than without at 70-80 % (1.34 against 1.11 GeV).
+- JES / JER: do not enter cones or windows. sigma is the b term of the JER (b / p_T = 17 % for 30 GeV, R = 0.4, 0-10 %
+  Au+Au); jet-level residuals of the embedded probe would carry the PPG14 JES (2.6 %).
+- Not evaluated: zero suppression and noise, pileup / bunch class, calibration version, simulation noise, window-fit range.
+
 ## Key results (full statistics, hists_v001, |z| < 60 cm)
 - sigma( delta E_T ) [GeV], iterative, 0-10 / 20-30 / 40-50 / 60-70 %:
   Au+Au R = 0.2: 2.31, 1.64, 1.06, 0.67; 0.3: 3.67, 2.62, 1.66, 1.02; 0.4: 5.12, 3.70, 2.30, 1.38; 0.5: 6.59, 4.83,
-  2.95, 1.73; 0.6: 8.08, 5.99, 3.60, 2.07. O+O R = 0.2: 0.67, 0.58, 0.51, 0.47; 0.4: 1.38, 1.19, 1.04, 0.95;
+  2.95, 1.73; 0.6: 8.08, 5.99, 3.60, 2.07. O+O R = 0.2: 0.66, 0.57, 0.50, 0.46; 0.4: 1.38, 1.19, 1.04, 0.95;
   0.6: 2.08, 1.79, 1.56, 1.42. Cone mean in 0-10 % Au+Au: 0.08 (R = 0.2) to 0.81 GeV (R = 0.6).
 - Predictions, Au+Au R = 0.4, 0-10 to 60-70 %: fixed-N 3.87, 3.26, 2.71, 2.23, 1.81, 1.45, 1.18; with the v2 term
   4.12, 3.66, 3.07, 2.47, 1.93, 1.50, 1.19; observed 5.12, 4.45, 3.70, 2.96, 2.29, 1.77, 1.37. Observed / (fixed-N + v2)

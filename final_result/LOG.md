@@ -46,3 +46,17 @@
 - Flow term added to the fixed-N prediction: observed / prediction about 1.2 in Au+Au, as in O+O: excess is not flow.
 - `macros/analysis/PPG04Probe.C`: delta E_T at truth-jet axes of event-matched overlay / data pairs; tested on 8000 events.
 - Left open: v2 OK lines and merge, probe condor pass, cross-section stitching, the seven questions in STATUS.md.
+
+## 2026-12-23: systematic uncertainties, analysis-note and PRC drafts
+- `macros/analysis/PPG04Syst.C` (z range, clean cones, centrality edges, per-run widths from merged hists_v001 and
+  per-run merges) and `PPG04LayerCov.C` (layer covariance and scale coefficients c_L from staged trees). Numbers in
+  STATUS.md under "Systematics".
+- Energy-scale and centrality rows use placeholder inputs (3 % EMCal, 10 % HCals correlated; edges +-1 percentile):
+  no approved per-layer scale uncertainty was found. JES / JER do not enter cones or windows; relation written in the note.
+- Drafts written as new files in the Overleaf checkouts, not committed: `note/main_final.tex` (20 pages, tables in
+  `note/tab/`, figures `note/fig/final/`, `note/bib/final.bib`) and `paper/main_final.tex` (10 pages, sphenix class
+  because REVTeX is not installed on SDCC). Both compile with the jstgtf03 `localtex/` directory on TEXINPUTS / BSTINPUTS.
+- Checked: 10 % class width adds < 0.01 % to sigma; rho is 4-6 % above iterative at the same flow setting (the earlier
+  "within 3.5 %" compared different flow settings). O+O R = 0.2 widths corrected to the merged values (0.66 at 0-10 %).
+- Left open: v2 pass (7 of 517 done, pool saturated), sum-E'_T weighted HIJING comparison, probe condor pass,
+  cross-section stitching, unevaluated systematics (zero suppression, pileup, calibration version), questions 1-10.
