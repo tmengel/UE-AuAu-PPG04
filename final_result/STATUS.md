@@ -1,10 +1,14 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-22 (19:00)_
+_Last updated: 2026-12-22 (evening, histogram pass submitted)_
 
 ## Current focus
-Analysis on the finished trees: histogram macro and plotting macros for random cones and calorimeter windows are
-written and tested on 6000-event samples. The full histogram pass (517 condor jobs) waits for Tanner's approval.
+Histogram pass RUNNING on condor (submitted 2026-12-22 evening, approved by Tanner): 517 jobs, clusters 669254-669269,
+logs `condor/logs/hists_<block>/`, outputs /sphenix/tg/tg01/jets/tmengel/ppg04/<species>/hists_v001/<block>/.
+The flow content is part of the same pass (commit 2d768d7): `p_epres_n{2,3}`, `p_etcos_<set>_<layer>_n{2,3}`,
+`p_etcos2_...`, `p_towep_<set>_<layer>` from the sEPD planes. Au+Au only: O+O trees have no event-plane branches.
+Do not edit `macros/analysis/PPG04Hists.C`, `condor/hists/hists.sh` or `hists.job` while jobs run (write a `_v2`).
+Next: check OK lines, resubmit missing lines only, hadd per block, tg01 README, rerun the plot macros.
 
 ## Analysis chain (2026-12-22, tested on dev samples only)
 - `macros/analysis/PPG04Hists.C` (compiled, 18 ms/event): one tree file or a list -> histograms in `z60`, `z10`,
