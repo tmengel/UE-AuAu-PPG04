@@ -8,6 +8,10 @@ logs `condor/logs/hists_<block>/`, outputs /sphenix/tg/tg01/jets/tmengel/ppg04/<
 The flow content is part of the same pass (commit 2d768d7): `p_epres_n{2,3}`, `p_etcos_<set>_<layer>_n{2,3}`,
 `p_etcos2_...`, `p_towep_<set>_<layer>` from the sEPD planes. Au+Au only: O+O trees have no event-plane branches.
 Do not edit `macros/analysis/PPG04Hists.C`, `condor/hists/hists.sh` or `hists.job` while jobs run (write a `_v2`).
+Tower threshold study also RUNNING (166 jobs, clusters 669270-669271, Au+Au and O+O data, `condor/thresh/thresh.{sh,job}`,
+logs `condor/logs/thresh_<species>_data/`, outputs <species>/thresh_v001/data/; macros `macros/analysis/PPG04Thresh.C`,
+`macros/plotting/plot_thresh.C`, dev plots `plots/thresh/`). Tanner 2026-12-22: centrality binning may move to 2 %
+(histograms are in 1 % bins, so this is a choice in the plot macros only).
 Next: check OK lines, resubmit missing lines only, hadd per block, tg01 README, rerun the plot macros.
 
 ## Analysis chain (2026-12-22, tested on dev samples only)
