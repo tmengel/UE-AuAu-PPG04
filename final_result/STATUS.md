@@ -1,18 +1,29 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-22 (night, selection verified, first full-statistics data plots)_
+_Last updated: 2026-12-22 (late night, v2 histogram pass written and tested, flow read out)_
 
 ## Current focus
-Histogram pass RUNNING on condor (submitted 2026-12-22 evening, approved by Tanner): 517 jobs, clusters 669254-669269,
-logs `condor/logs/hists_<block>/`, outputs /sphenix/tg/tg01/jets/tmengel/ppg04/<species>/hists_v001/<block>/.
-The flow content is part of the same pass (commit 2d768d7): `p_epres_n{2,3}`, `p_etcos_<set>_<layer>_n{2,3}`,
-`p_etcos2_...`, `p_towep_<set>_<layer>` from the sEPD planes. Au+Au only: O+O trees have no event-plane branches.
-Do not edit `macros/analysis/PPG04Hists.C`, `condor/hists/hists.sh` or `hists.job` while jobs run (write a `_v2`).
-Tower threshold study also RUNNING (166 jobs, clusters 669270-669271, Au+Au and O+O data, `condor/thresh/thresh.{sh,job}`,
-logs `condor/logs/thresh_<species>_data/`, outputs <species>/thresh_v001/data/; macros `macros/analysis/PPG04Thresh.C`,
-`macros/plotting/plot_thresh.C`, dev plots `plots/thresh/`). Tanner 2026-12-22: centrality binning may move to 2 %
-(histograms are in 1 % bins, so this is a choice in the plot macros only).
-Next: check OK lines, resubmit missing lines only, hadd per block, tg01 README, rerun the plot macros.
+`_v2` histogram pass written and tested locally, NOT submitted (needs Tanner's yes). Decision 2026-12-22 (Tanner): 10 cones
+per event, z-vertex weight for simulation, PPG22-style sum-E'_T weighting of HIJING for comparison with data per centrality.
+- `macros/analysis/PPG04Hists_v2.C` (35 ms/event), `condor/hists/hists_v2.{sh,job}`, same 16 job lists, planned output
+  <species>/hists_v002/<block>/. Arguments per block: z weight `calib/{sim,oo_sim}/zweight_v1.txt` for simulation (none for
+  data and overlay); layer scales Au+Au sim 1.01,1.31,1.34, O+O sim 1.20,1.30,1.32, 1,1,1 otherwise; sum-E_T axis
+  240 bins to 2400 GeV (Au+Au), 150 bins to 300 GeV (O+O).
+- Sum-E'_T weighting: x = sum_L scale_L x layer raw E_T. `h2_sumet_cent` and cones / towers / windows against x
+  (`h2x_rc*`, `p_towx*`, `p_winsigx*`); the simulation distribution for data class c is
+  sum_x n_data,c(x) / n_sim(x) x h2x_sim(x, .) at the plot stage (plot macro NOT written yet).
+- Scales = data / sim hijing ratio of the 99 % quantile of the min-bias layer sum E_T (Au+Au agrees with ppg14's
+  0.99/1.29/1.34). Not one number: at the median the Au+Au ratios are 1.15/1.50/1.52.
+- Tests (wrapper, staged trees): Au+Au sim hijing 1000 events, O+O sim hijing 800, O+O data 800, Au+Au data 3000 (macro):
+  OK lines, stored cone reproduced to 3e-7 GeV, tower counts equal, 10 entries per event.
+hists_v001 pass COMPLETE: 517 of 517 jobs with the OK line; thresh pass complete (166 of 166). No official hadd yet
+(scratch merges only), tg01 README not updated. Tanner 2026-12-22: centrality may move to 2 % bins (plot-macro choice).
+Flow (full Au+Au data, `p_epres`, `p_etcos`, `p_towep`; no plot macro yet): sEPD <cos 2(Psi_S - Psi_N)> 0.068, 0.140, 0.156,
+0.129, 0.084, 0.042 (0-10 % to 50-60 %), full-plane resolution 0.36, 0.51, 0.53, 0.49, 0.40, 0.29; E_T-weighted EMCal v2
+observed 0.90, 2.15, 2.94, 3.05, 2.59, 1.82 %, corrected 2.5, 4.2, 5.5, 6.3, 6.5, 6.3 % (HCals within 10 %); after the
+flow subtraction (sub1fl) 0.05-0.09 % EMCal, 0.1-0.35 % IHCal, < 0.1 % OHCal. Third-order plane: <cos 3 dPsi> < 0.01,
+resolution about 0.1, v3 not usable. O+O: no event-plane branches in the trees.
+Next: submit v2 after approval; plot macro with the n_data,c(x)/n_sim(x) weighting; official hadd; flow plot macro.
 
 ## Analysis chain (2026-12-22, tested on dev samples only)
 - `macros/analysis/PPG04Hists.C` (compiled, 18 ms/event): one tree file or a list -> histograms in `z60`, `z10`,
@@ -85,8 +96,9 @@ checked at submission (2026-12-18) only by job counts and the local tests.
   Plots: `plots/rc/rc_{dist,width}_full_{auau,oo}_data_*`.
 
 ## Open questions (need Tanner)
-0. Approve writing and submitting the `_v2` histogram pass above (z weight, sum-E_T axis, cones per event: how many?).
-1. Approve the 517-job histogram pass (above).
+0. Approve submitting the `_v2` histogram pass (517 jobs, about 300 CPU-h, new directory hists_v002).
+1. O+O trigger bits 10, 12, 13, 14: confirm these are the MBD coincidence bits of the Run 2025 menu (data z shape has a
+   sharp |z| < 10 cm core, as from a vertex-cut trigger). Layer scales above: OK, or use the ppg14 derivation?
 2. Predicted sigma: geometric cones have fixed N, so the uncorrelated limit is sqrt( sum_L N_L sigma_L^2 )
    (shuffled cones agree with it); the preliminary form sqrt( N ( sigma^2 + mu^2 ) ) on raw towers overshoots in
    central Au+Au. Which one is quoted as "the prediction" in the final result (both are histogrammed)?

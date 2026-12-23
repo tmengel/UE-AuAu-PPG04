@@ -1,0 +1,16 @@
+# PPG-04 histograms from the trees, v2 ( PPG04Hists_v2.C ). Submit from the project directory:
+#   condor_submit condor/hists/hists_v2.job joblist=<abs list> njobs=<lines> outdir=<abs dir> zweight=<abs file or none> \
+#       scales=<em,ih,oh> sumetbins=<n> sumetmax=<GeV> tag=<name>
+Universe        = vanilla
+initialDir      = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable      = condor/hists/hists_v2.sh
+Arguments       = "$(joblist) $(Process) $(outdir) $(zweight) $(scales) $(sumetbins) $(sumetmax)"
+environment     = "PPG04_ANA=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result"
+request_memory  = 4GB
+request_disk    = 8GB
+PeriodicHold    = (NumJobStarts>=1 && JobStatus == 1)
+batch_name      = ppg04_$(tag)
+Output          = condor/logs/$(tag)/job_$(Process).out
+Error           = condor/logs/$(tag)/job_$(Process).err
+Log             = /tmp/condorjob-tmengel.log
+Queue $(njobs)
