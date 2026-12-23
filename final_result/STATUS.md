@@ -3,7 +3,9 @@
 _Last updated: 2026-12-22 (late night, v2 histogram pass written and tested, flow read out)_
 
 ## Current focus
-`_v2` histogram pass written and tested locally, NOT submitted (needs Tanner's yes). Decision 2026-12-22 (Tanner): 10 cones
+`_v2` histogram pass RUNNING on condor (submitted 2026-12-23, approved by Tanner): 517 jobs, clusters 669298-669313,
+logs `condor/logs/hists2_<block>/`, outputs <species>/hists_v002/<block>/. Do not edit `PPG04Hists_v2.C` or
+`condor/hists/hists_v2.{sh,job}` while jobs run. Decision 2026-12-22 (Tanner): 10 cones
 per event, z-vertex weight for simulation, PPG22-style sum-E'_T weighting of HIJING for comparison with data per centrality.
 - `macros/analysis/PPG04Hists_v2.C` (35 ms/event), `condor/hists/hists_v2.{sh,job}`, same 16 job lists, planned output
   <species>/hists_v002/<block>/. Arguments per block: z weight `calib/{sim,oo_sim}/zweight_v1.txt` for simulation (none for
@@ -23,7 +25,7 @@ Flow (full Au+Au data, `p_epres`, `p_etcos`, `p_towep`; no plot macro yet): sEPD
 observed 0.90, 2.15, 2.94, 3.05, 2.59, 1.82 %, corrected 2.5, 4.2, 5.5, 6.3, 6.5, 6.3 % (HCals within 10 %); after the
 flow subtraction (sub1fl) 0.05-0.09 % EMCal, 0.1-0.35 % IHCal, < 0.1 % OHCal. Third-order plane: <cos 3 dPsi> < 0.01,
 resolution about 0.1, v3 not usable. O+O: no event-plane branches in the trees.
-Next: submit v2 after approval; plot macro with the n_data,c(x)/n_sim(x) weighting; official hadd; flow plot macro.
+Next: check v2 OK lines, resubmit missing lines only; plot macro with the n_data,c(x)/n_sim(x) weighting; official hadd; flow plot macro.
 
 ## Analysis chain (2026-12-22, tested on dev samples only)
 - `macros/analysis/PPG04Hists.C` (compiled, 18 ms/event): one tree file or a list -> histograms in `z60`, `z10`,
@@ -96,7 +98,6 @@ checked at submission (2026-12-18) only by job counts and the local tests.
   Plots: `plots/rc/rc_{dist,width}_full_{auau,oo}_data_*`.
 
 ## Open questions (need Tanner)
-0. Approve submitting the `_v2` histogram pass (517 jobs, about 300 CPU-h, new directory hists_v002).
 1. O+O trigger bits 10, 12, 13, 14: confirm these are the MBD coincidence bits of the Run 2025 menu (data z shape has a
    sharp |z| < 10 cm core, as from a vertex-cut trigger). Layer scales above: OK, or use the ppg14 derivation?
 2. Predicted sigma: geometric cones have fixed N, so the uncorrelated limit is sqrt( sum_L N_L sigma_L^2 )
