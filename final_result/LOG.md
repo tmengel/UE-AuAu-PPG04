@@ -60,3 +60,14 @@
   "within 3.5 %" compared different flow settings). O+O R = 0.2 widths corrected to the merged values (0.66 at 0-10 %).
 - Left open: v2 pass (7 of 517 done, pool saturated), sum-E'_T weighted HIJING comparison, probe condor pass,
   cross-section stitching, unevaluated systematics (zero suppression, pileup, calibration version), questions 1-10.
+
+## 2026-12-23: rho method as default, drafts moved to the final Overleaf projects
+- Cloned the final note and paper Overleaf projects into `overleaf_final/{note,paper}` (ignored by this repo). Old text kept
+  as `main_prelim.tex`; new drafts are `main.tex` (note 20 pages, paper 10 pages). Pushed there: note `96ed32a`, paper `7f2744d`.
+- Default method switched to the rho method (flow modulation in Au+Au, none in O+O) on Tanner's decision: the method
+  comparison is a result, since it benchmarks the area-based and iterative approaches in one detector and species.
+  `PPG04Syst.C` rerun with set `rho`; new rho figures in `plots/final/`.
+- Kept on iterative without flow: predicted-width decomposition, `rc_width_*` figures, layer covariance, overlay and
+  probe numbers. Left open: the same decomposition for the rho tower sets; probe pass not submitted; v2 pass not re-checked.
+- Old note / conference note have no centrality systematic and no systematics table (statistical only; fit-range
+  systematic on k; calibration effect quoted as 1.2-1.3 % from the dE_T/deta note).
