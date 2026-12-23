@@ -33,6 +33,14 @@
 //                             to R = 0.2 - 0.6; entries of one event are strongly correlated )
 // Validation: vertex, centrality, MBD charge, bunch class, rho and calorimeter E_T per layer, v2 of the
 //   rho background, jet spectra per set and radius ( |eta| < 1.1 - R ).
+// Flow ( trees with sEPD event planes, events with ep_ok ): for n = 2, 3
+//   p_epres_n<n>              cos n( Psi_S - Psi_N ): sub-event resolution of the sEPD planes
+//   p_etcos_<set>_<layer>_n<n>  tower E_T cos n( phi - Psi_NS ), per good tower: the observed harmonic
+//                             amplitude in GeV per tower; divided by p_towep_<set>_<layer> ( mean tower E_T
+//                             of the same events ) it is the observed E_T-weighted v_n, before the
+//                             resolution correction
+//   p_etcos2_<set>_<layer>_n<n>  per-event mean of E_T cos n( phi - Psi_NS ) over the layer ( option S: its
+//                             spread gives the event-by-event v_n fluctuation that enters sigma( delta E_T ) )
 
 #include <TChain.h>
 #include <TDirectory.h>
@@ -177,6 +185,7 @@ int PPG04Hists( const std::string & infile = "ppg04tree.root",
     }
     const bool have_bunch = T -> GetBranch( "bunch_class" );
     const bool have_v2 = T -> GetBranch( "bkg_rho_v2" );
+    const bool have_ep = T -> GetBranch( "ep_ok" ) && T -> GetBranch( "ep_psi" );
 
     int run = 0;
     int evtseq = 0;
@@ -186,6 +195,8 @@ int PPG04Hists( const std::string & infile = "ppg04tree.root",
     float mbd_q[ 2 ] = { 0, 0 };
     float rho[ k_nlayers ] = { 0, 0, 0 };
     float bkg_rho_v2 = 0;
+    int ep_ok = 0;
+    float ep_psi[ 3 ][ 2 ];
     float rc_phi = 0;
     float rc_eta[ k_nradii ];
     int rc_valid[ k_nradii ];
@@ -212,6 +223,11 @@ int PPG04Hists( const std::string & infile = "ppg04tree.root",
     }
     if ( have_bunch ) { enable( "bunch_class", &bunch_class ); }
     if ( have_v2 ) { enable( "bkg_rho_v2", &bkg_rho_v2 ); }
+    if ( have_ep )
+    {
+        enable( "ep_ok", &ep_ok );
+        enable( "ep_psi", ep_psi );
+    }
     enable( "rc_phi", &rc_phi );
     enable( "rc_eta", rc_eta );
     enable( "rc_valid", rc_valid );
@@ -325,6 +341,31 @@ int PPG04Hists( const std::string & infile = "ppg04tree.root",
         }
         h[ "h_rc_masked" ] = new TH1D( "h_rc_masked", ";Radius index;Fraction of cones with a masked tower", k_nradii, -0.5, k_nradii - 0.5 );
         h[ "h_rc_all" ] = new TH1D( "h_rc_all", ";Radius index;Valid cones", k_nradii, -0.5, k_nradii - 0.5 );
+        if ( have_ep )
+        {
+            for ( int n = 2; n <= 3; ++n )
+            {
+                const std::string name = Form( "p_epres_n%d", n );
+                h[ name ] = new TProfile( name.c_str(), Form( "%s;cos %d( #Psi_{%d}^{S} - #Psi_{%d}^{N} )", cx, n, n, n ), k_ncent, 0, 100 );
+                for ( const auto & s : sets )
+                {
+                    for ( int L = 0; L < k_nlayers; ++L )
+                    {
+                        const std::string tag = s + "_" + k_layers[ L ] + Form( "_n%d", n );
+                        h[ "p_etcos_" + tag ] = new TProfile( ( "p_etcos_" + tag ).c_str(), Form( "%s;E_{T} cos %d( #phi - #Psi_{%d} ) [GeV]", cx, n, n ), k_ncent, 0, 100 );
+                        h[ "p_etcos2_" + tag ] = new TProfile( ( "p_etcos2_" + tag ).c_str(), Form( "%s;Event mean of E_{T} cos %d( #phi - #Psi_{%d} ) [GeV]", cx, n, n ), k_ncent, 0, 100, "S" );
+                    }
+                }
+            }
+            for ( const auto & s : sets )
+            {
+                for ( int L = 0; L < k_nlayers; ++L )
+                {
+                    const std::string tag = s + "_" + k_layers[ L ];
+                    h[ "p_towep_" + tag ] = new TProfile( ( "p_towep_" + tag ).c_str(), Form( "%s;Tower E_{T} [GeV]", cx ), k_ncent, 0, 100, "S" );
+                }
+            }
+        }
         for ( const auto & s : sets )
         {
             h[ "h_rc_check_" + s ] = new TH1D( ( "h_rc_check_" + s ).c_str(), ";stored - recomputed #Sigma E_{T} [GeV];Cones", 200, -0.1, 0.1 );
@@ -456,6 +497,46 @@ int PPG04Hists( const std::string & infile = "ppg04tree.root",
                     const float value = et[ s ][ L ][ index / k_nphi ][ index % k_nphi ];
                     for ( auto * hist : h2 ) { hist -> Fill( cent, value ); }
                     for ( auto * hist : p ) { hist -> Fill( cent, value ); }
+                }
+            }
+        }
+
+        // flow relative to the sEPD N+S event planes
+        if ( have_ep && ep_ok )
+        {
+            for ( int n = 2; n <= 3; ++n )
+            {
+                fill2( Form( "p_epres_n%d", n ), cent, std::cos( n * ( ep_psi[ 0 ][ n - 2 ] - ep_psi[ 1 ][ n - 2 ] ) ) );
+            }
+            for ( int L = 0; L < k_nlayers; ++L )
+            {
+                if ( good_index[ L ].empty() )
+                {
+                    continue;
+                }
+                for ( int s = 0; s < nsets; ++s )
+                {
+                    const std::string tag = sets[ s ] + "_" + k_layers[ L ];
+                    const auto p_mean = pointers( "p_towep_" + tag );
+                    for ( const int index : good_index[ L ] )
+                    {
+                        const float value = et[ s ][ L ][ index / k_nphi ][ index % k_nphi ];
+                        for ( auto * hist : p_mean ) { hist -> Fill( cent, value ); }
+                    }
+                    for ( int n = 2; n <= 3; ++n )
+                    {
+                        const auto p_tower = pointers( "p_etcos_" + tag + Form( "_n%d", n ) );
+                        double sum = 0;
+                        for ( const int index : good_index[ L ] )
+                        {
+                            const int ieta = index / k_nphi;
+                            const int iphi = index % k_nphi;
+                            const double value = et[ s ][ L ][ ieta ][ iphi ] * std::cos( n * ( geom_phi[ L ][ ieta ][ iphi ] - ep_psi[ 2 ][ n - 2 ] ) );
+                            sum += value;
+                            for ( auto * hist : p_tower ) { hist -> Fill( cent, value ); }
+                        }
+                        fill2( "p_etcos2_" + tag + Form( "_n%d", n ), cent, sum / good_index[ L ].size() );
+                    }
                 }
             }
         }
