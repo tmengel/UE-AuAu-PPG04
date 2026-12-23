@@ -19,6 +19,7 @@
 #include <TH1.h>
 #include <TProfile.h>
 
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <string>
@@ -73,6 +74,8 @@ int plot_thresh( const std::string & infile = "ppg04thresh.root",
         return 1;
     }
     const int nthr = h_thresholds -> GetNbinsX();
+    // hadd sums the stored threshold values: divide by the number of merged jobs ( one SetBinContent per bin and job )
+    const double njobs = std::max( 1.0, h_thresholds -> GetEntries() / h_thresholds -> GetNbinsX() );
     const std::vector< std::string > names = { "Cones", "Shuffled cones", "#sqrt{#LTN#GT(#sigma^{2}+#mu^{2})}", "#sqrt{#LTN#GT#sigma^{2}+Var(N)#mu^{2}}" };
     std::vector< TGraph * > g_sigma;
     for ( unsigned int i = 0; i < names.size(); ++i )
@@ -114,7 +117,7 @@ int plot_thresh( const std::string & infile = "ppg04thresh.root",
         PlotThresh::average( p_shn, cent_lo, cent_hi, n_shuf, v_shn );
         PlotThresh::average( p_tow, cent_lo, cent_hi, mu, var );
         PlotThresh::average( p_occ, cent_lo, cent_hi, occ, dummy );
-        const double x = ( t == 0 ) ? -0.1 : h_thresholds -> GetBinContent( t + 1 );
+        const double x = ( t == 0 ) ? -0.1 : h_thresholds -> GetBinContent( t + 1 ) / njobs;
         const double values[ 4 ] = { std::sqrt( v_sum ), std::sqrt( v_shsum ), std::sqrt( n_shuf * ( var + mu * mu ) ), std::sqrt( n_shuf * var + v_shn * mu * mu ) };
         for ( int i = 0; i < 4; ++i )
         {

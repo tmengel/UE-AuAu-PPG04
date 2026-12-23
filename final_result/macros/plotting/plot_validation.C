@@ -7,7 +7,7 @@
 //   mbdq             mean MBD charge ( N + S ) against centrality
 //   rho_<layer>      mean tower rho against centrality
 //   caloet_<layer>   mean calorimeter sum E_T against centrality
-//   jet_<label>_r04  jets per event and GeV in 0-10 % and 40-60 % ( all events of the sample, no
+//   jet_<label>_r0X  jets per event and GeV in 0-10 % and 40-60 % ( all events of the sample, no
 //                    cross-section weights: jet samples differ by construction )
 // Output: plots/validation/<tag>_<what>_<zclass>.pdf
 #ifndef _PLOT_VALIDATION_C_
@@ -44,7 +44,8 @@ int plot_validation( const std::string & infiles = "data.root,overlay.root",
                      const std::string & system = "Au+Au #sqrt{s_{NN}} = 200 GeV",
                      const std::string & jet_label = "sub1",
                      const bool simulation = false,
-                     const std::string & zclass = "z60" )
+                     const std::string & zclass = "z60",
+                     const int radius = 4 )
 {
     PlotUtils::SetStyle();
     const auto names = split_list( infiles );
@@ -185,7 +186,7 @@ int plot_validation( const std::string & infiles = "data.root,overlay.root",
         std::vector< TH1 * > hists;
         for ( unsigned int i = 0; i < dirs.size(); ++i )
         {
-            auto * h2 = dynamic_cast< TH2 * >( dirs[ i ] -> Get( ( "h2_jet_" + jet_label + "_r04" ).c_str() ) );
+            auto * h2 = dynamic_cast< TH2 * >( dirs[ i ] -> Get( Form( "h2_jet_%s_r%02d", jet_label.c_str(), radius ) ) );
             auto * h_cent = dynamic_cast< TH1 * >( dirs[ i ] -> Get( "h_cent" ) );
             TH1 * h = nullptr;
             if ( h2 && h_cent )
@@ -197,9 +198,9 @@ int plot_validation( const std::string & infiles = "data.root,overlay.root",
             }
             hists.push_back( h );
         }
-        overlay( Form( "jet_%s_r04_cent%d-%d", jet_label.c_str(), cl.first, cl.second ), hists,
+        overlay( Form( "jet_%s_r%02d_cent%d-%d", jet_label.c_str(), radius, cl.first, cl.second ), hists,
                  ";p_{T}^{jet} [GeV];1/N_{evt} dN/dp_{T} [GeV^{-1}]",
-                 { system, Form( "anti-k_{t} R = 0.4, %s jets", jet_label.c_str() ), Form( "%d-%d%%, %s", cl.first, cl.second, zline.c_str() ) },
+                 { system, Form( "anti-k_{t} R = %.1f, %s jets", 0.1 * radius, jet_label.c_str() ), Form( "%d-%d%%, %s", cl.first, cl.second, zline.c_str() ) },
                  true, 0, 100 );
     }
     return 0;

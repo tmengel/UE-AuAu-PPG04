@@ -33,3 +33,16 @@
   cross-check; 62 % of R = 0.4 cones in Au+Au data touch a masked tower.
 - Finding: shuffled cones match sqrt( sum_L N_L sigma_L^2 ); the preliminary Poisson form overshoots in central Au+Au.
 - Open: which prediction to quote, flow terms, overlay rho shift from the embedded jet, simulation / data scale differences.
+
+## 2026-12-23: full-statistics v001 results, overlay rho shift, flow term, embedded-probe macro
+- Official merges of hists_v001 (16 blocks) and thresh_v001 (data) in <species>/{hists,thresh}_v001/merged on tg01;
+  README there has a histogram-pass table. v2 pass (517 jobs) submitted, still queued (pool saturated); memory request
+  lowered to 1500 MB with condor_qedit.
+- All plot macros rerun on full statistics for R = 0.2 to 0.6 (`plots/{rc,window,thresh,flow,validation}/`, curated
+  copies in `plots/final/`). New: `plot_flow.C`, `plot_rc_sumet.C`, v2 term in `plot_rc_width.C`, jet radius argument in
+  `plot_validation.C`, `plot_thresh.C` divides the hadd-summed threshold axis by the number of jobs.
+- Overlay rho shift quantified: d rho_EM +0.005 to +0.008 GeV per tower, 9-10 GeV of embedded EM energy absorbed, about
+  -0.4 (O+O) to -0.6 GeV (central Au+Au) per R = 0.4 cone; noise double counting excluded with event-matched towers.
+- Flow term added to the fixed-N prediction: observed / prediction about 1.2 in Au+Au, as in O+O: excess is not flow.
+- `macros/analysis/PPG04Probe.C`: delta E_T at truth-jet axes of event-matched overlay / data pairs; tested on 8000 events.
+- Left open: v2 OK lines and merge, probe condor pass, cross-section stitching, the seven questions in STATUS.md.

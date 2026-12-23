@@ -7,6 +7,10 @@
 //   lines:          sqrt( sum_L N_L sigma_L^2 ) from the single-tower widths of the iterative set
 //                   ( uncorrelated towers, fixed N ) and the preliminary form sqrt( N ( sigma^2 + mu^2 ) )
 //                   on the raw three-layer tower ( Poisson N ), both without flow terms.
+//                   Where the event-plane profiles exist ( Au+Au ): fixed-N form plus the v2 term
+//                   2 f(R)^2 ( sum_L N_L <E_T cos 2( phi - Psi )>_L / Res )^2, f(R) = 2 J1( 2R ) / ( 2R ) the
+//                   average of cos 2 dphi over the cone, Res the full sEPD resolution from the S-N
+//                   sub-events; v2 and Res are taken per centrality interval ( no v2 fluctuations ).
 // The width is the standard deviation of the distribution in the centrality interval; the predictions
 // are computed per 1 % bin and their variances averaged with the event weights.
 // Output: plots/rc/rc_width_<tag>_r0X_<zclass>.pdf
@@ -19,12 +23,36 @@
 #include <TGraphErrors.h>
 #include <TH1.h>
 #include <TH2.h>
+#include <TMath.h>
 #include <TProfile.h>
 
 #include <cmath>
 #include <iostream>
 #include <string>
 #include <vector>
+
+namespace RcWidth
+{
+    // event-plane resolution for chi = v sqrt( 2 M ) and the full-event resolution from < cos n( Psi_S - Psi_N ) >
+    inline double Resolution( const double chi )
+    {
+        const double x = chi * chi / 2.;
+        return std::sqrt( TMath::Pi() ) / 2. * chi * std::exp( -x ) * ( TMath::BesselI0( x ) + TMath::BesselI1( x ) );
+    }
+    inline double FullResolution( const double sub_cos )
+    {
+        if ( sub_cos <= 0 ) { return 0; }
+        const double target = std::sqrt( sub_cos );
+        double lo = 0;
+        double hi = 5;
+        for ( int i = 0; i < 60; ++i )
+        {
+            const double mid = 0.5 * ( lo + hi );
+            ( Resolution( mid ) < target ? lo : hi ) = mid;
+        }
+        return Resolution( std::sqrt( 2. ) * lo );
+    }
+}
 
 int plot_rc_width( const std::string & infile = "ppg04hists.root",
                    const std::string & tag = "auau_data",
@@ -118,6 +146,47 @@ int plot_rc_width( const std::string & infile = "ppg04hists.root",
         return g;
     };
 
+    // fixed-N form plus the v2 term ( only where the event-plane profiles exist )
+    auto * p_epres = dynamic_cast< TProfile * >( dir -> Get( "p_epres_n2" ) );
+    auto flow_prediction = [ & ]( TGraph * g_base ) -> TGraph *
+    {
+        auto * g = new TGraph();
+        const double radius_value = 0.1 * radius;
+        const double form = 2. * TMath::BesselJ1( 2. * radius_value ) / ( 2. * radius_value );
+        for ( int i = 0; i < g_base -> GetN(); ++i )
+        {
+            const int c = static_cast< int >( g_base -> GetPointX( i ) - 0.5 * cent_step + 0.5 );
+            double sum_w = 0;
+            double sum_cos = 0;
+            for ( int bin = c + 1; bin <= c + cent_step; ++bin )
+            {
+                sum_w += p_epres -> GetBinEntries( bin );
+                sum_cos += p_epres -> GetBinEntries( bin ) * p_epres -> GetBinContent( bin );
+            }
+            const double res = ( sum_w > 0 ) ? RcWidth::FullResolution( sum_cos / sum_w ) : 0;
+            if ( res < 0.15 ) { continue; }
+            double amplitude = 0;
+            for ( const auto & l : layers )
+            {
+                auto * p_cos = dynamic_cast< TProfile * >( dir -> Get( ( "p_etcos_raw_" + l + "_n2" ).c_str() ) );
+                auto * p_n = dynamic_cast< TProfile * >( dir -> Get( ( "p_rc_ntow_" + r + "_" + l ).c_str() ) );
+                double w = 0;
+                double mean_cos = 0;
+                double mean_n = 0;
+                for ( int bin = c + 1; bin <= c + cent_step; ++bin )
+                {
+                    w += h_cent -> GetBinContent( bin );
+                    mean_cos += h_cent -> GetBinContent( bin ) * p_cos -> GetBinContent( bin );
+                    mean_n += h_cent -> GetBinContent( bin ) * p_n -> GetBinContent( bin );
+                }
+                if ( w > 0 ) { amplitude += ( mean_n / w ) * ( mean_cos / w ) / res; }
+            }
+            const double base = g_base -> GetPointY( i );
+            g -> SetPoint( g -> GetN(), g_base -> GetPointX( i ), std::sqrt( base * base + 2. * form * form * amplitude * amplitude ) );
+        }
+        return g;
+    };
+
     struct Series
     {
         std::string name;
@@ -158,7 +227,15 @@ int plot_rc_width( const std::string & infile = "ppg04hists.root",
     g_poisson -> SetLineWidth( 2 );
     g_poisson -> Draw( "L SAME" );
     g_fixed -> Draw( "L SAME" );
-    auto * leg = PlotUtils::MakeLegend( 0.47, 0.50, 0.93, 0.72, 0.030 );
+    TGraph * g_flow = ( p_epres && dir -> Get( "p_etcos_raw_em_n2" ) ) ? flow_prediction( g_fixed ) : nullptr;
+    if ( g_flow )
+    {
+        g_flow -> SetLineColor( PlotUtils::Color( 3 ) );
+        g_flow -> SetLineStyle( 1 );
+        g_flow -> SetLineWidth( 2 );
+        g_flow -> Draw( "L SAME" );
+    }
+    auto * leg = PlotUtils::MakeLegend( 0.47, 0.47, 0.93, 0.72, 0.030 );
     for ( unsigned int i = 0; i < series.size(); ++i )
     {
         if ( !graphs[ i ] ) { continue; }
@@ -166,6 +243,7 @@ int plot_rc_width( const std::string & infile = "ppg04hists.root",
         leg -> AddEntry( graphs[ i ], series[ i ].label.c_str(), "p" );
     }
     leg -> AddEntry( g_fixed, "#sqrt{#Sigma_{L} N_{L} #sigma_{L}^{2}} (iterative)", "l" );
+    if ( g_flow ) { leg -> AddEntry( g_flow, "same + v_{2} term", "l" ); }
     leg -> AddEntry( g_poisson, "#sqrt{N ( #sigma^{2} + #mu^{2} )} (raw)", "l" );
     leg -> Draw();
     PlotUtils::DrawLabel( simulation ? PlotUtils::kSimulation : PlotUtils::kInternal,
@@ -185,6 +263,12 @@ int plot_rc_width( const std::string & infile = "ppg04hists.root",
     std::cout << std::endl << "poisson prediction";
     for ( int j = 0; j < g_poisson -> GetN(); ++j ) { std::cout << Form( "  %.3f", g_poisson -> GetPointY( j ) ); }
     std::cout << std::endl;
+    if ( g_flow )
+    {
+        std::cout << "fixed-N + v2 term";
+        for ( int j = 0; j < g_flow -> GetN(); ++j ) { std::cout << Form( "  %.3f", g_flow -> GetPointY( j ) ); }
+        std::cout << std::endl;
+    }
     return 0;
 }
 
