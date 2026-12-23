@@ -11,7 +11,10 @@ class (bins with < 20 simulated events take the nearest used bin, mean 1 per cla
 (`condor/hists/hists_v3.{sh,job}`, weights=<file>, output `hists_v003/sim_<sample>`, NOT submitted). v2 simulation
 blocks are superseded (one z weight per species, raw-tower E'_T at plot stage); v2 data and overlay blocks are complete
 (76, 3 x 38, 90, 3 x 20 OK). Target: min-bias data of the class by default; jet-like target (`h3_cent_z_xjet`, leading
-R = 0.4 rho jet above 20 GeV, jet E_T removed) is filled too. Open: which target for the Jet samples.
+R = 0.4 rho jet above 20 GeV, jet E_T removed) is filled too.
+Target rule (Tanner, 2026-12-23): the sum-E_T distribution of the data entries that enter the plot. Cones, windows and
+event-level histograms: min-bias data of the class. Jet histograms: jet-like target through `jetweights=<file>` (second
+PPG04Weights.C file, target "jet"; classes without a jet target keep the min-bias weight).
 Window k against centrality: `plot_window_k.C`, `plots/window/window_k_full_{auau,oo}_data_z60.pdf` (fit-range spread
 about 0.02 on k); not yet in the drafts.
 Drafts live in the final Overleaf projects: `overleaf_final/note/main.tex` (20 pages) and `overleaf_final/paper/main.tex`

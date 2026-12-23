@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # PPG-04 histograms from the trees, one job = one line of a job list.
-#   hists_v3.sh <job list> <line from 0> <outdir> <weight file or none> <scales em,ih,oh> <sum E_T bins> <sum E_T max> [events]
+#   hists_v3.sh <job list> <line from 0> <outdir> <weight file or none> <scales em,ih,oh> <sum E_T bins> <sum E_T max> [events] [jet weight file]
 # v3 ( 2026-12-23 ): runs PPG04Hists_v3.C ( as v2, with the simulation event weights w_z x w_x of PPG04Weights.C
 # applied at fill and E'_T from the HIJING-only towers ). Weight file "none" for data and overlay.
 # Job list line: <name> <tree file> [<tree file> ...]   ->   <outdir>/ppg04hists_<name>.root
@@ -17,6 +17,7 @@ SCALES=${5:?scales em,ih,oh}
 SUMET_BINS=${6:?sum E_T bins}
 SUMET_MAX=${7:?sum E_T max}
 EVENTS=${8:--1}
+JETWEIGHTS=${9:-none}
 NCONES=10
 
 source "${PPG04_ANA:?PPG04_ANA not set}/setup.sh"
@@ -48,9 +49,14 @@ if [[ "${WEIGHTS}" != "none" ]]; then
     cp "${WEIGHTS}" weights.root
     ZARG="weights.root"
 fi
-echo "host $(hostname) name ${NAME} files $(wc -l < in.list) bytes $(du -sb in | cut -f1) events ${EVENTS} weights ${WEIGHTS} scales ${SCALES} sumet ${SUMET_BINS} ${SUMET_MAX} cones ${NCONES} start $(date '+%F %T')"
+JARG=""
+if [[ "${JETWEIGHTS}" != "none" ]]; then
+    cp "${JETWEIGHTS}" jetweights.root
+    JARG="jetweights.root"
+fi
+echo "host $(hostname) name ${NAME} files $(wc -l < in.list) bytes $(du -sb in | cut -f1) events ${EVENTS} weights ${WEIGHTS} jet weights ${JETWEIGHTS} scales ${SCALES} sumet ${SUMET_BINS} ${SUMET_MAX} cones ${NCONES} start $(date '+%F %T')"
 
-root -l -b -q "PPG04Hists_v3.C+(\"in.list\", \"hists.root\", ${EVENTS}, \"${ZARG}\", \"${SCALES}\", ${SUMET_BINS}, ${SUMET_MAX}, ${NCONES})" 2>&1 | tee job.log | tail -n 100
+root -l -b -q "PPG04Hists_v3.C+(\"in.list\", \"hists.root\", ${EVENTS}, \"${ZARG}\", \"${SCALES}\", ${SUMET_BINS}, ${SUMET_MAX}, ${NCONES}, \"${JARG}\")" 2>&1 | tee job.log | tail -n 100
 
 if ! grep -q '^PPG04Hists_v3 - OK' job.log || [[ ! -s hists.root ]]; then
     echo "ERROR: PPG04Hists_v3 did not finish"

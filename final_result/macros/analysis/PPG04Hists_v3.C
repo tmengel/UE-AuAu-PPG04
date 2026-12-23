@@ -149,7 +149,8 @@ int PPG04Hists_v3( const std::string & infile       = "ppg04tree.root",
                    const std::string & sumet_scales = "1,1,1",
                    const int sumet_nbins            = 240,
                    const double sumet_max           = 2400.,
-                   const int ncones                 = 10 )
+                   const int ncones                 = 10,
+                   const std::string & jet_weight_file = "" )
 {
     using namespace PPG04V3;
 
@@ -176,6 +177,27 @@ int PPG04Hists_v3( const std::string & infile       = "ppg04tree.root",
         fw -> Close();
         // weighted fills: keep the sum of squared weights
         TH1::SetDefaultSumw2( true );
+    }
+    // Jet histograms: their data entries are jet events, not min-bias events, so the E'_T target differs.
+    // h2_xweight of a second weight file ( PPG04Weights.C with target "jet" ) replaces w_x for the jet fills;
+    // classes without a jet target ( weight 0 there ) keep the event weight.
+    TH2D * h2_xweight_jet = nullptr;
+    if ( h2_zweight && !jet_weight_file.empty() )
+    {
+        auto * fw = TFile::Open( jet_weight_file.c_str() );
+        if ( !fw || fw -> IsZombie() )
+        {
+            std::cout << "PPG04Hists_v3 - cannot open " << jet_weight_file << std::endl;
+            return 1;
+        }
+        h2_xweight_jet = dynamic_cast< TH2D * >( fw -> Get( "h2_xweight" ) );
+        if ( !h2_xweight_jet )
+        {
+            std::cout << "PPG04Hists_v3 - no h2_xweight in " << jet_weight_file << std::endl;
+            return 1;
+        }
+        h2_xweight_jet -> SetDirectory( nullptr );
+        fw -> Close();
     }
     double scale[ k_nlayers ] = { 1, 1, 1 };
     {
@@ -579,6 +601,14 @@ int PPG04Hists_v3( const std::string & infile       = "ppg04tree.root",
             const int bz = std::min( h2_zweight -> GetNbinsY(), std::max( 1, h2_zweight -> GetYaxis() -> FindBin( zvtx ) ) );
             w = h2_zweight -> GetBinContent( cent_bin + 1, bz ) * h2_xweight -> GetBinContent( cent_bin + 1, bx );
         }
+        double w_jet = w;
+        if ( h2_xweight_jet )
+        {
+            const int bx = std::min( h2_xweight_jet -> GetNbinsY(), std::max( 1, h2_xweight_jet -> GetYaxis() -> FindBin( sumet ) ) );
+            const int bz = std::min( h2_zweight -> GetNbinsY(), std::max( 1, h2_zweight -> GetYaxis() -> FindBin( zvtx ) ) );
+            const double wj = h2_zweight -> GetBinContent( cent_bin + 1, bz ) * h2_xweight_jet -> GetBinContent( cent_bin + 1, bx );
+            if ( wj > 0 ) { w_jet = wj; }
+        }
         for ( auto * zc : active ) { static_cast< TH2 * >( zc -> h[ "h2_weight_cent" ] ) -> Fill( cent, std::min( w, 19.99 ) ); }
         if ( w <= 0 )
         {
@@ -909,7 +939,7 @@ int PPG04Hists_v3( const std::string & infile       = "ppg04tree.root",
                 {
                     continue;
                 }
-                for ( auto * hist : list ) { fill_xy( hist, cent, jet.pt -> at( i ), w ); }
+                for ( auto * hist : list ) { fill_xy( hist, cent, jet.pt -> at( i ), w_jet ); }
             }
         }
     }
