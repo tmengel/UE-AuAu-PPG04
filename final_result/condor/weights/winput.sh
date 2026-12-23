@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Inputs of the simulation event weights ( PPG04WeightInput.C ), one job = one line of a job list.
+#   winput.sh <job list> <line from 0> <outdir> <scales em,ih,oh> <sum E_T bins> <sum E_T max> <jet pt min or 0> [events]
+# Job list line: <name> <tree file> [<tree file> ...]   ->   <outdir>/ppg04winput_<name>.root
+# The trees are copied to the local scratch first ( ROOT reads on tg01 are slow, cp is not ). The job fails
+# ( exit 1, no output ) unless the macro prints its OK line. An existing output is never overwritten.
+set -eo pipefail
+
+JOBLIST=${1:?Usage: winput.sh <job list> <line from 0> <outdir> <scales> <sum E_T bins> <sum E_T max> <jet pt min> [events]}
+LINE=${2:?line}
+OUTDIR=${3:?outdir}
+SCALES=${4:?scales em,ih,oh}
+SUMET_BINS=${5:?sum E_T bins}
+SUMET_MAX=${6:?sum E_T max}
+JET_PT_MIN=${7:?jet pt min or 0}
+EVENTS=${8:--1}
+
+source "${PPG04_ANA:?PPG04_ANA not set}/setup.sh"
+set -u
+
+read -r NAME FILES <<< "$(sed -n "$((LINE + 1))p" "${JOBLIST}")"
+if [[ -z "${NAME:-}" || -z "${FILES:-}" ]]; then
+    echo "ERROR: no line ${LINE} in ${JOBLIST}"
+    exit 1
+fi
+OUT="${OUTDIR}/ppg04winput_${NAME}.root"
+if [[ -e "${OUT}" ]]; then
+    echo "ERROR: ${OUT} exists, not overwritten"
+    exit 1
+fi
+mkdir -p "${OUTDIR}"
+
+SCR=${_CONDOR_SCRATCH_DIR:-$(mktemp -d)}
+cd "${SCR}"
+mkdir -p in
+: > in.list
+for FILE in ${FILES}; do
+    cp "${FILE}" in/
+    echo "${SCR}/in/$(basename "${FILE}")" >> in.list
+done
+cp "${PPG04_ANA}/macros/analysis/PPG04WeightInput.C" .
+echo "host $(hostname) name ${NAME} files $(wc -l < in.list) bytes $(du -sb in | cut -f1) events ${EVENTS} scales ${SCALES} sumet ${SUMET_BINS} ${SUMET_MAX} jet ${JET_PT_MIN} start $(date '+%F %T')"
+
+root -l -b -q "PPG04WeightInput.C+(\"in.list\", \"winput.root\", ${EVENTS}, \"${SCALES}\", ${SUMET_BINS}, ${SUMET_MAX}, ${JET_PT_MIN})" 2>&1 | tee job.log | tail -n 100
+
+if ! grep -q '^PPG04WeightInput - OK' job.log || [[ ! -s winput.root ]]; then
+    echo "ERROR: PPG04WeightInput did not finish"
+    exit 1
+fi
+cp winput.root "${OUT}.tmp"
+mv "${OUT}.tmp" "${OUT}"
+rm -rf in
+echo "OK name ${NAME} $(grep '^PPG04WeightInput - OK' job.log | awk '{ print $4 }') entries size $(stat -c %s "${OUT}") end $(date '+%F %T')"
