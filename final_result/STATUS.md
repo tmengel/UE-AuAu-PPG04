@@ -1,6 +1,6 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-22 (evening, histogram pass submitted)_
+_Last updated: 2026-12-22 (night, selection verified, first full-statistics data plots)_
 
 ## Current focus
 Histogram pass RUNNING on condor (submitted 2026-12-22 evening, approved by Tanner): 517 jobs, clusters 669254-669269,
@@ -67,7 +67,25 @@ checked at submission (2026-12-18) only by job counts and the local tests.
 - GPFS outage 2026-12-19 09:02: running embed jobs exited without output, 7551 O+O embed jobs held (stale file handle).
   Retry lists (same seeds) for lines without output: overlay_{auau,oo}_embed_retry1.list; nothing was overwritten.
 
+## Selection check and sim-data comparison (2026-12-22 night)
+- Selection verified in code, job counters and trees (one data tree per species, one Au+Au overlay tree): all entries have
+  is_minbias = 1, a scaled GL1 bit of 10/12/13/14, |z| < 60 cm, bunch class 0/1/2 with |t0 - t0(run)| < 2.5 / 7.5 ns; TDC-flag
+  veto removes 2.1 % (Au+Au) and 3.3 % (O+O) after the vertex cut. Overlay prep and overlay tree macros carry the same chain.
+  Simulation trees: valid MBD vertex with |z| < 60 cm only; the 6 % (3 %) of events with is_minbias = 0 are exactly the ones
+  without centrality, skipped by PPG04Hists.C. No trigger, TDC or bunch emulation in simulation.
+- z vertex: data Au+Au mean +2.0 cm, RMS 11.2 cm; O+O +0.6, 8.3; simulation Au+Au 0.2, 13.7; O+O 0.3, 12.2. Overlay follows data.
+  The hists_v001 pass is unweighted.
+- Proposed `_v2` histogram pass (NOT written, needs approval): w(z) = data / simulation per species for the simulation blocks,
+  a calorimeter sum-E_T axis next to centrality (data footing E'_T = 0.99 / 1.29 / 1.34 x layer sums as in ppg14), and several
+  cones per event from the tower maps.
+- Full-statistics data (75 of 76 Au+Au files, 90 of 90 O+O, merged in scratch only): R = 0.4 sigma, 0-10 % to 70-80 %,
+  iterative 5.12, 4.45, 3.70, 2.96, 2.29, 1.77, 1.37, 1.11; shuffled 3.82 ... 0.97; fixed-N 3.87 ... 0.99. Shuffled / fixed-N =
+  0.982 to 0.986 at all centralities = the finite-population factor sqrt( 1 - n/N ) = 0.982 of drawing without replacement
+  (cone = 3.6 % of the acceptance). Gamma fits fail in peripheral classes (chi2/ndf 1831 / 147 at 60-70 %).
+  Plots: `plots/rc/rc_{dist,width}_full_{auau,oo}_data_*`.
+
 ## Open questions (need Tanner)
+0. Approve writing and submitting the `_v2` histogram pass above (z weight, sum-E_T axis, cones per event: how many?).
 1. Approve the 517-job histogram pass (above).
 2. Predicted sigma: geometric cones have fixed N, so the uncorrelated limit is sqrt( sum_L N_L sigma_L^2 )
    (shuffled cones agree with it); the preliminary form sqrt( N ( sigma^2 + mu^2 ) ) on raw towers overshoots in
