@@ -31,7 +31,11 @@ PPG04Weights.C file, target "jet"; classes without a jet target keep the min-bia
 Analytic k (2026-12-24, `plot_window_k_v2.C`, `plots/window/window_k_pred_full_{auau,oo}_data_z60.pdf`): independent towers
 give 0.490 (0.483 iterative: strip sums are zero), plus the v2 term 0.506-0.525 (iterative, peak 20-30 %) in Au+Au; data
 are 0.03-0.06 above (Au+Au), 0.03-0.04 above (O+O, no v2 term): the rest is short-range tower correlation.
-v3 simulation pass submitted on sphnxuser01 2026-12-23 (clusters 686113-686120, 177 jobs).
+v3 simulation pass done 2026-12-24: 177 / 177 OK, merged in `<species>/hists_v003/merged/ppg04hists_<species>_sim_<sample>.root`.
+Weighted HIJING against data (v2 data blocks merged in scratch only), rho set, R = 0.4, `plot_rc_sumet.C` tag `v3_*`: Au+Au
+sigma ratio 0.963, 0.955, 0.957, 0.965, 0.980, 0.998, 1.021, 1.048 (0-10 to 70-80 %); O+O 1.12 rising to 1.34 (HIJING
+tower sigma_1 0.19 against 0.16 GeV in data: noise / 220 kHz pileup suspected, not checked). HIJING window k (rho):
+Au+Au 0.553 to 0.516 (data 0.550 to 0.513), O+O 0.521 to 0.507 (data 0.534 to 0.519). z vertex closes after the weight.
 Window k against centrality: `plot_window_k.C`, `plots/window/window_k_full_{auau,oo}_data_z60.pdf` (fit-range spread
 about 0.02 on k); not yet in the drafts.
 Drafts live in the final Overleaf projects: `overleaf_final/note/main.tex` (20 pages) and `overleaf_final/paper/main.tex`
