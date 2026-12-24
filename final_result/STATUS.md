@@ -28,6 +28,10 @@ R = 0.4 rho jet above 20 GeV, jet E_T removed) is filled too.
 Target rule (Tanner, 2026-12-23): the sum-E_T distribution of the data entries that enter the plot. Cones, windows and
 event-level histograms: min-bias data of the class. Jet histograms: jet-like target through `jetweights=<file>` (second
 PPG04Weights.C file, target "jet"; classes without a jet target keep the min-bias weight).
+Analytic k (2026-12-24, `plot_window_k_v2.C`, `plots/window/window_k_pred_full_{auau,oo}_data_z60.pdf`): independent towers
+give 0.490 (0.483 iterative: strip sums are zero), plus the v2 term 0.506-0.525 (iterative, peak 20-30 %) in Au+Au; data
+are 0.03-0.06 above (Au+Au), 0.03-0.04 above (O+O, no v2 term): the rest is short-range tower correlation.
+v3 simulation pass submitted on sphnxuser01 2026-12-23 (clusters 686113-686120, 177 jobs).
 Window k against centrality: `plot_window_k.C`, `plots/window/window_k_full_{auau,oo}_data_z60.pdf` (fit-range spread
 about 0.02 on k); not yet in the drafts.
 Drafts live in the final Overleaf projects: `overleaf_final/note/main.tex` (20 pages) and `overleaf_final/paper/main.tex`
