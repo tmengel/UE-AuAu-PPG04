@@ -71,3 +71,15 @@
   probe numbers. Left open: the same decomposition for the rho tower sets; probe pass not submitted; v2 pass not re-checked.
 - Old note / conference note have no centrality systematic and no systematics table (statistical only; fit-range
   systematic on k; calibration effect quoted as 1.2-1.3 % from the dE_T/deta note).
+
+## 2026-12-28: truth -> reco sum E_T map for the O+O Jet samples
+- PPG-22 form in own code: truth sum E_T of the HIJING event (G4Hits GenEvent) mapped to reco sum E'_T with mu(t),
+  sigma(t) from min-bias HIJING (`calib/oo_sim/sumet_map_v1.root`), applied event by event to Jet12/20/30.
+  Passes: sumet_v001 (cluster 672520, truth files good, summaries faulty), sumet_v002 (672521, 100 / 100 OK, all
+  events matched), winput_v002 (672522-24, 15 / 15), hists_v004 (672525-27, 15 / 15, merged in `oo/hists_v004/merged/`).
+- Bug found and fixed: evtseq of run 35 wraps at 100000, so segment = (evtseq - 1) / 1000 matched 20 % of the events;
+  `PPG04SumEtFriend_v2.C` joins by evtseq within the tree file. v001 summaries kept, marked faulty.
+- Weights `weights_<sample>_v2.root`: N_eff / N 0.57-0.65 (z weight only before). Jet target: 2 data events, falls back.
+- Decision (Tanner): condor campaigns under 250 jobs are submitted without asking.
+- Open: Gaussian smear gives negative x_map for 10-17 % of peripheral events; mapped RMS 5-20 % too wide; no figures
+  of the v4 Jet samples yet. Commit a83a478 (code), not pushed.
