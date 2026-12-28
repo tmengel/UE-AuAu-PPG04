@@ -1,0 +1,15 @@
+# Inputs of the simulation event weights ( PPG04WeightInput_v2.C ). Submit from the project directory:
+#   condor_submit condor/weights/winput_v2.job joblist=<abs list> njobs=<lines> outdir=<abs dir> scales=<em,ih,oh> \
+#       sumetbins=<n> sumetmax=<GeV> jetpt=<GeV or 0> mapfile=<abs file or none> sumetdir=<abs dir or none> tag=<name>
+Universe        = vanilla
+initialDir      = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable      = condor/weights/winput_v2.sh
+Arguments       = "$(joblist) $(Process) $(outdir) $(scales) $(sumetbins) $(sumetmax) $(jetpt) -1 $(mapfile) $(sumetdir)"
+environment     = "PPG04_ANA=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result"
+request_memory  = 2GB
+request_disk    = 8GB
+batch_name      = ppg04_$(tag)
+Output          = condor/logs/$(tag)/job_$(Process).out
+Error           = condor/logs/$(tag)/job_$(Process).err
+Log             = /tmp/condorjob-tmengel.log
+Queue $(njobs)
