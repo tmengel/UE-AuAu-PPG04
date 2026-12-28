@@ -1,13 +1,12 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-23 (simulation weights derived, v3 pass waits for submission on sphnxuser01)_
+_Last updated: 2026-12-28 (truth -> reco sum E_T map for the O+O Jet samples: code tested, condor pass waits for approval)_
 
 ## Current focus
 Simulation weights, state 2026-12-23 15:00: weight-input pass 343 / 343 OK (merged files in
 `<species>/winput_v001/merged/`), probe pass 237 / 237 OK (not merged yet). Weight files written:
 `calib/{sim,oo_sim}/weights_<sample>_v1.root` (min-bias target) and `weights_<sample>_jet_v1.root` (jet target, classes
-with < 500 target events get weight 0 = fall back to the min-bias weight). v3 simulation histogram pass (177 jobs,
-`condor/hists/submit_v3_sim.sh`) handed to the wsl2-user session: it submits on sphnxuser01 after Tanner's go there.
+with < 500 target events get weight 0 = fall back to the min-bias weight). v3 simulation histogram pass: done (see below).
 Weight results: Au+Au HIJING sum E'_T is 6 % (0-10 %) to 15-18 % (10-50 %) below data, 12 % above at 70-80 %; after the
 weight the mean and RMS agree to < 0.1 %; N_eff / N = 0.79, 0.49, 0.46, 0.49, 0.61, 0.77, 0.89, 0.85 (0-10 to 70-80 %),
 max w_x about 10 (10-40 %). O+O HIJING within 7 % of data, N_eff / N about 0.69. z cap of 3 touches < 0.05 % of events.
@@ -16,6 +15,19 @@ Jet target (leading R = 0.4 rho jet above 20 GeV): 8057 Au+Au data events, usabl
 O+O Jet12/20/30 trees have no HIJING-only towers: sum E'_T contains the PYTHIA event (mean 94 to 134 GeV against 70 in
 data, 0-10 %), the E'_T weight does not close (N_eff 1-25 %). These samples get the z weight only (x_rebin = 1200).
 Control figures: `plots/weights/sim_weights_{x,z}_<tag>_c<lo>_<hi>.pdf`, five copies and the two k plots in `plots/final/`.
+PPG-22 truth -> reco map for the O+O Jet12/20/30 samples (Tanner, 2026-12-28; replaces "z weight only"): chain
+`PPG04TruthSumEt.C` (truth sum E_T of the HIJING GenEvent from the min-bias G4Hits, standalone g++ build) ->
+`PPG04SumEtFriend.C` (tree "X" per tree file: x_raw, truth t, joined by segment = (evtseq - 1) / 1000 and evtseq) ->
+`PPG04TruthRecoMap.C` (derive mu(t) = pol2, sigma^2(t) = pol2 from min-bias HIJING; apply: tree "M" with x_map).
+Condor: `condor/sumet/{sumet.sh,sumet.job,submit_sumet_v001.sh}` (100 jobs, output `oo/sumet_v001/`), tested locally on
+index 0 with 300 events; NOT submitted. Still to write: weight-input and histogram versions that read x_map for the
+O+O Jet samples, new weight files `_v2`. First numbers (segments 0-4, 4396 min-bias events): x = 1.0 + 1.11 t,
+sigma about 10 GeV independent of t (8.5 GeV already for events with t < 1 GeV: noise plus a positive pileup tail,
+skewness 1.6); closure of the class mean within 6 % (0-10 %), mapped RMS 15-25 % too wide above 70 % (the residual
+is correlated with the MBD class). Jet and min-bias DSTs of a segment share the HIJING event (b identical, all
+events matched). Jet12 cent_bin is on average 7.7 percentiles more central than its min-bias partner (the PYTHIA
+event adds MBD charge): mapped HIJING x in the Jet12 0-10 % class is 61 GeV against 67 (min-bias HIJING) and 70 (data).
+Jet-target weight (Tanner "Sure", 2026-12-28, read as: keep the fallback to the min-bias weight outside 0-20 % Au+Au).
 Simulation weights (Tanner, 2026-12-23): every simulation histogram is filled with w = w_z x w_x as in PPG-14: z-vertex
 ratio data / simulation per centrality class (cap 3), times a weight in sum E'_T of the HIJING-only towers within the
 class (bins with < 20 simulated events take the nearest used bin, mean 1 per class). Chain, tested locally only:
