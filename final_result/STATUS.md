@@ -40,8 +40,8 @@ the drafts; open physics items below.
 2. O+O HIJING excess is in the activity-independent term s only (kappa agrees): separate noise from 220 kHz pileup
    (no-pileup O+O HIJING, or noise-only towers data against simulation). Au+Au HIJING s is 13 % high as well.
 2b. Truth kappa: more Au+Au events (2000 now, condor), pi0 decays, single-particle response for the detector statement.
-2c. Cumulants of the set without flow modulation (is flow the driver of the kappa4/kappa3 rise with R?); does run 31
-   HIJING have a flow afterburner; HCal tower variance 27 % low in Au+Au HIJING.
+2c. HCal tower variance 27 % low in Au+Au HIJING. Window closure 3 % at 12x12: needs a correlator resolved in eta
+   position and the masked-window selection (corr_v2 pass), not done.
 3. Embedded probe: mechanism of the anticorrelation between delta_data and dUE (not investigated); produce the
    missing O+O data segments so more than three O+O overlay files match. v2-term and weights of the k prediction
    not re-checked.
@@ -117,6 +117,9 @@ the drafts; open physics items below.
 - Cumulants (rho, R = 0.4, 0-10 / 20-30 / 40-50 / 60-70 %): Au+Au skewness 0.31, 0.41, 0.52, 0.57; kappa4/kappa3 4.98,
   4.29, 3.47, 3.00 GeV (R = 0.2: 2.2-2.5 flat; R = 0.6: 8.9 to 3.8); O+O 2.7-2.8 flat. gamma2/gamma1^2 = 2.9-3.7 (Gamma:
   1.5). Weighted HIJING reproduces Au+Au. The rise with R and centrality means correlated sources.
+  Flow is not the driver: without flow modulation kappa4/kappa3 (0-10 %) is 2.43 / 4.38 / 7.35 GeV (R = 0.2 / 0.4 / 0.6),
+  below the set with modulation (2.50 / 4.98 / 8.90); shuffled 1.86 / 2.31 / 3.13. `plot_rc_cum_flow.C`. Run 31 HIJING
+  has a flow afterburner with event-by-event fluctuations (Tanner, 2026-12-29).
 - Tower correlator (rho, Au+Au 0-10 %): r = 0.084 (phi neighbor), 0.096 (eta), 0.029 (diagonal), < 0.02 at two towers;
   HIJING within 0.006 in all classes, but its HCal tower variance is 27 % low. O+O: 0.055 / 0.076; HIJING tower variance
   46-108 % high, all EMCal, r diluted (the s term). Pair sum / measured cone sigma: 0.990-1.014 (Au+Au), 0.973-1.008

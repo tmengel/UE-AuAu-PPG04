@@ -150,3 +150,10 @@
   now `[!htbp]` (they had all drifted to the end). Stray draft copies in the old Overleaf checkouts removed; one
   working copy each. Rule: compile, view and push at every major draft update.
 - Open: cumulants without flow modulation, flow in run 31 HIJING, low HCal variance in Au+Au HIJING.
+
+## 2026-12-29: cumulants without flow modulation
+- `plot_rc_cum_flow.C` -> `plots/rc/rc_k4k3_flow_final_auau_r0{2,4,6}.pdf` (copies in `plots/final/`, note figure). kappa4/kappa3 without flow
+  modulation rises with R as with it and is 12-17 % lower in 0-10 % (negative kappa4 of an unsubtracted cos 2 dphi term): flow is not the driver.
+- Tanner: run 31 HIJING has a flow afterburner with event-by-event fluctuations; todo removed from the note.
+- Drafts compiled and pushed to Overleaf (note 37 pages, paper 18 pages).
+- Open: 3 % window closure at 12x12 (needs corr_v2 with eta-position dependence).
