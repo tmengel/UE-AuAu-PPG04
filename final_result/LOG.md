@@ -108,3 +108,19 @@
   understood); probe bias -0.8 GeV (Au+Au) / -0.4 GeV (O+O) and 6-11 % excess width with rho, larger with iterative.
 - Left open: cause of the O+O HIJING excess; probe zero-suppression separation; systematic variations still from
   hists_v001; placeholders for energy scale and centrality; push of the analysis repo (asked).
+
+## 2026-12-28: physics concerns, part 1 (figures for the paper, Gamma fits, variance decomposition, truth kappa)
+- Tanner: "resolve all physics concerns", "always use a plot instead of a table for the paper", "the gamma fits look
+  off". Paper: all four tables replaced by figures (`plot_rc_summary.C`, `plot_rc_syst.C`), 2 % width figure dropped,
+  14 pages, Overleaf `5899004`. Note: 30 pages, Overleaf `9a4c03e`.
+- Gamma fits (`plot_rc_dist_v2.C`, tag final2): a single Gamma fails everywhere; Gamma folded with a Gaussian is
+  acceptable in central Au+Au only (122/111) and is kept as an empirical description, parameters not interpreted.
+- `plot_rc_var_mu.C`: sigma^2 = s^2 + kappa <E_T^cone>. kappa equal in Au+Au, O+O and HIJING; s = tower-noise sum. The
+  O+O HIJING excess (12-34 % in sigma) is entirely in s: noise or pileup of the simulation, not particle production.
+- `PPG04TruthKappa.C` on HepMC of G4Hits (30 O+O files, 10 Au+Au files, run interactively, I/O bound on lustre):
+  <e^2>/<e> = 0.75 GeV, cone slope 0.76-0.81 GeV in O+O. Corrects an earlier statement of mine to Tanner: the rise of
+  the measured kappa with R is mostly detector (shower sharing), not particle correlation. Outputs: tg01
+  `truthkappa_v001/`.
+- Paper: "lower bound" sentence on the embedded probe softened (zero-suppression change not separated).
+- Left open: probe decomposition (PPG04Probe_v2), re-check of the analytic k, Au+Au truth kappa statistics, noise
+  against pileup in the O+O simulation, new observables proposed to Tanner (no reply), push of the analysis repo.

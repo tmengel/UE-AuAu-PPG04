@@ -1,11 +1,12 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-28 (updated final result: second-pass numbers, weighted HIJING, k against centrality, embedded probe in both drafts)_
+_Last updated: 2026-12-28 (paper tables -> figures, folded Gamma fits, variance against cone energy, particle-level HIJING slope)_
 
 ## Current focus
-Updated final result is in the two final Overleaf projects (pushed 2026-12-28): `overleaf_final/note/main.tex` (27 pages)
-and `overleaf_final/paper/main.tex` (12 pages). All central values and figures now come from the second histogram pass
-(10 cones per event), the weighted simulation passes and the full embedded-probe pass. Waiting for Tanner to read.
+Resolving the physics concerns of the drafts (Tanner 2026-12-28). Done: paper has figures only (no tables), Gamma fits
+redone (single Gamma fails, folded form empirical), sigma^2 = s^2 + kappa <E_T^cone> decomposition, particle-level
+HIJING kappa. Both drafts pushed to Overleaf (note `9a4c03e`, 30 pages; paper `5899004`, 14 pages). Not done: probe
+decomposition, re-check of the analytic k, new observables (two-window correlator, cumulants; proposed, no reply).
 
 ## State
 - Inputs of the result (all merged, official, on tg01 under `/sphenix/tg/tg01/jets/tmengel/ppg04/`, README there):
@@ -18,19 +19,24 @@ and `overleaf_final/paper/main.tex` (12 pages). All central values and figures n
   `weights_<sample>_v3.root` with `calib/oo_sim/sumet_map_v2.root`. Chain and closure numbers: LOG.md 2026-12-23 to 28.
 - Figures: `plots/{rc,window,validation,probe,weights}/` with tag `final_*`; curated copies in `plots/final/` (85) and
   in `fig/final/` of both Overleaf projects. Flow and threshold figures keep the tag `full_*` (inputs unchanged).
+- New plot macros: `plot_rc_summary.C` (sigma all R, methods, prediction), `plot_rc_syst.C` (from PPG04Syst /
+  PPG04LayerCov text rows), `plot_rc_dist_v2.C` (Gamma and Gamma x Gauss fits, tag `final2`), `plot_rc_var_mu.C`;
+  `macros/analysis/PPG04TruthKappa.C` (standalone g++ on G4Hits HepMC) + `PPG04TruthKappaFit.C`; output
+  `truthkappa_v001/` on tg01.
 - Plot macros (`macros/plotting/`): `plot_rc_width.C`, `plot_rc_dist.C`, `plot_window_scaling.C`, `plot_window_k_v2.C`,
   `plot_validation.C`, `plot_rc_sumet.C`, `plot_probe.C`, `plot_sim_weights.C`, `plot_flow.C`, `plot_thresh.C`.
 - Compile the drafts with `TEXINPUTS=.:/sphenix/user/tmengel/jstgtf03/note/ananote/localtex//: BSTINPUTS=.:<same>:`.
 - Superseded, kept, do not use: `oo/sumet_v001/{hijing,Jet12,Jet20,Jet30}` (FAULTY), `oo/winput_v002`, `oo/hists_v004`,
   `sumet_map_v1.root`, weights `_v2`, v002 simulation blocks, `note/main_final.tex`, `paper/main_final.tex`.
 - Never edit macros, wrappers or calib files that results depend on: write a new version.
-- Local commits not pushed to origin Working (at `9b74037`): `1efc6bf` and this checkpoint. Condor queue empty.
+- Local commits not pushed to origin Working (at `9b74037`): `1efc6bf`, `3f6df07` and this checkpoint. Condor queue empty.
 
 ## Next steps
 1. Tanner reads the note and PRC drafts.
-2. O+O HIJING cone width 12-34 % above data: find the cause (tower sigma_1 0.19 against 0.16 GeV; noise or 220 kHz
-   pileup suspected; test: no-pileup O+O HIJING, or noise-only towers data against simulation).
-3. Embedded probe: separate zero-suppression change from background-estimate bias; produce the missing O+O data
+2. O+O HIJING excess is in the activity-independent term s only (kappa agrees): separate noise from 220 kHz pileup
+   (no-pileup O+O HIJING, or noise-only towers data against simulation). Au+Au HIJING s is 13 % high as well.
+2b. Truth kappa: more Au+Au events (2000 now, condor), pi0 decays, single-particle response for the detector statement.
+3. Embedded probe (`PPG04Probe_v2.C`, not written): separate zero-suppression change from background-estimate bias; produce the missing O+O data
    segments so more than three O+O overlay files match.
 4. Replace the placeholder systematics inputs (open questions 8, 9); evaluate zero suppression / noise, pileup and
    bunch class, calibration version; redo the systematic variations on a 10-cone pass.
@@ -77,13 +83,26 @@ and `overleaf_final/paper/main.tex` (12 pages). All central values and figures n
   JES / JER do not enter cones or windows; sigma is the b term of the JER (b / p_T = 17 % at 30 GeV, R = 0.4, 0-10 %).
 - Flow: sEPD resolution 0.40 (5-10 %), 0.535 (20-25 %); EMCal v2 2.0 % (0-5 %) to 6.5 % (40-50 %); residual after the
   subtraction 0.10-0.17 % EMCal. O+O has no event-plane branches.
-- Gamma fits: a single Gamma does not describe the distributions at full statistics (chi2/ndf 369/120 to 1787/37).
 - Threshold study: a tower threshold does not make real cones follow the Poisson prediction (cones stay 15 % above
   shuffled cones at every threshold).
 - Overlay rho shift: rho absorbs 9-10 GeV of embedded EM energy; -0.42 GeV per R = 0.4 cone in O+O, -0.6 GeV in central
   Au+Au; overlay random cones are not usable for the UE width.
 - Simulation weights: Au+Au HIJING sum E'_T 6 % (0-10 %) to 15-18 % (10-50 %) below data; after the weight mean and RMS
   agree to < 0.1 %; N_eff / N 0.46-0.89 (Au+Au), 0.69 (O+O), 0.59-0.68 (O+O Jet samples with the map).
+
+- Variance decomposition sigma^2 = s^2 + kappa <E_T^cone,raw> (rho, fit at low cone energy), s / kappa [GeV], R = 0.2 /
+  0.4 / 0.6: Au+Au data 0.436/0.487, 0.884/0.573, 1.310/0.594; O+O data 0.409/0.477, 0.858/0.569, 1.303/0.603; HIJING
+  Au+Au 0.492/0.473, 0.996/0.563, 1.481/0.585; HIJING O+O 0.601/0.483, 1.216/0.581, 1.813/0.625. kappa is the same in
+  both systems and in HIJING (3 %); s is the tower-noise sum (+4-11 %); the O+O HIJING excess is all in s.
+  `plot_rc_var_mu.C`, `plots/rc/rc_var_mu_final_*`.
+- Particle-level HIJING (|eta| < 1.1, final state, pi0 undecayed): <e> 0.49 GeV, <e^2>/<e> 0.750 GeV (1.5 <e>); cone
+  slope O+O 0.760 / 0.805 / 0.813 GeV (R = 0.2 / 0.4 / 0.6), i.e. correlations add 1-8 %; Au+Au (2000 events) 0.80 / 0.92 /
+  0.98, poor fits. Measured kappa = 0.63-0.74 x particle level (effective response, not verified); the measured rise of
+  kappa with R (24 %) is mostly a detector effect (7 % at particle level).
+- Gamma fits (v002, rho, R = 0.4, Au+Au 0-10 to 60-70 %): single Gamma chi2/ndf 3082/112 to 23159/38; Gamma x Gauss
+  122/111, 328/82, 608/56, 2569/37; O+O 1028/38 to 6709/28. Empirical only. `plot_rc_dist_v2.C`.
+- Systematics figure (`plot_rc_syst.C`, edges = mean of the two shifts): Au+Au total 3.5-4.4 %, O+O 2.9-3.2 %; O+O
+  energy-scale c_L from the iterative set (no rho-set PPG04LayerCov output for O+O).
 
 ## Facts worth keeping (production)
 - Selection: MBD min-bias, scaled GL1 bit 10/12/13/14, |z| < 60 cm, bunch class 0/1/2, TDC-flag veto (removes 2.1 %
