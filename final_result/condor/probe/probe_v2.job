@@ -1,0 +1,15 @@
+# PPG-04 embedded probe ( PPG04Probe_v2.C ). Submit from the project directory:
+#   mkdir -p condor/logs/<tag>
+#   condor_submit condor/probe/probe_v2.job joblist=<abs list> njobs=<lines> outdir=<abs dir> minpt=<GeV> tag=<name>
+Universe        = vanilla
+initialDir      = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable      = condor/probe/probe_v2.sh
+Arguments       = "$(joblist) $(Process) $(outdir) $(minpt)"
+environment     = "PPG04_ANA=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result"
+request_memory  = 3GB
+request_disk    = 8GB
+batch_name      = ppg04_$(tag)
+Output          = condor/logs/$(tag)/job_$(Process).out
+Error           = condor/logs/$(tag)/job_$(Process).err
+Log             = /tmp/condorjob-tmengel.log
+Queue $(njobs)

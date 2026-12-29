@@ -1,18 +1,19 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-28 (paper tables -> figures, folded Gamma fits, variance against cone energy, particle-level HIJING slope)_
+_Last updated: 2026-12-28 (probe decomposition, analytic-k toy check)_
 
 ## Current focus
 Resolving the physics concerns of the drafts (Tanner 2026-12-28). Done: paper has figures only (no tables), Gamma fits
 redone (single Gamma fails, folded form empirical), sigma^2 = s^2 + kappa <E_T^cone> decomposition, particle-level
-HIJING kappa. Both drafts pushed to Overleaf (note `9a4c03e`, 30 pages; paper `5899004`, 14 pages). Not done: probe
-decomposition, re-check of the analytic k, new observables (two-window correlator, cumulants; proposed, no reply).
+HIJING kappa. Probe decomposition done (probe_v002): the probe excess is the response of the background estimate to the jet.
+Analytic k formula confirmed with a toy. Both drafts pushed to Overleaf (note `f738a40`, 31 pages; paper `1e9a069`,
+14 pages). Not done: new observables (two-window correlator, cumulants; proposed, no reply).
 
 ## State
 - Inputs of the result (all merged, official, on tg01 under `/sphenix/tg/tg01/jets/tmengel/ppg04/`, README there):
   data and overlay `{auau,oo}/hists_v002/merged/`; simulation `{auau,oo}/hists_v003/merged/` (Au+Au all samples, O+O
   hijing) and `oo/hists_v005/merged/` (O+O Jet12/20/30, truth -> reco map per centrality class); probe
-  `{auau,oo}/probe_v001/merged/`; threshold `thresh_v001/merged/`. Systematic variations are still from hists_v001
+  `{auau,oo}/probe_v002/merged/` (v001 kept; v002 = v001 content + decomposition); threshold `thresh_v001/merged/`. Systematic variations are still from hists_v001
   (one cone per event; central values agree with v002 to the third digit).
 - Simulation weights w = w_z x w_x (PPG-14 style): `calib/{sim,oo_sim}/weights_<sample>_v1.root`, jet target
   `_jet_v1.root` (usable in Au+Au 0-10 and 10-20 % only, fallback to min-bias weight elsewhere); O+O Jet samples
@@ -29,15 +30,19 @@ decomposition, re-check of the analytic k, new observables (two-window correlato
 - Superseded, kept, do not use: `oo/sumet_v001/{hijing,Jet12,Jet20,Jet30}` (FAULTY), `oo/winput_v002`, `oo/hists_v004`,
   `sumet_map_v1.root`, weights `_v2`, v002 simulation blocks, `note/main_final.tex`, `paper/main_final.tex`.
 - Never edit macros, wrappers or calib files that results depend on: write a new version.
-- Local commits not pushed to origin Working (at `9b74037`): `1efc6bf`, `3f6df07` and this checkpoint. Condor queue empty.
+- Probe v2: `macros/analysis/PPG04Probe_v2.C`, `condor/probe/{probe_v2.sh,probe_v2.job,submit_v002.sh}` (237 jobs, all
+  OK), `plot_probe_v2.C` -> `plots/probe/probe_decomp_final_*` (Jet20 copies in `plots/final/` and both Overleaf projects).
+- Local commits not pushed to origin Working (at `9b74037`): `1efc6bf`, `3f6df07`, `9330308` and this checkpoint. Condor
+  queue empty.
 
 ## Next steps
 1. Tanner reads the note and PRC drafts.
 2. O+O HIJING excess is in the activity-independent term s only (kappa agrees): separate noise from 220 kHz pileup
    (no-pileup O+O HIJING, or noise-only towers data against simulation). Au+Au HIJING s is 13 % high as well.
 2b. Truth kappa: more Au+Au events (2000 now, condor), pi0 decays, single-particle response for the detector statement.
-3. Embedded probe (`PPG04Probe_v2.C`, not written): separate zero-suppression change from background-estimate bias; produce the missing O+O data
-   segments so more than three O+O overlay files match.
+3. Embedded probe: mechanism of the anticorrelation between delta_data and dUE (not investigated); produce the
+   missing O+O data segments so more than three O+O overlay files match. v2-term and weights of the k prediction
+   not re-checked.
 4. Replace the placeholder systematics inputs (open questions 8, 9); evaluate zero suppression / noise, pileup and
    bunch class, calibration version; redo the systematic variations on a 10-cone pass.
 5. Rho-set width decomposition; STAR / ALICE / ATLAS comparison section; Jet-sample cross-section weights (ppg14:
@@ -78,6 +83,12 @@ decomposition, re-check of the analytic k, new observables (two-window correlato
   -0.39, -0.34 / 1.058, 1.059, 1.061, 1.067; iterative: -1.06, -1.04, -1.05, -1.07 / 1.262, 1.296, 1.337, 1.401.
   Jet10 / Jet30 Au+Au rho means -0.9 / -0.6. R = 0.2 rho: means -0.15 to -0.20, ratios 1.03-1.04. The rho method has
   the smaller bias and excess width in both species. `plot_probe.C`, `plots/probe/probe_dist_final_*`.
+- Probe decomposition (probe_v002, Jet20, R = 0.4): delta_probe = delta_data - dUE exactly. RMS(delta_data) / random
+  cone = 0.996-1.008 everywhere (closure: the embedded axis is uncorrelated with the event). dUE mean / RMS [GeV]:
+  Au+Au rho +0.74/1.38 to +0.71/0.58, iterative +0.96/1.13 to +1.07/0.82; O+O rho +0.46/0.37 to +0.34/0.26, iterative
+  +1.06/0.80. corr(delta_data, dUE): Au+Au rho -0.13 to -0.19, iterative -0.21 to -0.51; O+O -0.09 to -0.20. The whole
+  probe excess and its mean are the response of the estimate to the jet; zero suppression does not enter delta.
+- Analytic k: toy of independent towers reproduces `IndependentVariance` to 1 % (k = 0.491 / 0.483 confirmed).
 - Systematics (hists_v001, R = 0.4, 0-10 / 40-50 / 60-70 %): Au+Au total 3.9 / 4.5 / 3.9 %, O+O 3.3 / 3.0 / 2.9 %,
   dominated by the placeholder energy scale (c_L = 0.69 / 0.05 / 0.26 EM / IH / OH in central Au+Au) and class edges.
   JES / JER do not enter cones or windows; sigma is the b term of the JER (b / p_T = 17 % at 30 GeV, R = 0.4, 0-10 %).

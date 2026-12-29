@@ -124,3 +124,15 @@
 - Paper: "lower bound" sentence on the embedded probe softened (zero-suppression change not separated).
 - Left open: probe decomposition (PPG04Probe_v2), re-check of the analytic k, Au+Au truth kappa statistics, noise
   against pileup in the O+O simulation, new observables proposed to Tanner (no reply), push of the analysis repo.
+
+## 2026-12-28: physics concerns, part 2 (probe decomposition, analytic k)
+- `PPG04Probe_v2.C` + `condor/probe/probe_v2.{sh,job}`, `submit_v002.sh`: 237 jobs, all OK; outputs and merges on tg01
+  `{auau,oo}/probe_v002/` (README extended). `plot_probe_v2.C` -> `plots/probe/probe_decomp_final_*`.
+- Result: delta_probe = delta_data - dUE; delta_data has the random-cone width within 1 % (a closure, the embedded
+  axis is uncorrelated with the data event); the probe excess width (6-12 % rho, 13-40 % iterative) and the negative
+  mean are var(dUE) - 2 cov, i.e. the response of the background estimate to the jet. Zero suppression is inside the
+  embedded signal and cancels. Replaces the "random cones underestimate the background term" wording and the
+  zero-suppression todos in paper (new Fig. 10, Overleaf `1e9a069`) and note (31 pages, `f738a40`).
+- Toy (independent exponential towers) reproduces `PlotWindowKv2::IndependentVariance`: 0.999 (1x1) to 0.991 (12x12).
+- Left open: mechanism of the anticorrelation; v2 term and weights of the k prediction; Au+Au truth kappa statistics;
+  noise against pileup in the O+O simulation; new observables (no reply); push of the analysis repo.
