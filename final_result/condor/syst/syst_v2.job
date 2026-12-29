@@ -1,0 +1,15 @@
+# PPG-04 tree-level systematics inputs ( PPG04SystTree.C ). Submit from the project directory:
+#   condor_submit condor/syst/syst_v2.job joblist=<abs list> njobs=<lines> outdir=<abs dir> sets=<rho,sub1> tag=<name>
+Universe        = vanilla
+initialDir      = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable      = condor/syst/syst_v2.sh
+Arguments       = "$(joblist) $(Process) $(outdir) $(sets) -1"
+environment     = "PPG04_ANA=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result"
+request_memory  = 2GB
+request_disk    = 8GB
+PeriodicHold    = (NumJobStarts>=1 && JobStatus == 1)
+batch_name      = ppg04_$(tag)
+Output          = condor/logs/$(tag)/job_$(Process).out
+Error           = condor/logs/$(tag)/job_$(Process).err
+Log             = /tmp/condorjob-tmengel.log
+Queue $(njobs)

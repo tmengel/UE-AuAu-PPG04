@@ -1,0 +1,15 @@
+# PPG-04 jet-conditioned cones and vetoed overlay cones ( PPG04JetCone.C ). Submit from the project directory:
+#   mkdir -p condor/logs/<tag>
+#   condor_submit condor/jetcone/jetcone.job joblist=<abs list> njobs=<lines> outdir=<abs dir> tag=<name>
+Universe        = vanilla
+initialDir      = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable      = condor/jetcone/jetcone.sh
+Arguments       = "$(joblist) $(Process) $(outdir)"
+environment     = "PPG04_ANA=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result"
+request_memory  = 3GB
+request_disk    = 8GB
+batch_name      = ppg04_$(tag)
+Output          = condor/logs/$(tag)/job_$(Process).out
+Error           = condor/logs/$(tag)/job_$(Process).err
+Log             = /tmp/condorjob-tmengel.log
+Queue $(njobs)

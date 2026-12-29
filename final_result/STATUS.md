@@ -1,11 +1,12 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-29 (cumulants, tower correlator)_
+_Last updated: 2026-12-29 (open-item sweep: systematics, decomposition, probe mechanism, veto cones)_
 
 ## Current focus
-Cumulants of the cone distribution and the two-tower correlator are done and in both drafts (note `61b86d0`, 36 pages;
-paper `feca87f`, 18 pages; PDFs `overleaf_final/{note,paper}/main.pdf`, the only working copies). Next: Tanner reads
-the drafts; open physics items below.
+Open-item sweep of 2026-12-29 is in both drafts (note `036bdea`, 46 pages; paper `51afa86`, 23 pages; PDFs
+`overleaf_final/{note,paper}/main.pdf`, the only working copies). Running: no-pileup and 400 kHz O+O HIJING tree passes
+(clusters 672711 / 672712, 100 jobs, fork A item 2: noise against pileup), rest of truthkappa_v2 (672708 / 672709),
+O+O partner data segments (672705, 36 jobs). Next: Tanner reads the drafts.
 
 ## State
 - Inputs of the result (all merged, official, on tg01 under `/sphenix/tg/tg01/jets/tmengel/ppg04/`, README there):
@@ -33,35 +34,35 @@ the drafts; open physics items below.
 - Correlator: `macros/analysis/PPG04Corr.C`, `condor/corr/` (214 jobs, all OK), output `{auau,oo}/corr_v001/merged/`
   on tg01; `plot_corr.C` -> `plots/corr/corr_*_final_*`. Cumulants: `plot_rc_cumulants.C` -> `plots/rc/rc_{skew,kurt,
   k3k2,k4k3}_final_*`. Every major draft update: compile, view, push Overleaf.
-- origin Working is at `c75ec15`; this checkpoint is local. Condor queue empty.
+- Sweep 2026-12-29 (LOG.md): systematics on the 10-cone pass (`PPG04SystTree.C`, `PPG04Syst_v2.C`, `condor/syst/`,
+  `{auau,oo}/syst_v002/`, `plot_rc_syst_v2.C` tag `final4`, `plot_window_k_syst.C`); rho decomposition
+  (`plot_rc_decomp_rho.C`); probe mechanism (`PPG04ProbeMech.C`, `plot_probe_mech.C`); veto cones and dphi profile
+  (`PPG04JetCone.C`, `condor/jetcone/`, `jetcone_v001`); partner sum E'_T (`PPG04PartnerSumEt.C`, weights `_v4`,
+  `oo/hists_v006`, cross-check only); particle level with decays (`PPG04TruthKappa_v2.C`, `truthkappa_v002`, partial
+  merge); `PPG04Response.C`, `PPG04Stitch.C`, `plot_stitch.C`; tower diagnostics (`PPG04DiagTowers.C`, `PPG04DiagTree.C`).
+- origin Working is at `c75ec15`; commits since are local (push not approved yet).
 
 ## Next steps
 1. Tanner reads the note and PRC drafts.
-2. O+O HIJING excess is in the activity-independent term s only (kappa agrees): separate noise from 220 kHz pileup
-   (no-pileup O+O HIJING, or noise-only towers data against simulation). Au+Au HIJING s is 13 % high as well.
-2b. Truth kappa: more Au+Au events (2000 now, condor), pi0 decays, single-particle response for the detector statement.
-2c. HCal tower variance 27 % low in Au+Au HIJING. Window closure 3 % at 12x12: needs a correlator resolved in eta
-   position and the masked-window selection (corr_v2 pass), not done.
-3. Embedded probe: mechanism of the anticorrelation between delta_data and dUE (not investigated); produce the
-   missing O+O data segments so more than three O+O overlay files match. v2-term and weights of the k prediction
-   not re-checked.
-4. Replace the placeholder systematics inputs (open questions 8, 9); evaluate zero suppression / noise, pileup and
-   bunch class, calibration version; redo the systematic variations on a 10-cone pass.
-5. Rho-set width decomposition; STAR / ALICE / ATLAS comparison section; Jet-sample cross-section weights (ppg14:
-   Jet10 3.997e-6 b, Jet20 6.218e-8 b, Jet30 2.505e-9 b; stitching not checked).
+2. Collect fork A item 2 (noise against pileup in the O+O HIJING s term) when 672711 / 672712 finish
+   (`oo/sim_nopileup_v001`, `oo/sim_400khz_v001`, `plot_diag_towers.C` not run yet); put it in the drafts.
+3. Final truthkappa_v2 merge and fit when 672708 / 672709 are empty; update the kappa numbers if they move.
+4. O+O probe matching with the new partner data segments (`oo/data_v002_overlay_partner`, check OK lines first).
+5. Not done: ZS / noise and calibration-version systematics; corr_v2 for the 12x12 closure; Probe_v3 with the jet
+   exclusion switched off; shuffled > fixed-N in the rho set; long-range residual in the rho-with-flow set;
+   particle-level kappa against measured (ratio 0.63-0.78, mean response 0.88).
 
 ## Open questions (need Tanner)
-1. O+O trigger bits 10, 12, 13, 14: are these the MBD coincidence bits of the Run 2025 menu?
-2. Layer scales for the sum-E'_T axis: 99 % quantile ratio (used) or the ppg14 derivation? (Au+Au agree.)
-3. Which prediction is quoted: fixed-N, fixed-N plus the v2 term, or the Poisson form?
-4. Masked towers: keep all cones and sum over good towers (default) or require clean cones / area correction?
-5. Overlay: used for the embedded probe only (as in the drafts), or also cones with a truth-jet veto?
-6. O+O Jet12 cross section (not in the ppg14 table).
-7. Data centrality: Au+Au 0-5 % bin 20 % below flat and 90-95 % low; HIJING 0-5 % high. Calibration or selection?
-8. Per-layer tower energy-scale uncertainties and their correlation. Placeholder: 3 % EMCal, 10 % HCals correlated.
-9. Centrality uncertainty: placeholder is a shift of the class edges by one percentile.
-10. O+O Jet samples: take the partner min-bias event's reconstructed sum E'_T directly (89 % of events) instead of the map?
-11. Jet-wake pass and the theory comparisons proposed on 2026-12-24.
+1. Energy scale: only PPG-14 preliminary-note values exist (EMCal 2.5 %, HCal 2 % calibration, 6.8 % hadronic
+   response, no per-layer correlation). Used: 2.5 % / 2 %; with 10 % HCal the central Au+Au total is 3.7 %. Which?
+2. O+O minimum-bias efficiency and its uncertainty (Au+Au 93.6 +3.4 -3.1 % relative variation used for both).
+3. O+O trigger: read from data, only bits 12 (vertex-restricted, 93 %) and 14 fire. Confirm against the Run 2025 menu.
+4. O+O Jet12 cross section 1.4903e-6 b (run-28 table): confirm for run 35. Stitches at 0.974 +- 0.037.
+5. Au+Au width is 2-3 % larger at |z| < 10 cm than outside at the same class (tower E_T 4-6 % higher); not in
+   HIJING or O+O. Centrality against z in data? Also 0-5 % bin 20 % below flat.
+6. HCal energy per tower 25 % low in HIJING (both systems), same deposit size: particle mix, GEANT or calibration?
+7. Which prediction is quoted: fixed-N, fixed-N plus v2 term, or the Poisson form? Layer scales for sum E'_T.
+8. Jet-wake: the dphi profile is not sensitive (jet sample too small); drop or run a dedicated triggered pass?
 
 ## Key results (hists_v002, 10 cones per event, |z| < 60 cm; default = rho method, with flow in Au+Au)
 - sigma( delta E_T ) [GeV], rho, 0-10 / 20-30 / 40-50 / 60-70 %: Au+Au R = 0.2: 2.36, 1.64, 1.07, 0.68; 0.3: 3.74, 2.61,
@@ -129,6 +130,21 @@ the drafts; open physics items below.
 - Long range (|deta| > 1.1), v2{2} without flow modulation, Au+Au 0-10 to 70-80 %: 0.025, 0.043, 0.056, 0.063, 0.066,
   0.064, 0.060, 0.057 (HIJING 0.022 to 0.086); with modulation 0.003-0.025 (0-50 %), over-subtraction above 50 %. O+O
   0.036-0.041, same in HIJING: nonflow.
+
+- Sweep 2026-12-29 (rho, R = 0.4 unless said): systematics total Au+Au 2.1, 2.4, 2.8, 3.5, 4.3, 5.2, 5.6, 5.2 %
+  (0-10 to 70-80 %), O+O 2.1-2.5 %; centrality from the efficiency variation (0.3 to 5.2 % Au+Au, 0.1-1.0 % O+O),
+  scale 1.8-2.3 %, vertex 0.6-1.0 % Au+Au, masked <= 0.9 %, bunch 0.3-0.7 %; k uncertainty 0.012-0.022 (fit range).
+- Rho decomposition, Au+Au 0-10 %: fixed-N 3.90, diagonal 3.93, + 8 neighbors 4.65, all pairs 5.15, measured 5.17 GeV;
+  all pairs / measured 0.971-1.014 everywhere. v2 term confirmed three ways (0.3 %). Predicted k depends on the fit
+  weights (independent towers 0.474-0.490).
+- Probe: slope d<dUE>/d delta_data = -0.11 to -0.12 (iterative, R = 0.4, both systems) = excluded jet area (-0.122);
+  rho -0.05 (Au+Au), -0.02 (O+O).
+- Veto cones in overlay / data (sigma): Au+Au 1.007, 1.011, 1.026, 1.078; O+O 1.07-1.14.
+- Particle level with pi0 decays: <e^2>/<e> 0.69 GeV; cone slopes Au+Au 0.75 / 0.86 / 0.94, O+O 0.71 / 0.77 / 0.77 GeV;
+  measured kappa / particle level 0.63-0.78; mean response 0.877.
+- HIJING / data per tower in Au+Au: HCal mean 0.74-0.76, variance 0.73-0.79; summed variance 0.916 -> sigma 0.957
+  (measured 0.963). EMCal noise variance 27 % high in HIJING -> the 13 % s excess.
+- hists_v006 (partner sum E'_T) against hists_v005 (map): widths within 0.3 %.
 
 ## Facts worth keeping (production)
 - Selection: MBD min-bias, scaled GL1 bit 10/12/13/14, |z| < 60 cm, bunch class 0/1/2, TDC-flag veto (removes 2.1 %

@@ -157,3 +157,21 @@
 - Tanner: run 31 HIJING has a flow afterburner with event-by-event fluctuations; todo removed from the note.
 - Drafts compiled and pushed to Overleaf (note 37 pages, paper 18 pages).
 - Open: 3 % window closure at 12x12 (needs corr_v2 with eta-position dependence).
+
+## 2026-12-29: open-item sweep (systematics, decomposition, probe mechanism, veto cones, particle level)
+- Tanner asked for all open work that needs no input, cones with a truth-jet veto, the partner-event sum E'_T and a
+  try at the jet-wake pass. Done with five parallel work packages; results in both drafts (note `036bdea`, paper
+  `51afa86`).
+- Systematics on the 10-cone pass: `syst_v002` on tg01, figures `plots/rc/rc_syst_final4_*`,
+  `plots/window/window_k_syst_final3_*`. Energy scale now 2.5 % EMCal / 2 % HCal (PPG-14 preliminary note; no per-layer
+  values exist), centrality from the published minimum-bias efficiency variation (arXiv:2504.02242) instead of one
+  percentile. Decision of mine, to be confirmed: the Au+Au relative variation is used for O+O.
+- Rho-set decomposition, v2-term re-check, weight dependence of the predicted k (`plot_rc_decomp_rho.C`).
+- Probe anticorrelation explained by the exclusion of the jet area from the estimate (`PPG04ProbeMech.C`).
+- Veto cones and dphi profile (`jetcone_v001`): veto cones reproduce data within 1 % in central Au+Au; the dphi
+  profile is not a wake measurement with this sample.
+- Partner-event sum E'_T (`hists_v006`): agrees with the map within 0.3 %; map stays default.
+- Particle-level kappa with pi0 decays (`truthkappa_v002`, partial merge), mean response, stitching of the Jet samples.
+- Tower diagnostics: O+O trigger bits and z sculpting, HCal deficit of HIJING, Au+Au z dependence of the width.
+- Open: noise against pileup in O+O HIJING (jobs running), final truthkappa merge, O+O probe with partner segments,
+  ZS / noise and calibration-version systematics; see STATUS.md.
