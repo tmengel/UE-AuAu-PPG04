@@ -1,0 +1,14 @@
+# PPG-04 two-point tower correlator from the trees ( PPG04Corr.C ). Submit from the project directory:
+#   condor_submit condor/corr/corr.job joblist=<abs list> njobs=<lines> outdir=<abs dir> weights=<abs file or none> scales=<em,ih,oh> tag=<name>
+Universe        = vanilla
+initialDir      = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable      = condor/corr/corr.sh
+Arguments       = "$(joblist) $(Process) $(outdir) $(weights) $(scales) -1"
+environment     = "PPG04_ANA=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result"
+request_memory  = 4GB
+request_disk    = 8GB
+batch_name      = ppg04_$(tag)
+Output          = condor/logs/$(tag)/job_$(Process).out
+Error           = condor/logs/$(tag)/job_$(Process).err
+Log             = /tmp/condorjob-tmengel.log
+Queue $(njobs)

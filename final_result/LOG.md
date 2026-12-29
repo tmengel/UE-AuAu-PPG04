@@ -136,3 +136,17 @@
 - Toy (independent exponential towers) reproduces `PlotWindowKv2::IndependentVariance`: 0.999 (1x1) to 0.991 (12x12).
 - Left open: mechanism of the anticorrelation; v2 term and weights of the k prediction; Au+Au truth kappa statistics;
   noise against pileup in the O+O simulation; new observables (no reply); push of the analysis repo.
+
+## 2026-12-29: cone cumulants and two-tower correlator
+- Cumulants of delta E_T (skewness, kurtosis, kappa3/kappa2, kappa4/kappa3) from hists_v002 / v003:
+  `plot_rc_cumulants.C`, `plots/rc/rc_{skew,kurt,k3k2,k4k3}_final_*`. kappa4/kappa3 is flat in O+O and rises with
+  centrality and R in Au+Au; HIJING reproduces it.
+- Correlator pass corr_v001 (`PPG04Corr.C`, `condor/corr/`, 214 jobs all OK, merged on tg01, README updated);
+  `plot_corr.C` -> `plots/corr/`. Pair sum reproduces cone widths within 2-3 % and window widths within 3 %.
+- Window closure: an 8 % gap at 12x12 came from comparing the mean per-event sigma with a prediction of the mean
+  variance (Jensen, up to 3.3 %) and from an approximate event-mean term; fixed with the exact sliding-window mean
+  variance. Remaining 1-3 % at the largest windows (masked-window selection, pooled orientations) not corrected.
+- Drafts: sections on cumulants and correlator in note (`61b86d0`) and paper (`feca87f`, figures only); note figures
+  now `[!htbp]` (they had all drifted to the end). Stray draft copies in the old Overleaf checkouts removed; one
+  working copy each. Rule: compile, view and push at every major draft update.
+- Open: cumulants without flow modulation, flow in run 31 HIJING, low HCal variance in Au+Au HIJING.

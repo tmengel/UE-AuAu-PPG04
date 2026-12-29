@@ -1,13 +1,11 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-28 (probe decomposition, analytic-k toy check)_
+_Last updated: 2026-12-29 (cumulants, tower correlator)_
 
 ## Current focus
-Resolving the physics concerns of the drafts (Tanner 2026-12-28). Done: paper has figures only (no tables), Gamma fits
-redone (single Gamma fails, folded form empirical), sigma^2 = s^2 + kappa <E_T^cone> decomposition, particle-level
-HIJING kappa. Probe decomposition done (probe_v002): the probe excess is the response of the background estimate to the jet.
-Analytic k formula confirmed with a toy. Both drafts pushed to Overleaf (note `f738a40`, 31 pages; paper `1e9a069`,
-14 pages). Not done: new observables (two-window correlator, cumulants; proposed, no reply).
+Cumulants of the cone distribution and the two-tower correlator are done and in both drafts (note `61b86d0`, 36 pages;
+paper `feca87f`, 18 pages; PDFs `overleaf_final/{note,paper}/main.pdf`, the only working copies). Next: Tanner reads
+the drafts; open physics items below.
 
 ## State
 - Inputs of the result (all merged, official, on tg01 under `/sphenix/tg/tg01/jets/tmengel/ppg04/`, README there):
@@ -28,18 +26,22 @@ Analytic k formula confirmed with a toy. Both drafts pushed to Overleaf (note `f
   `plot_validation.C`, `plot_rc_sumet.C`, `plot_probe.C`, `plot_sim_weights.C`, `plot_flow.C`, `plot_thresh.C`.
 - Compile the drafts with `TEXINPUTS=.:/sphenix/user/tmengel/jstgtf03/note/ananote/localtex//: BSTINPUTS=.:<same>:`.
 - Superseded, kept, do not use: `oo/sumet_v001/{hijing,Jet12,Jet20,Jet30}` (FAULTY), `oo/winput_v002`, `oo/hists_v004`,
-  `sumet_map_v1.root`, weights `_v2`, v002 simulation blocks, `note/main_final.tex`, `paper/main_final.tex`.
+  `sumet_map_v1.root`, weights `_v2`, v002 simulation blocks.
 - Never edit macros, wrappers or calib files that results depend on: write a new version.
 - Probe v2: `macros/analysis/PPG04Probe_v2.C`, `condor/probe/{probe_v2.sh,probe_v2.job,submit_v002.sh}` (237 jobs, all
   OK), `plot_probe_v2.C` -> `plots/probe/probe_decomp_final_*` (Jet20 copies in `plots/final/` and both Overleaf projects).
-- Local commits not pushed to origin Working (at `9b74037`): `1efc6bf`, `3f6df07`, `9330308` and this checkpoint. Condor
-  queue empty.
+- Correlator: `macros/analysis/PPG04Corr.C`, `condor/corr/` (214 jobs, all OK), output `{auau,oo}/corr_v001/merged/`
+  on tg01; `plot_corr.C` -> `plots/corr/corr_*_final_*`. Cumulants: `plot_rc_cumulants.C` -> `plots/rc/rc_{skew,kurt,
+  k3k2,k4k3}_final_*`. Every major draft update: compile, view, push Overleaf.
+- origin Working is at `c75ec15`; this checkpoint is local. Condor queue empty.
 
 ## Next steps
 1. Tanner reads the note and PRC drafts.
 2. O+O HIJING excess is in the activity-independent term s only (kappa agrees): separate noise from 220 kHz pileup
    (no-pileup O+O HIJING, or noise-only towers data against simulation). Au+Au HIJING s is 13 % high as well.
 2b. Truth kappa: more Au+Au events (2000 now, condor), pi0 decays, single-particle response for the detector statement.
+2c. Cumulants of the set without flow modulation (is flow the driver of the kappa4/kappa3 rise with R?); does run 31
+   HIJING have a flow afterburner; HCal tower variance 27 % low in Au+Au HIJING.
 3. Embedded probe: mechanism of the anticorrelation between delta_data and dUE (not investigated); produce the
    missing O+O data segments so more than three O+O overlay files match. v2-term and weights of the k prediction
    not re-checked.
@@ -110,10 +112,20 @@ Analytic k formula confirmed with a toy. Both drafts pushed to Overleaf (note `f
   slope O+O 0.760 / 0.805 / 0.813 GeV (R = 0.2 / 0.4 / 0.6), i.e. correlations add 1-8 %; Au+Au (2000 events) 0.80 / 0.92 /
   0.98, poor fits. Measured kappa = 0.63-0.74 x particle level (effective response, not verified); the measured rise of
   kappa with R (24 %) is mostly a detector effect (7 % at particle level).
-- Gamma fits (v002, rho, R = 0.4, Au+Au 0-10 to 60-70 %): single Gamma chi2/ndf 3082/112 to 23159/38; Gamma x Gauss
-  122/111, 328/82, 608/56, 2569/37; O+O 1028/38 to 6709/28. Empirical only. `plot_rc_dist_v2.C`.
-- Systematics figure (`plot_rc_syst.C`, edges = mean of the two shifts): Au+Au total 3.5-4.4 %, O+O 2.9-3.2 %; O+O
-  energy-scale c_L from the iterative set (no rho-set PPG04LayerCov output for O+O).
+- Gamma fits: single Gamma fails (chi2/ndf 3082/112 to 23159/38), Gamma x Gauss empirical only. `plot_rc_dist_v2.C`.
+- Systematics figure (`plot_rc_syst.C`): Au+Au total 3.5-4.4 %, O+O 2.9-3.2 %; O+O c_L from the iterative set.
+- Cumulants (rho, R = 0.4, 0-10 / 20-30 / 40-50 / 60-70 %): Au+Au skewness 0.31, 0.41, 0.52, 0.57; kappa4/kappa3 4.98,
+  4.29, 3.47, 3.00 GeV (R = 0.2: 2.2-2.5 flat; R = 0.6: 8.9 to 3.8); O+O 2.7-2.8 flat. gamma2/gamma1^2 = 2.9-3.7 (Gamma:
+  1.5). Weighted HIJING reproduces Au+Au. The rise with R and centrality means correlated sources.
+- Tower correlator (rho, Au+Au 0-10 %): r = 0.084 (phi neighbor), 0.096 (eta), 0.029 (diagonal), < 0.02 at two towers;
+  HIJING within 0.006 in all classes, but its HCal tower variance is 27 % low. O+O: 0.055 / 0.076; HIJING tower variance
+  46-108 % high, all EMCal, r diluted (the s term). Pair sum / measured cone sigma: 0.990-1.014 (Au+Au), 0.973-1.008
+  (O+O). R = 0.4: diagonal 3.93, + 8 neighbors 4.65, all pairs 5.15, measured 5.17 GeV; neighbors carry 78 / 56 / 46 %
+  of the excess variance at R = 0.2 / 0.4 / 0.6. Windows: pair sum / quadratic-mean sigma 0.99-1.03 (mean sigma is
+  0.5-3.3 % below the quadratic mean); k 0.546 (pair sum) vs 0.544, neighbors only 0.530.
+- Long range (|deta| > 1.1), v2{2} without flow modulation, Au+Au 0-10 to 70-80 %: 0.025, 0.043, 0.056, 0.063, 0.066,
+  0.064, 0.060, 0.057 (HIJING 0.022 to 0.086); with modulation 0.003-0.025 (0-50 %), over-subtraction above 50 %. O+O
+  0.036-0.041, same in HIJING: nonflow.
 
 ## Facts worth keeping (production)
 - Selection: MBD min-bias, scaled GL1 bit 10/12/13/14, |z| < 60 cm, bunch class 0/1/2, TDC-flag veto (removes 2.1 %
