@@ -95,3 +95,16 @@
 - Correction of an earlier statement: the first-bin excess of peripheral simulated events is in the reco simulation
   (13-26 % of min-bias HIJING events have sum E'_T < 0), not an artifact of the Gaussian smear.
 - Open: use the partner event's reco sum E'_T directly (Tanner to decide); plots of the Jet samples.
+
+## 2026-12-28: updated final result in both drafts
+- Tanner: "continue working until there is an updated final result". Official hadd of the v002 data and overlay blocks
+  (`{auau,oo}/hists_v002/merged/`) and of the probe pass (`{auau,oo}/probe_v001/merged/`); all figures remade with tag
+  `final_*` from v002 data / overlay, v003 simulation, v005 O+O Jet samples; 44 curated copies in `plots/final/`.
+- Note (27 pages) and paper (12 pages) in `overleaf_final/`: sigma and method tables from v002, new sections on the
+  event weights (with the O+O truth -> reco map), comparison with weighted HIJING, k against centrality with the
+  analytic expectation, embedded probe (table and figures); status and summary rewritten. Compiled, pages checked,
+  committed and pushed to the two Overleaf projects.
+- Results: v002 widths agree with v001 to the third digit; HIJING / data 0.96-1.05 in Au+Au, 1.12-1.34 in O+O (not
+  understood); probe bias -0.8 GeV (Au+Au) / -0.4 GeV (O+O) and 6-11 % excess width with rho, larger with iterative.
+- Left open: cause of the O+O HIJING excess; probe zero-suppression separation; systematic variations still from
+  hists_v001; placeholders for energy scale and centrality; push of the analysis repo (asked).
