@@ -1,6 +1,6 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-28 (truth -> reco sum E_T map applied to the O+O Jet samples: weights v2, hists_v004 merged)_
+_Last updated: 2026-12-28 (O+O Jet samples: truth -> reco sum E_T map per centrality class, weights v3, hists_v005 merged)_
 
 ## Current focus
 Simulation weights, state 2026-12-23 15:00: weight-input pass 343 / 343 OK (merged files in
@@ -15,25 +15,28 @@ Jet target (leading R = 0.4 rho jet above 20 GeV): 8057 Au+Au data events, usabl
 O+O Jet12/20/30 trees have no HIJING-only towers: sum E'_T contains the PYTHIA event (mean 94 to 134 GeV against 70 in
 data, 0-10 %), the E'_T weight does not close (N_eff 1-25 %). These samples get the z weight only (x_rebin = 1200).
 Control figures: `plots/weights/sim_weights_{x,z}_<tag>_c<lo>_<hi>.pdf`, five copies and the two k plots in `plots/final/`.
-PPG-22 truth -> reco map for the O+O Jet12/20/30 samples (Tanner, 2026-12-28; replaces "z weight only"), DONE: chain
-`PPG04TruthSumEt.C` (truth sum E_T of the HIJING GenEvent from the min-bias G4Hits, standalone g++ build) ->
-`PPG04SumEtFriend_v2.C` (tree "X" per tree file: x_raw, truth t; join by evtseq within the 5 DST segments of a tree
-file, b checked) -> `PPG04TruthRecoMap.C` (derive mu(t) = pol2, sigma^2(t) = pol2 from min-bias HIJING; apply: tree "M"
-with x_map = mu + sigma g) -> `PPG04WeightInput_v2.C` -> `PPG04Weights.C` -> `PPG04Hists_v4.C` (last argument = list of
-"M" files). Condor: `condor/sumet/submit_sumet_v002.sh` (100 jobs), `condor/weights/submit_winput_v002.sh` (15),
-`condor/hists/submit_v4_oo_jet.sh` (15); all OK lines present. Outputs: `oo/sumet_v001/truth/` (in use), `oo/sumet_v002/`,
-`oo/winput_v002/merged/`, `oo/hists_v004/merged/ppg04hists_oo_sim_Jet{12,20,30}.root` (these replace the hists_v003 files
-of the three O+O Jet samples; hijing stays v003). Files: `calib/oo_sim/sumet_map_v1.root`, `weights_<sample>_v2.root`,
-`weights_<sample>_jet_v2.root` (all classes fall back). Control figures `plots/weights/sim_weights_{x,z}_oo_<sample>_map_*`.
-`oo/sumet_v001/{hijing,Jet12,Jet20,Jet30}` are FAULTY (evtseq wraps at 100000: only tree files 0-19 matched): do not use.
-Map (438860 min-bias events, all matched): mu = 1.04 + 1.109 t - 0.00058 t^2, sigma 9.8 GeV (t = 2) to 12.4 (t = 141),
-residual skewness 1.5. Closure mean reco / mapped 65.2 / 61.0 (0-10 %), 51.4 / 50.2, 40.4 / 40.1, then within 1 GeV;
-mapped RMS 5 % (central) to 20 % (90-100 %) too wide. Weights with x_map: mapped mean 58.7 against 69.7 GeV in data
-(0-10 %), weighted mean and RMS agree to < 1 %, N_eff / N 0.57-0.65, max w_x about 2 (v1 with raw towers: 1-25 %).
-Caveats: the Gaussian form puts 10-17 % of peripheral simulated events below zero (first bin) while the reco residual is
-positively skewed; Jet12 cent_bin is 7.7 percentiles more central than its min-bias partner (PYTHIA adds MBD charge),
-which is why the mapped mean in a Jet class is below min-bias HIJING (67) and data (70). Not done: map per class or
-with a skewed residual; plots of the v4 Jet samples.
+PPG-22 truth -> reco map for the O+O Jet12/20/30 samples (Tanner, 2026-12-28; replaces "z weight only"), DONE, map per
+centrality class (Tanner, 2026-12-28) is the current version. Chain: `PPG04TruthSumEt.C` (truth sum E_T of the HIJING
+GenEvent, standalone g++ build) -> `PPG04SumEtFriend_v2.C` (tree "X": x_raw, truth t; join by evtseq within a tree file)
+-> `PPG04TruthRecoMap_v2.C` (per 10 % class of the min-bias HIJING event: mu_c(t) = pol1, residual drawn from the
+measured residual histogram of the class; a Jet event takes the class of its min-bias partner event = same HIJING event
+in the hijing summary file of the same index, 89 % of Jet events; the rest get the 90-100 % class) -> tree "M" ->
+`PPG04WeightInput_v2.C` -> `PPG04Weights.C` -> `PPG04Hists_v4.C`. Condor: `condor/weights/submit_winput_v003.sh` (15
+jobs), `condor/hists/submit_v5_oo_jet.sh` (15); all OK lines present, 0 events without map. Outputs: `oo/winput_v003/`,
+`oo/hists_v005/merged/ppg04hists_oo_sim_Jet{12,20,30}.root` (CURRENT files of the three O+O Jet samples; hijing stays
+v003). Files: `calib/oo_sim/sumet_map_v2.root`, `weights_<sample>_v3.root`, `weights_<sample>_jet_v3.root` (all classes
+fall back). Control figures `plots/weights/sim_weights_{x,z}_oo_<sample>_mapc_*`.
+Closure on min-bias HIJING (derived on even, tested on odd evtseq), reco / mapped: mean within 0.2 GeV in every class;
+RMS 23.2 / 24.7 (0-10 %), 21.0 / 21.8, 19.4 / 19.7, then within 1 %; skewness 0.57 / 0.68 (0-10 %), within 0.06 after;
+fraction below zero 13.0 / 13.1 % (60-70 %), 25.8 / 25.6 % (90-100 %). The negative sum E'_T in peripheral classes is in
+the reconstructed simulation itself (not a Gaussian artifact, as stated before); data have about half of it (first bin
+6.5 % against 17 % at 60-70 %). pol2 for mu_c tested: no gain. Weights v3 (Jet12): mapped mean 61.9 against 69.7 GeV in
+data (0-10 %; Jet events sit in a more central class than their HIJING event), weighted mean and RMS within 1 %,
+N_eff / N 0.59-0.68 (global map v1: 0.57-0.65), max w_x 1.5-2.7. Jet20 / Jet30 the same within 0.03.
+Superseded, kept: global map `PPG04TruthRecoMap.C`, `sumet_map_v1.root`, weights `_v2`, `oo/winput_v002`,
+`oo/hists_v004`. `oo/sumet_v001/{hijing,Jet12,Jet20,Jet30}` are FAULTY (evtseq wraps at 100000): do not use;
+`oo/sumet_v001/truth/` and `oo/sumet_v002/` are good. Alternative not done (needs Tanner): for the 89 % of Jet events
+with a partner, take the partner's reconstructed x_raw directly instead of a map. Not done: plots of the Jet samples.
 Jet-target weight (Tanner "Sure", 2026-12-28, read as: keep the fallback to the min-bias weight outside 0-20 % Au+Au).
 Simulation weights (Tanner, 2026-12-23): every simulation histogram is filled with w = w_z x w_x as in PPG-14: z-vertex
 ratio data / simulation per centrality class (cap 3), times a weight in sum E'_T of the HIJING-only towers within the
@@ -84,7 +87,7 @@ Window k (rho): Au+Au 0.550, 0.551, 0.539, 0.521; O+O 0.534 to 0.521.
   for widths (10 % and 2 % bins), distributions, thresholds, jet validation. Curated copies in `plots/final/` (28).
 - Systematics macros: `PPG04Syst.C` (variations from merged and per-run files), `PPG04LayerCov.C` (layer covariance
   from trees). Note tables `note/tab/*.tex` were generated from their ROW output.
-- Local commits not pushed: `a83a478` and this checkpoint (origin Working at `0c8e382`).
+- Local commits not pushed: the per-class map commit (origin Working at `9b74037`).
 
 ## Next steps
 1. Tanner reads the note and PRC drafts; replace the placeholder systematics inputs (open questions 8, 9); evaluate the

@@ -83,3 +83,15 @@
 - Decision (Tanner): condor campaigns under 250 jobs are submitted without asking.
 - Open: Gaussian smear gives negative x_map for 10-17 % of peripheral events; mapped RMS 5-20 % too wide; no figures
   of the v4 Jet samples yet. Commit a83a478 (code), not pushed.
+
+## 2026-12-28: truth -> reco sum E_T map per centrality class
+- Tanner: "do the map per centrality class". `PPG04TruthRecoMap_v2.C`: per 10 % class of the min-bias HIJING event,
+  mu_c(t) = pol1 and the residual drawn from the measured residual histogram (keeps the skewness); Jet events take the
+  class of their min-bias partner event (89 %), otherwise the 90-100 % class. Map `calib/oo_sim/sumet_map_v2.root`.
+- Passes: winput_v003 (clusters 672559-61, 15 / 15 OK), hists_v005 (672562-64, 15 / 15 OK), merged in
+  `oo/hists_v005/merged/`; weights `weights_<sample>_v3.root`, `_jet_v3.root`. Wrappers `winput_v3`, `hists_v5`.
+- Closure: mean within 0.2 GeV, RMS within 1 % from 20-30 % on (6 % wide at 0-10 %), below-zero fraction reproduced.
+  N_eff / N 0.59-0.68 (global map 0.57-0.65): the gain in the weight is small, the gain is in the shape.
+- Correction of an earlier statement: the first-bin excess of peripheral simulated events is in the reco simulation
+  (13-26 % of min-bias HIJING events have sum E'_T < 0), not an artifact of the Gaussian smear.
+- Open: use the partner event's reco sum E'_T directly (Tanner to decide); plots of the Jet samples.
