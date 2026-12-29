@@ -175,3 +175,16 @@
 - Tower diagnostics: O+O trigger bits and z sculpting, HCal deficit of HIJING, Au+Au z dependence of the width.
 - Open: noise against pileup in O+O HIJING (jobs running), final truthkappa merge, O+O probe with partner segments,
   ZS / noise and calibration-version systematics; see STATUS.md.
+
+## 2026-12-29: O+O HIJING without pileup at cone level, final particle-level merge
+- Tower level (fork A item 2, `PPG04DiagTree.C` on `oo/sim_nopileup_v001`, `oo/sim_400khz_v001`): EMCal noise width
+  0.118 GeV data, 0.114 no pileup, 0.190 at 220 and 400 kHz; pileup changes the tower variance by < 4 %. The O+O HIJING
+  constant-term excess is EMCal noise of the pileup productions.
+- Cone level: winput (cluster 672715) -> `calib/oo_sim/weights_nopileup_v1.root`, `_jet_v1.root` -> hists_v3 (672716,
+  10 / 10 OK) -> `oo/hists_v003/sim_nopileup`. s 0.366 / 0.748 / 1.116 GeV, kappa 0.483 / 0.571 / 0.625 GeV (R = 0.2 / 0.4 /
+  0.6); sigma / data 0.87-0.91; mean raw cone energy 18-20 % below data in the same class. `plot_rc_var_mu.C` tag `nopileup`.
+  Decision: layer scales 1.20, 1.30, 1.32 reused from the 220 kHz sample (not re-derived).
+- Full truthkappa_v2 merge (180 / 180 Au+Au, 40 / 40 O+O): slopes unchanged at the quoted precision (O+O R = 0.6 0.778).
+- Drafts updated, compiled and pushed (note 47 pages, paper 23 pages). tg01 README extended.
+- Open: origin of the wide noise in the pileup productions; O+O Jet samples; 9 % of the data constant term above its
+  tower sum; comparison at the same class or the same cone energy. 672705 (partner segments) still running.

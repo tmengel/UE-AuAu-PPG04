@@ -1,12 +1,11 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-29 (open-item sweep: systematics, decomposition, probe mechanism, veto cones)_
+_Last updated: 2026-12-29 (O+O HIJING without pileup at cone level, final particle-level merge)_
 
 ## Current focus
-Open-item sweep of 2026-12-29 is in both drafts (note `036bdea`, 46 pages; paper `51afa86`, 23 pages; PDFs
-`overleaf_final/{note,paper}/main.pdf`, the only working copies). Running: no-pileup and 400 kHz O+O HIJING tree passes
-(clusters 672711 / 672712, 100 jobs, fork A item 2: noise against pileup), rest of truthkappa_v2 (672708 / 672709),
-O+O partner data segments (672705, 36 jobs). Next: Tanner reads the drafts.
+Both drafts carry the sweep of 2026-12-29 plus the noise-against-pileup result and the full particle-level merge (note
+`646dae5`, 47 pages; paper `ebc280e`, 23 pages; PDFs `overleaf_final/{note,paper}/main.pdf`, the only working copies). Running: O+O
+partner data segments (672705, 36 jobs, none finished). Next: Tanner reads the drafts.
 
 ## State
 - Inputs of the result (all merged, official, on tg01 under `/sphenix/tg/tg01/jets/tmengel/ppg04/`, README there):
@@ -44,11 +43,10 @@ O+O partner data segments (672705, 36 jobs). Next: Tanner reads the drafts.
 
 ## Next steps
 1. Tanner reads the note and PRC drafts.
-2. Collect fork A item 2 (noise against pileup in the O+O HIJING s term) when 672711 / 672712 finish
-   (`oo/sim_nopileup_v001`, `oo/sim_400khz_v001`, `plot_diag_towers.C` not run yet); put it in the drafts.
-3. Final truthkappa_v2 merge and fit when 672708 / 672709 are empty; update the kappa numbers if they move.
-4. O+O probe matching with the new partner data segments (`oo/data_v002_overlay_partner`, check OK lines first).
-5. Not done: ZS / noise and calibration-version systematics; corr_v2 for the 12x12 closure; Probe_v3 with the jet
+2. O+O probe matching with the new partner data segments (`oo/data_v002_overlay_partner`, check OK lines first).
+3. O+O simulation: which production setting gives the wide EMCal noise (0.190 GeV) in the pileup samples; do the O+O
+   Jet12/20/30 samples share it; compare simulation and data at the same cone energy or the same class?
+4. Not done: ZS / noise and calibration-version systematics; corr_v2 for the 12x12 closure; Probe_v3 with the jet
    exclusion switched off; shuffled > fixed-N in the rho set; long-range residual in the rho-with-flow set;
    particle-level kappa against measured (ratio 0.63-0.78, mean response 0.88).
 
@@ -145,6 +143,16 @@ O+O partner data segments (672705, 36 jobs). Next: Tanner reads the drafts.
 - HIJING / data per tower in Au+Au: HCal mean 0.74-0.76, variance 0.73-0.79; summed variance 0.916 -> sigma 0.957
   (measured 0.963). EMCal noise variance 27 % high in HIJING -> the 13 % s excess.
 - hists_v006 (partner sum E'_T) against hists_v005 (map): widths within 0.3 %.
+
+- O+O HIJING without pileup (2026-12-29; `oo/sim_nopileup_v001`, `oo/sim_400khz_v001`, `oo/hists_v003/sim_nopileup`,
+  weights `calib/oo_sim/weights_nopileup{,_jet}_v1.root`, `plots/rc/rc_var_mu_nopileup_*`): EMCal noise width 0.118 GeV
+  data, 0.114 no pileup, 0.190 at 220 and 400 kHz (a production setting, not pileup; pileup < 4 % of tower variance).
+  Cone level, no pileup, R = 0.2 / 0.4 / 0.6: s 0.366 / 0.748 / 1.116 GeV (data 0.409 / 0.858 / 1.303), kappa 0.483 /
+  0.571 / 0.625 (data 0.477 / 0.569 / 0.603). sigma / data 0.87-0.91 flat in centrality and R: the mean raw cone energy of
+  HIJING is 18-20 % below data in the same class (both samples), s 10-14 % low (data s is 9 % above its tower sum).
+  The 220 kHz ratio 1.11-1.34 was excess noise on top of missing energy.
+- Particle level with decays, full merge (72 000 Au+Au, 200 000 O+O; `truthkappa_v002/merged/*_180of180, _40of40`):
+  slopes Au+Au 0.749 / 0.862 / 0.942, O+O 0.714 / 0.766 / 0.778 GeV; unchanged from the partial merge.
 
 ## Facts worth keeping (production)
 - Selection: MBD min-bias, scaled GL1 bit 10/12/13/14, |z| < 60 cm, bunch class 0/1/2, TDC-flag veto (removes 2.1 %
