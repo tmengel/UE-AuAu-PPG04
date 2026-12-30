@@ -299,3 +299,17 @@
   moved to the shape subsection; abstract, last introduction paragraph and Summary rewritten. 28 pages, 0 errors.
 - Decision (mine): merge at the LaTeX level, no new plotting macros; a redraw with shared axes is left open.
 - No number changed; no analysis file touched.
+
+## 2026-12-30: paper figures redrawn, third-harmonic term on data, jet yield against fluctuations
+- Paper (Overleaf `18319ed`, `cd4a159`): figures 4, 9, 10, 11 redrawn (`plot_paper_{decomp,probe,epcone,epjet}_v2.C`,
+  nine `_p2` PDFs); same five decomposition curves for rho and iterative; event-plane cone figure as lines; all
+  figures at 0.70 column width; display equations for the correlator, cumulant relations, resolution, probe, exponent,
+  mean difference, remaining fraction, JES difference and optimal scale. 28 pages, 0 errors.
+- `auau/epdep_v002/` (76 / 76 jobs OK, `PPG04EPDep_v2.C`, `condor/epdep/epdep_v3.{sh,job}`): flow-term variants on
+  data with calorimeter planes and n = 3 terms. The n = 3 term widens the cones by 2.7-3.5 %; optimal scale 0.2,
+  variance gain 0.4 % at most. Data EMCal per-tower UE is 1.040 x the stored rho UE (not investigated).
+- `auau/fakejet_v001/` (76 + 38 jobs OK, `PPG04FakeJet.C`, `condor/epdep/fakejet_v1.{sh,job}`): jet spectra and cone
+  distributions; jets / fluctuation-only yield 1.1-1.7 in central Au+Au over the reach of the min-bias sample.
+- Side quests read: sEPD calibration (trees not affected), EMCal noise and zero suppression in O+O.
+- Open: n = 3 term in the default (Tanner expects a benefit, the width result says no), centrality class width,
+  truth-matched fake fraction, jet-level n = 3 test.

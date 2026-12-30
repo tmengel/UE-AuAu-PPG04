@@ -1,95 +1,64 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-30 (paper figures merged, results reordered, message rewritten)_
+_Last updated: 2026-12-30 (paper figures redrawn, v3 term on data, jet yield against fluctuations)_
 
 ## Current focus
-Paper restructured (2026-12-30): 24 figure environments merged into 11 multi-row figures (stacked existing panel PDFs,
-not redrawn; veto figure only in the note), Results ordered by statement (widths; cone energy and HIJING; tower
-correlations; windows; shape; methods; background under a jet; event plane; other measurements), abstract, end of the
-introduction and Summary rewritten around five results. Paper 28 pages, note 62 pages (unchanged). PDFs:
-`overleaf_final/{note,paper}/main.pdf`, the only working copies. Waiting on Tanner (open questions 7-10, framing).
+Paper figures 4, 9, 10, 11 redrawn (`plot_paper_{decomp,probe,epcone,epjet}_v2.C`, `_p2` PDFs), all figures at one
+width, complex expressions as display equations. Third-harmonic term tested on data (it widens the cones) and jet
+yield compared with the fluctuation-only yield; both in the paper. Paper 28 pages (Overleaf `cd4a159`), note 62 pages
+(unchanged). Working copies: `overleaf_final/{note,paper}/main.pdf`. Waiting on Tanner (open questions 7-12).
 
 ## State
-- Corrected merged files (use these for any class-binned number): tg01 `centfix_v001/<pass>/` (hists_v001, v002, v003,
-  v005, v006, thresh_v001, syst_v002, jetcone_v001; axis shifted with `macros/analysis/PPG04CentShift.C`),
-  `{auau,oo}/probe_v004/merged/`, `{auau,oo}/corr_v002/merged/` (rerun with the fix). The older merged files keep the
-  old convention. README on tg01 is updated. Weight files in `calib/` are in the old convention (class labels and
-  N_eff/N one percentile off).
-- Still with the off-by-one, not used for a quoted number: `PPG04JetCone.C:362` (wake classes),
-  `PPG04TruthRecoMap_v2.C`, `PPG04ZDep.C:211`, `PPG04DiagTree.C`; unchecked: `PPG04ShowerKappa.C`, `PPG04Hists_v7.C`.
-- Figures: all of `plots/final/` and `fig/final/` of both Overleaf projects regenerated from the corrected files (tags
-  `final`, `final3`, `final5`, `final6`). New macros: `plot_rc_syst_v3.C`, `plot_window_k_v4.C`,
-  `plot_window_k_syst_v2.C`, `plot_window_scaling_v2.C`, `plot_rc_gamma_diag.C`; analysis `PPG04Corr_v2.C`,
-  `PPG04Probe_v4.C`, `PPG04ProbeMech_v2.C`, `PPG04LayerCov_v2.C`, `PPG04ShuffleTerm.C`, `PPG04ZDep.C`,
-  `PPG04ShowerKappa.C`.
-- Gamma (x) Gauss fixed by kappa2-4 (`PPG04GammaCum.C`, `plot_rc_gamma_cum.C`): describes Au+Au 0-30 % at R = 0.4
-  (0-10 %: theta 1.65 GeV, k 4.6, sigma_G 3.71 GeV, chi2 174/206); fails in peripheral Au+Au and O+O; theta and k are
-  not source quantities (shuffled towers: theta 0.77 GeV, k 16). In both drafts (paper `b380ba1`, note `c92bf28`; systematics update: paper `6604697`, note `bd25c49`).
-- Window width is now defined as sqrt( < sigma_evt^2 > ) with an equal-weight log-log fit (removes the 3 % mean
-  against quadratic-mean offset).
-- Systematics: 10-cone pass, layer scales EMCal 1.6 % (Au+Au) / 1.7 % (O+O), IHCal 1.8 %, OHCal 3.2 % (from the notes
-  in `context/`, HCals fully correlated, EMCal uncorrelated), O+O minimum-bias efficiency 89.5 +- 1.1 %.
-- `context/`: internal notes and slides uploaded by Tanner. Never commit, never send outside.
+- Corrected merged files (use these for any class-binned number): tg01 `centfix_v001/<pass>/`,
+  `{auau,oo}/probe_v004/merged/`, `oo/probe_v005/merged/`, `{auau,oo}/corr_v002/merged/`, `rhovar_v002/`,
+  `oo/jetcone_v002/merged/`. Older merged files and the weight files in `calib/` keep the old class convention.
+- Still with the off-by-one, not used for a quoted number: `PPG04JetCone.C`, `PPG04TruthRecoMap_v2.C`,
+  `PPG04ZDep.C:211`, `PPG04DiagTree.C`, `PPG04WeightInput_v2.C` (232, 268, 307); fixed versions: `PPG04JetCone_v2.C`,
+  `PPG04TruthRecoMap_v3.C`, `PPG04DiagTree_v2.C`, `PPG04Hists_v8.C` (weighted path / overlay mode untested).
+- Event-plane passes, all Au+Au, all jobs OK: `auau/epdep_v001` (data, sEPD plane), `auau/probeep_v001`,
+  `auau/truthpsi_v001`, `auau/epdeptruth_v00{1,2}` (HIJING, generated and calorimeter planes), `auau/epdep_v002`
+  (data, calorimeter planes and n = 3 terms, `PPG04EPDep_v2.C`, 76 jobs). Plots `plot_ep_*.C`, `plot_ep_v3.C`.
+- Jet yield against fluctuations: `auau/fakejet_v001` (data 76 jobs, HIJING 38 jobs, `PPG04FakeJet.C`), plots
+  `plot_fakejet.C` -> `plots/fakejet/`, `plots/final/fakejet_rho_r0{4,6}_final.pdf`. Unweighted; no truth match.
+- Paper figures: `macros/plotting/paper_plot.h` and `plot_paper_<name>.C` (run from the project root) ->
+  `plots/paper/`, copies in `plots/final/` and the paper `fig/final/`. Systematic boxes
+  `calib/paper/rc_syst_totals_v3.txt`. O+O HIJING in the paper figures is the no-pileup sample.
+- Systematics: 10-cone pass, layer scales EMCal 1.6 / 1.7 %, IHCal 1.8 %, OHCal 3.2 % (HCals correlated), O+O
+  minimum-bias efficiency 89.5 +- 1.1 %, exclusion term (Au+Au), O+O pileup 0.3 % one-sided.
+- The PPG-04 trees use the new sEPD calibration (stored Psi2 flat); the wrong one is the CDB payload of tag calo004
+  (Au+Au jet side quest, `/sphenix/user/tmengel/sidequests/2026-12-30-auau-jet-question/`).
+- Data EMCal: per-tower `e_raw - e_rhonf` is 1.040 x `bkg_rho_ue` for most towers (origin not investigated;
+  `PPG04EPDep_v2.C` uses the tower's own subtracted UE).
+- Side quest `side-ue-physics` (`desks/side-ue-physics/`, plots in `plots/` there): correlated EMCal noise in O+O
+  data (hot spot north, +0.043 GeV^2 at R = 0.4); 60 ADC zero suppression = 78 MeV (Au+Au) / 180 MeV (O+O), EM / IH
+  double ratio O+O / Au+Au 1.26-1.12 with, 1.08-1.07 without.
+- `context/`: internal notes and slides. Never commit, never send outside. `slides/`, `desks/` uncommitted.
 - Compile the drafts with `TEXINPUTS=.:/sphenix/user/tmengel/jstgtf03/note/ananote/localtex//: BSTINPUTS=.:<same>:`.
-- Paper figures: `macros/plotting/paper_plot.h` (helpers) and `plot_paper_<name>.C` -> `plots/paper/paper_<name>_p1.pdf`
-  (copies in `plots/final/` and the paper `fig/final/`). Inputs are arguments (corrected merged files); `decomp_rho`
-  runs compiled (`.C+`). Systematic boxes: `calib/paper/rc_syst_totals_v1.txt` (Au+Au R = 0.3 / 0.5 exclusion term
-  interpolated until rhovar_v002). O+O HIJING in var_mu, skew, k4k3, window_k_pred, sumet_width is the no-pileup sample.
-- Class-binned macros fixed in new versions: `PPG04JetCone_v2.C`, `PPG04TruthRecoMap_v3.C`, `PPG04DiagTree_v2.C`,
-  `PPG04Hists_v8.C` (tested on one Au+Au segment; weighted path of Hists_v8 and overlay mode of JetCone_v2 untested).
-  `PPG04WeightInput_v2.C` (lines 232, 268, 307) still has the off-by-one: source of the old-convention weight files.
-- Collected 2026-12-30 (nothing running): O+O probe with all partner segments (`oo/probe_v005/merged/`), O+O veto
-  cones (`oo/jetcone_v002/merged/..._centfix.root`), exclusion variation with payloads re-derived per threshold and all
-  five radii (tg01 `rhovar_v002/`, payloads `calib/auau/rhovar_v002/`, macro `PPG04RhoVar_v2.C`, totals
-  `calib/paper/rc_syst_totals_v3.txt`, note figures tag `final9`), long-range harmonics (`PPG04LongHarm.C`).
-- Side-quest server `side-ue-physics` on the hub (`desks/side-ue-physics`); result goes to
-  `/sphenix/user/tmengel/sidequests/2026-12-30-ue-physics/RESULT.md`.
-- Event-plane passes (2026-12-30, 304 / 304 jobs OK): tg01 `auau/epdep_v001/merged/` (`PPG04EPDep.C`) and
-  `auau/probeep_v001/merged/` (`PPG04ProbeEP.C`); figures `plot_paper_ep_{cone,jet}.C`, `plot_ep_*.C` (helpers
-  `ep_plot.h`). The flow modulation uses the sEPD Psi2 (mode 3): the plane is not independent of the subtraction.
-- Fork O stage area `/sphenix/user/tmengel/ppg04_forkO/stage/` (25 GB) can be deleted.
-- Truth-plane passes (2026-12-30, 38 + 152 jobs OK): tg01 `auau/truthpsi_v001/` (`PPG04TruthPsi.C`, generated Psi2
-  from the Jet10 DST EventHeader) and `auau/epdeptruth_v001/merged/` (`PPG04EPDepTruth.C`); figures
-  `plot_ep_truth_{cone,jet}.C` -> `plots/ep/`, `plots/final/ep_truth_*`. The Au+Au simulation trees do carry the sEPD
-  plane and the modulated sets (only O+O has none).
-- Calorimeter-plane pass (2026-12-30, 152 jobs OK): tg01 `auau/epdeptruth_v002/merged/` (`PPG04EPDepTruth_v2.C`, flow
-  term rebuilt at tower level along other planes); figures `plot_ep_calo_{cone,jes}.C` -> `plots/ep/ep_calo_*`,
-  `plots/final/paper_ep_{calo_cone,jes}_p1.pdf`. Cones are scalar tower E_T sums; jets four-vector pT, uncalibrated.
 - origin Working is at `93a039b`; `9b7c00d` and later are not pushed (approval needed).
 - Never edit macros, wrappers or calib files that results depend on: write a new version.
+- `/sphenix/user/tmengel/ppg04_forkO/stage/` (25 GB) can be deleted.
 
 ## Next steps
-1. Tanner's answers (open questions 7, 8, physics framing).
-2. New version of `PPG04WeightInput_v2.C`; rerun weights only if a number depends on it.
-3. Paper `\todo`s: energy-scale references, kappa against 1.5 <pT> from published spectra, jet scale.
-4. Small: note O+O probe figures still from the three-file subset.
-5. Optional: redraw the merged paper figures with shared axes (new `plot_paper_*` macros) instead of stacked PDFs.
+1. Tanner's answers (open questions 7-12).
+2. Truth-matched fake fraction from the Jet10/20/30 trees; jet-level test of the n = 3 term on overlay.
+3. O+O cross-check with the EMCal hot spot masked.
+4. New version of `PPG04WeightInput_v2.C`; rerun weights only if a number depends on it.
+5. Paper `\todo`s (four); note: add the v3 and jet-yield plots, O+O probe figures from all segments.
 
 ## Open questions (need Tanner)
-1. (decided 2026-12-29, Tanner) Layer scales stay 1.6 / 1.7, 1.8, 3.2 %, HCals correlated; software ZS stays 60/30/15.
-2. (decided 2026-12-29, Tanner) Rho exclusion-threshold term = half the 5-to-10 GeV difference (rhovar_v001), Au+Au
-   only; O+O pileup term 0.3 %, lower side only (Tanner 2026-12-29, after the rerun: MBD time-spread cut alone lowers sigma by 0.1-0.3 %; the ZDC part was a centrality correlation; totals `calib/paper/rc_syst_totals_v2.txt`, note figures tag `final8`). Both are in the totals (`plot_rc_syst_v4.C`, tag `final7`, row inputs
-   from `syst_v002`). Updated 2026-12-30 (rhovar_v002, payloads re-derived, all radii): the term does not shrink (it was not an upper
-   bound); totals v3. Still open: residual-flow term (my advice: none); no term for omitted jets
-   (0.3 % or less); window-k uncertainty does not carry the two terms (not evaluated).
-3. Au+Au vertex dependence comes from the centrality calibration (zdep_v002: share of 0-10 % among 0-80 % is 0.992 of
-   flat at |z| < 10 cm and 1.21 at |z| = 25-40 cm, 0-5 %: 0.945 / 1.42; the vertex scale over-corrects the MBD charge
-   by 5-9 % at |z| = 20-35 cm; at fixed calorimeter sum E_T the width ratio is 0.996 +- 0.001). Slides for the
-   centrality group: `slides/2026-12-29_ppg04_centrality_zdep.{pptx,pdf}`; sending them is Tanner's action.
-4. O+O kappa in data is 13-17 % above the spatial-spread prediction (Au+Au agrees); not explained.
-5. (resolved) Masked-tower cone fraction at R = 0.4 is 42 % in Au+Au; the 62 % was the R = 0.5 value (9.2, 22.7,
-   42.3, 62.2, 79.4 % for R = 0.2-0.6; O+O 14.7 / 31.5 / 51.8 % for 0.2 / 0.4 / 0.6). No correction needed.
-6. (decided 2026-12-29, Tanner) No unfolding; the statement in the paper only.
-7. Residual-flow term in the systematics: reopened. About half of the flow modulation remains against the true plane
-   (2 % of the variance, 1 % of the width in central Au+Au); a term, or a statement that this is what the method does?
-8. Prediction figure (iterative set) uses the rho-set systematic boxes; a pass for the iterative set is not done.
-
-9. O+O event plane: no sEPD calibration in this production. Options: MBD-PMT plane offline from `mbd_pmt_q`, or a
-   later re-production (O+O simulation has no plane either).
-
-10. Adopt a calorimeter-plane (eta strip excluded) and / or a Psi3 flow term in the default subtraction? Needs a pass
-   on data. My advice: report as a simulation study, keep the sEPD default (calorimeter plane lowers the JES by
-   0.03-0.08, does not reduce the width without autocorrelation, fails above 60 %).
+Decided: layer scales and ZS 60/30/15 (1); exclusion term = half the 5-to-10 GeV difference, O+O pileup 0.3 % (2);
+no unfolding (6). Resolved: masked-tower fraction (5). Reported, Tanner's action: centrality z dependence slides (3).
+4. O+O kappa in data 13-17 % above the spatial-spread prediction; not explained.
+7. Residual-flow term: about half of the modulation remains against the true plane (1 % of the width in central
+   Au+Au). A term, or a statement that this is what the method does?
+8. Prediction figure (iterative set) uses the rho-set systematic boxes; no pass for the iterative set.
+9. O+O event plane: no sEPD calibration in this production (MBD-PMT plane offline, or a later re-production).
+10. Calorimeter plane and / or n = 3 term in the default. Data result (epdep_v002): the n = 3 term as built widens the
+    cones by 2.7-3.5 %; with the optimal scale (0.2) the variance drops by 0.4 % at most. My advice: no n = 3 term
+    for the width; a jet-level test is not done. Tanner expects the term to help: his decision.
+11. Centrality classes: the paper uses 10 %; no recorded decision. 5 % needs no reprocessing.
+12. Does the zero-suppression energy difference change the layer-scale / ZS decision; the two plots suggested by
+    side-ue-physics (kappa4 kappa2 / kappa3^2 against R; O+O against Au+Au at equal raw cone E_T).
 
 ## Key results (corrected classes, 10 cones per event, |z| < 60 cm; default = rho method, with flow in Au+Au)
 - sigma( delta E_T ) [GeV], rho, 0-10 to 70-80 %: Au+Au R = 0.2: 2.34, 1.95, 1.61, 1.31, 1.05, 0.83, 0.66, 0.55;
@@ -124,41 +93,27 @@ introduction and Summary rewritten around five results. Paper 28 pages, note 62 
   -0.12 = excluded jet area, 0 with the exclusion off; rho -0.05 (Au+Au), -0.02 (O+O).
 - Veto cones in overlay / data: Au+Au 1.007, 1.011, 1.027, 1.081; O+O 1.071, 1.086, 1.113, 1.142 with the re-match
   (not a matching artifact; unexplained).
-- Third harmonic (Au+Au, long-range correlator): v3{2} 0.013-0.016 in 0-50 %, HIJING 0.011-0.012; cone variance at
-  R = 0.4, 0-10 %: +0.39 GeV^2 (1.5 % of the total), first harmonic -0.75 GeV^2; harmonics together below 1 %.
-- Event plane (Au+Au, R = 0.4, resolution corrected, 0-10 to 50-60 %): in - out mean of delta E_T without modulation
-  4.14, 4.81, 4.11, 2.93, 1.86, 0.95 GeV; rho with flow 0.44, 0.45, 0.34, 0.20, 0.14, 0.06 (6-11 % remains, origin not
-  identified, variance negligible). sigma_in / sigma_out rho with flow 1.092, 1.148, 1.175, 1.188, 1.184, 1.142
-  (R = 0.2 the same, R = 0.6 0.01-0.03 lower); rho without flow up to 1.30. Exponent against the in / out density
-  ratio 0.90 to 0.58 (centrality dependence: 0.42-0.49). Statistical uncertainties only.
-- Generated plane (HIJING, subtraction with the sEPD plane, R = 0.4, 0-10 to 50-60 %): in - out mean without flow
-  term 3.18, 3.64, 3.14, 2.33, 1.54, 0.87 GeV, with 1.66, 1.84, 1.56, 1.16, 0.79, 0.45: 50-52 % remains (expected
-  ( 1 - < cos 4 dPsi > ) / 2 = 0.46-0.48; same for iterative and R = 0.2, 0.6). Data procedure on the same events:
-  3.40, 3.88, 3.38 without, 0.26, 0.35, 0.23 with (6-9 %, as data): the 6-11 % is a measured-plane quantity. For the
-  data resolution the fraction is 0.41-0.47: 1.8-2.2 GeV, 2 a2^2 about 0.5 GeV^2 (2 % of the variance). Width ratio
-  true plane 1.08-1.18 = data procedure. True resolution 0.26-0.35 = sub-event within 5 % up to 60 %.
-- Jet response against the generated plane (0-10, 10-30, 30-50 %): 20-30 GeV 20.6, 22.7, 14.4 % without, 12.1, 13.1,
-  9.0 % with flow term (about 60 % remains); 10-20 GeV 42, 51, 34 % and 26, 30, 21 %; data procedure 7.5, 7.8, 0.2
-  (+- 2.4-4.1) with flow term.
-- Flow-term variants against the generated planes (HIJING, R = 0.4, 0-10 to 50-60 %): in - out mean calorimeter
-  Psi2 0.16, 0.21, 0.19, 0.14, 0.12, 0.06 GeV (5-8 % remains; strip excluded 8-11 %; generated plane the same as
-  calorimeter). Resolution n = 2: sEPD 0.26-0.35, calorimeter 0.59-0.77 (strip excluded 0.50-0.67). sigma / sigma(no
-  flow): sEPD 0.95-0.97, calorimeter 0.90-0.94, strip excluded 0.98-1.02 (the reduction is autocorrelation).
-  Calorimeter amplitude is noise above 60 %.
-- Third harmonic against generated Psi3: 4 a3 = 1.53, 1.06, 0.74, 0.52, 0.35, 0.19 GeV, untouched by n = 2 terms
-  (2 a3^2 = 0.29 GeV^2 in 0-10 %, 1 % of the variance); calorimeter n = 3 term leaves 0.10-0.02 (resolution 0.39-0.14,
-  sEPD < 0.08).
-- JES = < pT reco / pT truth >, uncalibrated, in / out of generated Psi2 (0-10, 10-30, 30-50, 50-80 %): 20-30 GeV no
-  flow 0.840 / 0.683, 0.836 / 0.665, 0.788 / 0.683, 0.744 / 0.716; sEPD 0.797 / 0.706, 0.788 / 0.691, 0.757 / 0.691,
-  0.729 / 0.710; strip-excluded calorimeter 0.742 / 0.710, 0.735 / 0.698, 0.719 / 0.688, 0.710 / 0.699. In - out
-  30-40 GeV: 0.104, 0.109, 0.076 -> sEPD 0.060, 0.060, 0.048 -> calorimeter 0.018, 0.020, 0.030. In GeV (20-30): 2.95,
-  3.50, 1.95 -> 1.71, 2.05, 1.08 = tower cone at the truth axis (3.40, 3.80, 2.02 -> 1.95, 2.18, 1.11): the JES
-  modulation is the background under the jet. 10-20 GeV: matched fraction 0.65-0.83 with in - out 0.09-0.10,
-  selection dominated. Average JES drops by 0.08 (calorimeter plane), 0.03 (strip excluded). Psi3: 4 j3 = 0.072,
-  0.048, 0.027 at 20-30 GeV.
-- Jet response in - out (classes 0-10, 10-30, 30-50 %): 20-30 GeV rho no flow 28.6, 28.6, 16.2 %, with flow 5.9, 5.0,
-  3.4 % (+- 1.2-2.5); 10-20 GeV 48-64 % against 6.5-10 %. Probe mean in - out with flow 0.81, 0.86, 0.49 GeV, twice
-  the random-cone remainder (unexplained).
+- Third harmonic (Au+Au, long-range correlator): v3{2} 0.013-0.016 in 0-50 %, HIJING 0.011-0.012; 1 % of the cone
+  variance at R = 0.4, 0-10 %.
+- Event plane, data (R = 0.4, 0-10 to 50-60 %): in - out mean without modulation 4.14, 4.81, 4.11, 2.93, 1.86,
+  0.95 GeV; rho with flow 0.44 to 0.06 (6-11 % remains, a measured-plane quantity). sigma_in / sigma_out with flow
+  1.092, 1.148, 1.175, 1.188, 1.184, 1.142.
+- Generated plane (HIJING, subtraction with the sEPD plane): 50-52 % of the in - out mean remains (expected
+  ( 1 - < cos 4 dPsi > ) / 2 = 0.46-0.48); for the data resolution 0.41-0.47, 2 % of the variance. Calorimeter Psi2
+  leaves 5-8 % (strip excluded 8-11 %); resolution sEPD 0.26-0.35, calorimeter 0.59-0.77.
+- JES in - out of the generated Psi2 (30-40 GeV; 0-10, 10-30, 30-50 %): no flow 0.104, 0.109, 0.076; sEPD 0.060,
+  0.060, 0.048; calorimeter 0.018, 0.020, 0.030. In GeV it equals the tower cone at the truth axis. Average JES
+  drops by 0.08 (calorimeter plane), 0.03 (strip excluded). Psi3: 4 j3 = 0.072, 0.048, 0.027 at 20-30 GeV.
+- Flow-term variants on data (epdep_v002, sigma [GeV], R = 0.4, 0-10 to 50-60 %): no flow 5.337, 4.591, 3.798, 3.034,
+  2.361, 1.819; default 5.125, 4.308, 3.544, 2.860, 2.259, 1.764; calorimeter Psi2 4.914 to 1.710 (autocorrelation);
+  strip excluded 5.342, 4.431, 3.641, 2.957, 2.358, 1.857; default + strip-excluded n = 3 term 5.267, 4.423, 3.646,
+  2.948, 2.334, 1.825. Optimal scale of the n = 3 term 0.205, 0.197, 0.160, 0.122, 0.079, 0.048 (variance gain 0.40
+  to 0.02 %); of the n = 2 term 0.49, 0.67, 0.69, 0.63, 0.51, 0.34. Calorimeter sets fail above 60 %.
+- Jets / [ N_trial P( delta E_T ) ], Au+Au min-bias data, rho: R = 0.4, 0-10 %: 1.69, 1.35, 1.19, 1.17, 1.22, 1.29,
+  1.41, 1.54, 1.46 at 7-23 GeV; R = 0.6: 2.2 at 7 GeV, 1.11-1.25 at 15-25 GeV; 40-50 %: 1.2 to 2.5, rising. The
+  uncalibrated min-bias jet yield follows the cone tail over the reach of 3.4 M events. Not a fake rate.
+- Jet response in - out, data procedure (0-10, 10-30, 30-50 %): 20-30 GeV rho no flow 28.6, 28.6, 16.2 %, with flow
+  5.9, 5.0, 3.4 %. Probe mean in - out with flow 0.81, 0.86, 0.49 GeV, twice the random-cone remainder (unexplained).
 - Flow: sEPD resolution 0.31 (0-5 %), 0.42 (5-10 %), 0.53 (20-25 %); EMCal v2 2.1-6.5 %.
 - Layer coefficients (rho, R = 0.4): Au+Au 0.692 / 0.047 / 0.261; O+O 0.796 / 0.028 / 0.176 (EM / IH / OH).
 
