@@ -244,3 +244,15 @@
   segment test consistent with zero within 0.3-0.5 %, full pass 672788 idle; the 0.6 % term stays unverified.
 - Masked-fraction question resolved: 42 % is R = 0.4, the 62 % quoted on 2026-12-28 was the R = 0.5 value.
 - Open: probe re-match (672786-672790), rhovar_v002, pileup proxy; unfolding follow-up question to Tanner.
+
+## 2026-12-30: condor passes collected, exclusion term re-derived, third harmonic
+- Exclusion-threshold variation rerun with UE payloads derived again per threshold (runs 54911-54913) and all five radii
+  (`rhovar_v002`, `PPG04RhoVar_v2.C`): half difference 5 to 10 GeV in Au+Au 0-10 % is 0.46 / 0.95 / 1.55 / 2.20 / 3.04 %
+  for R = 0.2-0.6. The earlier statement that the v001 term was an upper bound was wrong; removed from both drafts.
+  Totals `calib/paper/rc_syst_totals_v3.txt`; paper box figures and syst figures remade (note tag `final9`).
+- O+O probe with all partner segments (`probe_v005`) and O+O veto cones (`jetcone_v002`): numbers unchanged within
+  0.01; the 7-14 % veto-cone excess in O+O overlay is not a matching artifact.
+- Third harmonic from `corr_v002` (`PPG04LongHarm.C`): v3{2} 0.013-0.016, 1.5 % of the cone variance at R = 0.4.
+- Discussion section added to the paper. Overleaf: paper `1f5e992`, note `8352141`.
+- Side-quest server `side-ue-physics` started on the hub.
+- Open: residual-flow term, physics framing, iterative-set systematics, WeightInput off-by-one, O+O kappa and veto excess.

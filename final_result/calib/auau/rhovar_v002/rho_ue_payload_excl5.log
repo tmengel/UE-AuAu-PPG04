@@ -1,0 +1,6 @@
+
+Processing /sphenix/user/tmengel/jstgtf03/macros/calibrations/jets/rho_ue_calib/make_rho_ue_payload.C("/tmp/claude-100884/-gpfs-mnt-gpfs02-sphenix-user-tmengel-UE-AuAu-PPG04-final-result/8c225214-f04e-53a4-9dfc-1f4873c67721/scratchpad/rv2/sum_excl5.root","/tmp/claude-100884/-gpfs-mnt-gpfs02-sphenix-user-tmengel-UE-AuAu-PPG04-final-result/8c225214-f04e-53a4-9dfc-1f4873c67721/scratchpad/rv2/payload_excl5.root",50,2)...
+RhoUECalibPayload::MakeRhoUEPayload - CEMC: 13488 (ieta, z, Q') bins fitted, 11472 filled from neighbours
+RhoUECalibPayload::MakeRhoUEPayload - HCALIN: 13488 (ieta, z, Q') bins fitted, 11472 filled from neighbours
+RhoUECalibPayload::MakeRhoUEPayload - HCALOUT: 13488 (ieta, z, Q') bins fitted, 11472 filled from neighbours
+RhoUECalibPayload::MakeRhoUEPayload - /tmp/claude-100884/-gpfs-mnt-gpfs02-sphenix-user-tmengel-UE-AuAu-PPG04-final-result/8c225214-f04e-53a4-9dfc-1f4873c67721/scratchpad/rv2/payload_excl5.root

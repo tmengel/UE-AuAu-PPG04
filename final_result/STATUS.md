@@ -1,12 +1,11 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-29 (paper figures remade; note leftovers cleaned; class-binned macros fixed)_
+_Last updated: 2026-12-30 (condor passes collected: exclusion term re-derived, O+O probe and veto re-match, third harmonic)_
 
 ## Current focus
-All 19 figures of the paper were remade (one canvas per figure, Au+Au left / O+O right, pixel fonts, data as markers
-with stat bars and syst boxes, simulation and calculations as lines with bands): paper Overleaf `baefc4c`, 23 pages.
-Note at `74c0de6` (49 pages, old-style figures). PDFs: `overleaf_final/{note,paper}/main.pdf`, the only working
-copies. Waiting on three condor passes (below) and on Tanner's answers.
+All condor passes are collected and in both drafts: paper Overleaf `1f5e992` (25 pages, Discussion section, third
+harmonic, totals v3), note `8352141` (49 pages, old-style figures). PDFs: `overleaf_final/{note,paper}/main.pdf`, the
+only working copies. Waiting on Tanner's answers (open questions 7, 8 and the physics framing).
 
 ## State
 - Corrected merged files (use these for any class-binned number): tg01 `centfix_v001/<pass>/` (hists_v001, v002, v003,
@@ -37,26 +36,28 @@ copies. Waiting on three condor passes (below) and on Tanner's answers.
 - Class-binned macros fixed in new versions: `PPG04JetCone_v2.C`, `PPG04TruthRecoMap_v3.C`, `PPG04DiagTree_v2.C`,
   `PPG04Hists_v8.C` (tested on one Au+Au segment; weighted path of Hists_v8 and overlay mode of JetCone_v2 untested).
   `PPG04WeightInput_v2.C` (lines 232, 268, 307) still has the off-by-one: source of the old-convention weight files.
-- Running (pool full, all idle at last check): O+O probe re-match with partner segments, clusters 672786 / 672787 /
-  672789 (-> `oo/probe_v005`) and veto cones 672790 (-> `oo/jetcone_v002`); O+O pileup proxy done (`oo/pileupproxy_v001`); exclusion variation with re-derived payloads and R = 0.3 / 0.5 (`rhovar_v002`,
-  `calib/auau/rhovar_v002/`). After they finish: merge, CentShift on the jetcone merge, rerun the probe / veto /
-  syst figures (one command each), update both drafts.
+- Collected 2026-12-30 (nothing running): O+O probe with all partner segments (`oo/probe_v005/merged/`), O+O veto
+  cones (`oo/jetcone_v002/merged/..._centfix.root`), exclusion variation with payloads re-derived per threshold and all
+  five radii (tg01 `rhovar_v002/`, payloads `calib/auau/rhovar_v002/`, macro `PPG04RhoVar_v2.C`, totals
+  `calib/paper/rc_syst_totals_v3.txt`, note figures tag `final9`), long-range harmonics (`PPG04LongHarm.C`).
+- Side-quest server `side-ue-physics` on the hub (`desks/side-ue-physics`); result goes to
+  `/sphenix/user/tmengel/sidequests/2026-12-30-ue-physics/RESULT.md`.
 - Fork O stage area `/sphenix/user/tmengel/ppg04_forkO/stage/` (25 GB) can be deleted.
-- origin Working is at `c4da257`; later commits need a new approval.
+- origin Working is at `93a039b`; later commits need a new approval.
 - Never edit macros, wrappers or calib files that results depend on: write a new version.
 
 ## Next steps
-1. Collect the three condor passes above; fold the numbers into both drafts.
-2. Tanner's answers (open questions 6-8).
-3. New version of `PPG04WeightInput_v2.C`; rerun weights only if a number depends on it.
-4. Note figures in the new style, if wanted.
+1. Tanner's answers (open questions 7, 8, physics framing).
+2. New version of `PPG04WeightInput_v2.C`; rerun weights only if a number depends on it.
+3. Paper `\todo`s: energy-scale references, kappa against 1.5 <pT> from published spectra, jet scale.
+4. Small: clipped legend entry in the paper veto figure; note O+O probe figures still from the three-file subset.
 
 ## Open questions (need Tanner)
 1. (decided 2026-12-29, Tanner) Layer scales stay 1.6 / 1.7, 1.8, 3.2 %, HCals correlated; software ZS stays 60/30/15.
 2. (decided 2026-12-29, Tanner) Rho exclusion-threshold term = half the 5-to-10 GeV difference (rhovar_v001), Au+Au
    only; O+O pileup term 0.3 %, lower side only (Tanner 2026-12-29, after the rerun: MBD time-spread cut alone lowers sigma by 0.1-0.3 %; the ZDC part was a centrality correlation; totals `calib/paper/rc_syst_totals_v2.txt`, note figures tag `final8`). Both are in the totals (`plot_rc_syst_v4.C`, tag `final7`, row inputs
-   from `syst_v002`). Caveats: payloads not re-derived per variation (upper bound), R = 0.3 / 0.5 not in the pass, the
-   0.6 % is from the old class convention. Still open: residual-flow term (my advice: none); no term for omitted jets
+   from `syst_v002`). Updated 2026-12-30 (rhovar_v002, payloads re-derived, all radii): the term does not shrink (it was not an upper
+   bound); totals v3. Still open: residual-flow term (my advice: none); no term for omitted jets
    (0.3 % or less); window-k uncertainty does not carry the two terms (not evaluated).
 3. Au+Au vertex dependence comes from the centrality calibration (zdep_v002: share of 0-10 % among 0-80 % is 0.992 of
    flat at |z| < 10 cm and 1.21 at |z| = 25-40 cm, 0-5 %: 0.945 / 1.42; the vertex scale over-corrects the MBD charge
@@ -93,12 +94,17 @@ copies. Waiting on three condor passes (below) and on Tanner's answers.
 - Window k (rho): Au+Au 0.544, 0.549, 0.548, 0.543, 0.536, 0.527, 0.518, 0.510 (uncertainty 0.017-0.023: fit range and
   fit weights); O+O 0.532 to 0.520 (0.014-0.018); independent towers 0.487; pair sum 0.547, neighbors only 0.530.
 - Cumulants (R = 0.4): Au+Au skewness 0.31 to 0.57; kappa4/kappa3 4.96 to 2.73 GeV; O+O 2.7-2.9 flat.
-- Systematics total (rho, R = 0.4): Au+Au 2.3, 2.3, 2.6, 3.3, 4.2, 5.0, 5.3, 4.7 % (exclusion term 1.4, 1.1, 0.7,
-  0.4, 0.2 %); O+O +1.5-1.6 / -1.55-1.66 %. Au+Au 0-10 %: 1.8 % at R = 0.2, 3.4 % at R = 0.6 (exclusion term 2.9 %).
+- Systematics total (rho, R = 0.4): Au+Au 2.35, 2.3, 2.6, 3.3, 4.2, 5.0, 5.3, 4.7 % (exclusion term 1.55, 1.1,
+  0.7, 0.4, 0.2 %); O+O +1.5-1.6 / -1.55-1.66 %. Au+Au 0-10 %: 1.84, 2.00, 2.84, 3.55 % at R = 0.2, 0.3, 0.5, 0.6
+  (exclusion term 0.46, 0.95, 2.20, 3.04 %). Re-derived 7 GeV payload from 3 runs against the default payload: sigma
+  +0.3 to +0.7 % in 0-10 %, no term.
 - Probe (Jet20, R = 0.4, classes 0-10, 10-30, 30-50, 50-80 %), mean [GeV] / RMS ratio to random cones: Au+Au rho -0.80
-  / 1.078 to -0.70 / 1.116; O+O rho -0.45 / 1.060 to -0.33 / 1.066. Slope of the estimate response: iterative -0.11 to
+  / 1.078 to -0.70 / 1.116; O+O rho -0.45 / 1.061 to -0.33 / 1.055 (probe_v005). Slope of the estimate response: iterative -0.11 to
   -0.12 = excluded jet area, 0 with the exclusion off; rho -0.05 (Au+Au), -0.02 (O+O).
-- Veto cones in overlay / data: Au+Au 1.007, 1.011, 1.027, 1.081; O+O 1.07-1.14.
+- Veto cones in overlay / data: Au+Au 1.007, 1.011, 1.027, 1.081; O+O 1.071, 1.086, 1.113, 1.142 with the re-match
+  (not a matching artifact; unexplained).
+- Third harmonic (Au+Au, long-range correlator): v3{2} 0.013-0.016 in 0-50 %, HIJING 0.011-0.012; cone variance at
+  R = 0.4, 0-10 %: +0.39 GeV^2 (1.5 % of the total), first harmonic -0.75 GeV^2; harmonics together below 1 %.
 - Flow: sEPD resolution 0.31 (0-5 %), 0.42 (5-10 %), 0.53 (20-25 %); EMCal v2 2.1-6.5 %.
 - Layer coefficients (rho, R = 0.4): Au+Au 0.692 / 0.047 / 0.261; O+O 0.796 / 0.028 / 0.176 (EM / IH / OH).
 

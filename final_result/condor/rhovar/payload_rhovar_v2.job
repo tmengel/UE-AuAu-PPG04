@@ -1,0 +1,13 @@
+# PPG-04 rhovar_v002: Au+Au UE-payload jobs with a varied exclusion pT. Submit from the project directory:
+#   condor_submit condor/rhovar/payload_rhovar_v2.job joblist=<abs list> njobs=<lines> outdir=<abs dir> excl=5.0 tag=<name>
+Universe        = vanilla
+initialDir      = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable      = condor/rhovar/payload_rhovar_v2.sh
+Arguments       = "$(joblist) $(Process) $(outdir) $(excl)"
+request_memory  = 2GB
+PeriodicHold    = (NumJobStarts>=1 && JobStatus == 1)
+batch_name      = ppg04_$(tag)
+Output          = condor/logs/$(tag)/job_$(Process).out
+Error           = condor/logs/$(tag)/job_$(Process).err
+Log             = /tmp/condorjob-tmengel.log
+Queue $(njobs)
