@@ -1,0 +1,15 @@
+# Shower-level kappa ( showerkappa.sh ). Submit from the project directory:
+#   condor_submit condor/showerkappa/showerkappa.job njobs=<n> species=<auau|oo> outdir=<abs dir> \
+#       nfiles=<files per job> first=<first file index> tag=<name>
+Universe        = vanilla
+initialDir      = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable      = condor/showerkappa/showerkappa.sh
+Arguments       = "$(Process) $(species) $(outdir) $(nfiles) $(first)"
+environment     = "PPG04_ANA=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result"
+request_memory  = 6GB
+request_disk    = 2GB
+batch_name      = ppg04_$(tag)
+Output          = condor/logs/$(tag)/job_$(Process).out
+Error           = condor/logs/$(tag)/job_$(Process).err
+Log             = /tmp/condorjob-tmengel.log
+Queue $(njobs)

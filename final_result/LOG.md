@@ -188,3 +188,22 @@
 - Drafts updated, compiled and pushed (note 47 pages, paper 23 pages). tg01 README extended.
 - Open: origin of the wide noise in the pileup productions; O+O Jet samples; 9 % of the data constant term above its
   tower sum; comparison at the same class or the same cone energy. 672705 (partner segments) still running.
+
+## 2026-12-29: centrality-class fix and the open items of Tanner's list
+- Bug in my histogram code: `cent_bin` of `CentralityReco` is 1-100 and was used as 0-based, so every class was one
+  percentile too peripheral (both systems, data and simulation). Effect: Au+Au sigma -0.8 % (0-10 %), about -2 %
+  elsewhere; O+O -0.4 to -0.7 %; ratios, k, s / kappa, probe, layer coefficients move in the third digit or not at all.
+- Fix: merged files shifted by one bin (`PPG04CentShift.C`) -> tg01 `centfix_v001/`; probe rerun (`PPG04Probe_v4.C`,
+  `probe_v004`); correlator rerun (`PPG04Corr_v2.C`, 214 jobs OK, `corr_v002`); systematics, layer covariance, all
+  figures in `plots/final/` regenerated. Paper updated, compiled (21 pages) and pushed (`aa07027`); note updated by a
+  second pass (commit in the note Overleaf project).
+- Decisions: window width = sqrt( < sigma_evt^2 > ) with an equal-weight log-log fit; k uncertainty = fit range and fit
+  weights; layer scales 1.6 / 1.7, 1.8, 3.2 % and O+O efficiency 89.5 +- 1.1 % from the notes in `context/`; O+O HIJING
+  reference in the paper is the no-pileup sample; jet wake dropped from the paper; Poisson form dropped; official
+  centrality kept, vertex dependence as a systematic.
+- Side studies (forks O, L, Z, P, D): O+O simulation noise = `set_pedestal_scale` of ana.564; O+O Jet samples do not
+  have it; HIJING cone-energy deficit = layer scales; trigger bits and cross sections confirmed; vertex dependence from
+  the centrality calibration; masks need no correction; probe slopes; kappa from spatial spread. Numbers in STATUS.md.
+- Left open: residual-flow and pileup-proxy systematic terms (unverified, not added); O+O kappa 13-17 % above the
+  spatial-spread prediction; masked-cone fraction 62 % against 42 %; remaining class-binned macros with the off-by-one;
+  672705 still running.
