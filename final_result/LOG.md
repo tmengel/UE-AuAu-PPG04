@@ -230,3 +230,17 @@
 - Pushed analysis repo up to `c7bbc0c` (approved).
 - Open: payload re-derivation for the variations, R = 0.3 / 0.5, rerun of the pileup proxy on corrected classes,
   residual-flow term, the two terms in the window-k uncertainty.
+
+## 2026-12-29: paper figures remade, note leftovers, class-binned macro versions
+- All 19 paper figures remade with `macros/plotting/paper_plot.h` and `plot_paper_*.C` (one canvas per figure, larger
+  pixel fonts, tight ranges, at most three label lines, simulation and calculations as lines with bands, data with
+  stat bars and syst boxes). Removed text moved to the captions. `dist` has no fit curves any more (the paper claims
+  no functional form); `gammacum` is two panels. Paper Overleaf `baefc4c` (23 pages, 0 errors).
+- Checked a suspected data = HIJING overlap in skewness and kappa4/kappa3: no bug, the two agree at 0-20 % (kappa4/
+  kappa3) and 0-60 % (skewness) and come from different files.
+- Note leftovers cleaned by a fork (note Overleaf `74c0de6`, 49 pages): corrected numbers, merged systematics sections.
+- New versions of class-binned macros (JetCone_v2, TruthRecoMap_v3, DiagTree_v2, Hists_v8). WeightInput_v2 not fixed.
+- Side numbers rerun on corrected classes: cone-energy deficit and kappa prediction (see STATUS). Pileup proxy: one-
+  segment test consistent with zero within 0.3-0.5 %, full pass 672788 idle; the 0.6 % term stays unverified.
+- Masked-fraction question resolved: 42 % is R = 0.4, the 62 % quoted on 2026-12-28 was the R = 0.5 value.
+- Open: probe re-match (672786-672790), rhovar_v002, pileup proxy; unfolding follow-up question to Tanner.

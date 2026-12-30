@@ -1,13 +1,12 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-29 (rho exclusion-threshold and O+O pileup terms in the systematics)_
+_Last updated: 2026-12-29 (paper figures remade; note leftovers cleaned; class-binned macros fixed)_
 
 ## Current focus
-Every class-binned number was redone after a bug in my histogram code: `cent_bin` from `CentralityReco` is 1-100 and
-was treated as 0-based, so all classes were one percentile too peripheral (both systems, data and simulation). Both
-drafts carry the corrected numbers (paper `aa07027`, 21 pages; note: see LOG.md 2026-12-29 for the commit). PDFs:
-`overleaf_final/{note,paper}/main.pdf`, the only working copies. Next: Tanner reads the drafts and decides the open
-questions below.
+All 19 figures of the paper were remade (one canvas per figure, Au+Au left / O+O right, pixel fonts, data as markers
+with stat bars and syst boxes, simulation and calculations as lines with bands): paper Overleaf `baefc4c`, 23 pages.
+Note at `74c0de6` (49 pages, old-style figures). PDFs: `overleaf_final/{note,paper}/main.pdf`, the only working
+copies. Waiting on three condor passes (below) and on Tanner's answers.
 
 ## State
 - Corrected merged files (use these for any class-binned number): tg01 `centfix_v001/<pass>/` (hists_v001, v002, v003,
@@ -31,16 +30,27 @@ questions below.
   in `context/`, HCals fully correlated, EMCal uncorrelated), O+O minimum-bias efficiency 89.5 +- 1.1 %.
 - `context/`: internal notes and slides uploaded by Tanner. Never commit, never send outside.
 - Compile the drafts with `TEXINPUTS=.:/sphenix/user/tmengel/jstgtf03/note/ananote/localtex//: BSTINPUTS=.:<same>:`.
-- Running: O+O partner data segments (cluster 672705). Fork O stage area `/sphenix/user/tmengel/ppg04_forkO/stage/`
-  (25 GB) can be deleted.
-- origin Working is at `c7bbc0c`; later commits are local (push not approved).
+- Paper figures: `macros/plotting/paper_plot.h` (helpers) and `plot_paper_<name>.C` -> `plots/paper/paper_<name>_p1.pdf`
+  (copies in `plots/final/` and the paper `fig/final/`). Inputs are arguments (corrected merged files); `decomp_rho`
+  runs compiled (`.C+`). Systematic boxes: `calib/paper/rc_syst_totals_v1.txt` (Au+Au R = 0.3 / 0.5 exclusion term
+  interpolated until rhovar_v002). O+O HIJING in var_mu, skew, k4k3, window_k_pred, sumet_width is the no-pileup sample.
+- Class-binned macros fixed in new versions: `PPG04JetCone_v2.C`, `PPG04TruthRecoMap_v3.C`, `PPG04DiagTree_v2.C`,
+  `PPG04Hists_v8.C` (tested on one Au+Au segment; weighted path of Hists_v8 and overlay mode of JetCone_v2 untested).
+  `PPG04WeightInput_v2.C` (lines 232, 268, 307) still has the off-by-one: source of the old-convention weight files.
+- Running (pool full, all idle at last check): O+O probe re-match with partner segments, clusters 672786 / 672787 /
+  672789 (-> `oo/probe_v005`) and veto cones 672790 (-> `oo/jetcone_v002`); O+O pileup proxy 672788
+  (-> `oo/pileupproxy_v001`); exclusion variation with re-derived payloads and R = 0.3 / 0.5 (`rhovar_v002`,
+  `calib/auau/rhovar_v002/`). After they finish: merge, CentShift on the jetcone merge, rerun the probe / veto /
+  syst figures (one command each), update both drafts.
+- Fork O stage area `/sphenix/user/tmengel/ppg04_forkO/stage/` (25 GB) can be deleted.
+- origin Working is at `d5fe2a6`; later commits are local (push not approved).
 - Never edit macros, wrappers or calib files that results depend on: write a new version.
 
 ## Next steps
-1. Tanner reads the drafts; decisions under Open questions.
-2. Verify the numbers of the side studies that I have not rerun on corrected files (marked "unverified" below).
-3. Fix the remaining class-binned macros (new versions) before any of them feeds a quoted number.
-4. O+O probe matching with the partner segments when 672705 is done.
+1. Collect the three condor passes above; fold the numbers into both drafts.
+2. Tanner's answers (open questions 6-8).
+3. New version of `PPG04WeightInput_v2.C`; rerun weights only if a number depends on it.
+4. Note figures in the new style, if wanted.
 
 ## Open questions (need Tanner)
 1. (decided 2026-12-29, Tanner) Layer scales stay 1.6 / 1.7, 1.8, 3.2 %, HCals correlated; software ZS stays 60/30/15.
@@ -54,8 +64,12 @@ questions below.
    by 5-9 % at |z| = 20-35 cm; at fixed calorimeter sum E_T the width ratio is 0.996 +- 0.001). Slides for the
    centrality group: `slides/2026-12-29_ppg04_centrality_zdep.{pptx,pdf}`; sending them is Tanner's action.
 4. O+O kappa in data is 13-17 % above the spatial-spread prediction (Au+Au agrees); not explained.
-5. Masked-tower cone fraction at R = 0.4: 62 % (note) against 42 % (fork Z); not reconciled. No correction needed
-   either way (sigma clean / all = 1.001-1.005). HIJING has no mask.
+5. (resolved) Masked-tower cone fraction at R = 0.4 is 42 % in Au+Au; the 62 % was the R = 0.5 value (9.2, 22.7,
+   42.3, 62.2, 79.4 % for R = 0.2-0.6; O+O 14.7 / 31.5 / 51.8 % for 0.2 / 0.4 / 0.6). No correction needed.
+6. Unfolding: my answer is no (detector-level result, stated in the paper). Add a noise-subtracted O+O width and a
+   HIJING particle-to-detector ratio figure, or the statement only?
+7. Residual-flow term in the systematics (my advice: none).
+8. Prediction figure (iterative set) uses the rho-set systematic boxes; a pass for the iterative set is not done.
 
 ## Key results (corrected classes, 10 cones per event, |z| < 60 cm; default = rho method, with flow in Au+Au)
 - sigma( delta E_T ) [GeV], rho, 0-10 to 70-80 %: Au+Au R = 0.2: 2.34, 1.95, 1.61, 1.31, 1.05, 0.83, 0.66, 0.55;
@@ -94,14 +108,16 @@ questions below.
 - O+O simulation noise: `set_pedestal_scale` differs between builds; the 220 / 400 kHz min-bias calorimeter passes ran
   on ana.564 (0.73 for all layers), predicted width 0.185 GeV against 0.190 measured. The O+O Jet12/20/30 samples do not
   have it (0.113-0.114 GeV).
-- Cone-energy deficit of HIJING = layer scales: raw cone mean HIJING / data 0.81-0.82 (O+O), 0.93-0.95 (Au+Au), 0.99-
-  1.00 after scaling (unverified). The weighting is the PPG-14 / PPG-22 scheme.
+- Cone-energy deficit of HIJING = layer scales (rerun, `PPG04ConeMeanRatio.C`): raw cone mean HIJING / data O+O no
+  pileup 0.81-0.83, 0.99-1.01 after scaling; Au+Au 0.90-0.95, 0.967-1.015 after (0-10 %: 0.99-1.00; 10-20 %: 0.97-
+  0.98, a 2 % step that looks like a class-definition mismatch; weights still in the old convention).
 - O+O trigger from the DAQ database: bits 12 (|z| < 10 cm) and 14 (|z| < 150 cm) scaled, confirmed. Cross sections
   (PYTHIA 8.312 x filter efficiency, run 35): Jet12 1.491e-6 b, Jet20 6.27e-8 b, Jet30 2.54e-9 b.
 - O+O pileup: mu about 0.023; the MBD charge-sum cut of the min-bias classifier is applied; removing the top 10 % in MBD
   time spread and ZDC lowers sigma by 0.5-0.6 % (unverified).
 - kappa against particle level: spatial spread of the deposits and tower sharing (predicted 0.464 / 0.575 / 0.640 against
-  0.485 / 0.570 / 0.589 in Au+Au; unverified). Shuffled > fixed-N in the rho set: nonzero event mean of the subtracted
+  0.485 / 0.570 / 0.589 in Au+Au, confirmed; O+O predicted 0.414 / 0.491 / 0.516 against 0.477 / 0.569 / 0.604, and
+  O+O HIJING without pileup shows the same excess, so the shortfall is in the prediction, origin not identified). Shuffled > fixed-N in the rho set: nonzero event mean of the subtracted
   tower E_T. Gamma fits fail because the single-tower distribution is not Gamma-like and towers are correlated.
 - Jet wake: not sensitive (expected 0.1-0.3 GeV under a recoil of 0.4-1.8 GeV); dropped from the paper.
 
