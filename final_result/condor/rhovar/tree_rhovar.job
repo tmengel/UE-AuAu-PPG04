@@ -1,0 +1,14 @@
+# PPG-04 rho-parameter variation (tree + 10-cone histograms, histograms kept). Submit from the project directory:
+#   condor_submit condor/rhovar/tree_rhovar.job joblist=<abs list> njobs=<lines> outdir=<abs dir> species=auau omit=2 excl=7.0 events=15000 tag=<name>
+Universe        = vanilla
+initialDir      = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable      = condor/rhovar/tree_rhovar.sh
+Arguments       = "$(joblist) $(Process) $(outdir) $(species) $(omit) $(excl) $(events)"
+environment     = "PPG04_ANA=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result PPG04_EPCALIB=/sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004/sepd_epcalib_20261215/CDB"
+request_memory  = 3GB
+PeriodicHold    = (NumJobStarts>=1 && JobStatus == 1)
+batch_name      = ppg04_$(tag)
+Output          = condor/logs/$(tag)/job_$(Process).out
+Error           = condor/logs/$(tag)/job_$(Process).err
+Log             = /tmp/condorjob-tmengel.log
+Queue $(njobs)

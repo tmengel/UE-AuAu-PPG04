@@ -207,3 +207,17 @@
 - Left open: residual-flow and pileup-proxy systematic terms (unverified, not added); O+O kappa 13-17 % above the
   spatial-spread prediction; masked-cone fraction 62 % against 42 %; remaining class-binned macros with the off-by-one;
   672705 still running.
+
+## 2026-12-29: gamma description by cumulants, rho-parameter variation, centrality vertex-dependence slides
+- Gamma (x) Gauss with parameters fixed by kappa2, kappa3, kappa4 (`macros/analysis/PPG04GammaCum.C`,
+  `macros/plotting/plot_rc_gamma_cum.C`, figures `plots/final/rc_gammacum_*`): describes Au+Au 0-30 %, not peripheral
+  Au+Au or O+O; theta and k change with R and with tower shuffling, so they are not source quantities. Text and figure
+  in both drafts (paper Overleaf `b380ba1`, note `c92bf28`).
+- Rho-parameter variation (`Fun4All_PPG04Tree_DataRhoVar.C`, `condor/rhovar/`, `PPG04RhoVar.C`; tg01 `rhovar_v001`,
+  clusters 672773-672782, 250 / 250 OK): omitted kT jets 1 / 3 change sigma by 0.3 % or less; exclusion pT 5 / 10 GeV
+  by +2.0 / -0.9 % in Au+Au 0-10 % at R = 0.4 (+4.0 / -1.7 % at R = 0.6), < 0.1 % in O+O. Payloads not re-derived per
+  variation. No minimum tower energy in the chain. Term not yet in the total (Tanner decides).
+- Vertex dependence of the centrality classes (`PPG04ZDep_v2.C`, `plot_zdep_v2.C`, `condor/zdep/zdep_v2.*`, tg01
+  `{auau,oo}/zdep_v002`, 214 jobs OK): slides `slides/2026-12-29_ppg04_centrality_zdep.pptx` and a beamer PDF of the
+  same content. Decisions (Tanner): layer scales and ZS thresholds stay.
+- Open: exclusion-pT and O+O pileup terms; push of the analysis repo.

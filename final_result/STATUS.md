@@ -1,6 +1,6 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-29 (centrality-class fix, corrected numbers in both drafts, open items of Tanner's list)_
+_Last updated: 2026-12-29 (Gamma description by cumulants, rho-parameter variation, vertex-dependence slides)_
 
 ## Current focus
 Every class-binned number was redone after a bug in my histogram code: `cent_bin` from `CentralityReco` is 1-100 and
@@ -22,6 +22,9 @@ questions below.
   `plot_window_k_syst_v2.C`, `plot_window_scaling_v2.C`, `plot_rc_gamma_diag.C`; analysis `PPG04Corr_v2.C`,
   `PPG04Probe_v4.C`, `PPG04ProbeMech_v2.C`, `PPG04LayerCov_v2.C`, `PPG04ShuffleTerm.C`, `PPG04ZDep.C`,
   `PPG04ShowerKappa.C`.
+- Gamma (x) Gauss fixed by kappa2-4 (`PPG04GammaCum.C`, `plot_rc_gamma_cum.C`): describes Au+Au 0-30 % at R = 0.4
+  (0-10 %: theta 1.65 GeV, k 4.6, sigma_G 3.71 GeV, chi2 174/206); fails in peripheral Au+Au and O+O; theta and k are
+  not source quantities (shuffled towers: theta 0.77 GeV, k 16). In both drafts (paper `b380ba1`, note `c92bf28`).
 - Window width is now defined as sqrt( < sigma_evt^2 > ) with an equal-weight log-log fit (removes the 3 % mean
   against quadratic-mean offset).
 - Systematics: 10-cone pass, layer scales EMCal 1.6 % (Au+Au) / 1.7 % (O+O), IHCal 1.8 %, OHCal 3.2 % (from the notes
@@ -40,12 +43,17 @@ questions below.
 4. O+O probe matching with the partner segments when 672705 is done.
 
 ## Open questions (need Tanner)
-1. Layer scales 1.6 / 1.7, 1.8, 3.2 % and the correlation assumption: confirm with the calorimeter group?
-2. Add a residual-flow term (<= 1.5 %) and an O+O pileup-proxy term (0.5-0.6 %) to the systematics? Both numbers are
-   unverified; not in the total now.
-3. Au+Au vertex dependence comes from the centrality calibration (share of 0-10 % events 0.87 of flat at z = 0, 1.12-
-   1.25 at |z| = 25-40 cm; at fixed calorimeter sum E_T the width is the same inside and outside, 1.000 +- 0.003).
-   Kept: official centrality with the vertex term (0.4-1.1 %). Report to the centrality group?
+1. (decided 2026-12-29, Tanner) Layer scales stay 1.6 / 1.7, 1.8, 3.2 %, HCals correlated; software ZS stays 60/30/15.
+2. Rho exclusion-pT term (rhovar_v001, 250 jobs OK, paired): sigma ratio to default at R = 0.4, Au+Au 0-10 to 30-40 %:
+   5 GeV 1.020, 1.017, 1.011, 1.006; 10 GeV 0.991, 0.995, 0.997, 0.999; R = 0.6 0-10 %: 1.040 / 0.983; O+O < 0.1 %.
+   Omit 1 / 3 hardest kT jets: 0.3 % or less. Payloads were not re-derived per variation (upper bound). Proposed: half
+   the 5-10 GeV difference (1.4, 1.1, 0.7, 0.4 % at R = 0.4) in the Au+Au total; NOT in the total yet. No minimum
+   tower energy exists in the chain. Also open: O+O pileup-proxy term (one-sided 0.6 %, unverified); my advice is no
+   residual-flow term.
+3. Au+Au vertex dependence comes from the centrality calibration (zdep_v002: share of 0-10 % among 0-80 % is 0.992 of
+   flat at |z| < 10 cm and 1.21 at |z| = 25-40 cm, 0-5 %: 0.945 / 1.42; the vertex scale over-corrects the MBD charge
+   by 5-9 % at |z| = 20-35 cm; at fixed calorimeter sum E_T the width ratio is 0.996 +- 0.001). Slides for the
+   centrality group: `slides/2026-12-29_ppg04_centrality_zdep.{pptx,pdf}`; sending them is Tanner's action.
 4. O+O kappa in data is 13-17 % above the spatial-spread prediction (Au+Au agrees); not explained.
 5. Masked-tower cone fraction at R = 0.4: 62 % (note) against 42 % (fork Z); not reconciled. No correction needed
    either way (sigma clean / all = 1.001-1.005). HIJING has no mask.
