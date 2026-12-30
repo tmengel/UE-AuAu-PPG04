@@ -1,11 +1,11 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-30 (event-plane closure against the generated plane in HIJING)_
+_Last updated: 2026-12-30 (calorimeter plane, third harmonic and JES against the generated plane)_
 
 ## Current focus
-Event-plane study (Au+Au) with the closure against the generated plane in HIJING is in both drafts: paper Overleaf
-`60ae6b7` (29 pages), note `4cba638` (59 pages). PDFs: `overleaf_final/{note,paper}/main.pdf`, the only working
-copies. Waiting on Tanner's answers (open questions 7, 8, 9 and the physics framing).
+Event-plane study (Au+Au): calorimeter-plane flow term, third harmonic and JES in / out of the generated plane are in
+both drafts (paper 31 pages, note 62 pages, Sec. 6.9 of the note). PDFs: `overleaf_final/{note,paper}/main.pdf`, the
+only working copies. Waiting on Tanner's answers (open questions 7, 8, 9, 10 and the physics framing).
 
 ## State
 - Corrected merged files (use these for any class-binned number): tg01 `centfix_v001/<pass>/` (hists_v001, v002, v003,
@@ -50,6 +50,9 @@ copies. Waiting on Tanner's answers (open questions 7, 8, 9 and the physics fram
   from the Jet10 DST EventHeader) and `auau/epdeptruth_v001/merged/` (`PPG04EPDepTruth.C`); figures
   `plot_ep_truth_{cone,jet}.C` -> `plots/ep/`, `plots/final/ep_truth_*`. The Au+Au simulation trees do carry the sEPD
   plane and the modulated sets (only O+O has none).
+- Calorimeter-plane pass (2026-12-30, 152 jobs OK): tg01 `auau/epdeptruth_v002/merged/` (`PPG04EPDepTruth_v2.C`, flow
+  term rebuilt at tower level along other planes); figures `plot_ep_calo_{cone,jes}.C` -> `plots/ep/ep_calo_*`,
+  `plots/final/paper_ep_{calo_cone,jes}_p1.pdf`. Cones are scalar tower E_T sums; jets four-vector pT, uncalibrated.
 - origin Working is at `93a039b`; `9b7c00d` and later are not pushed (approval needed).
 - Never edit macros, wrappers or calib files that results depend on: write a new version.
 
@@ -80,6 +83,10 @@ copies. Waiting on Tanner's answers (open questions 7, 8, 9 and the physics fram
 
 9. O+O event plane: no sEPD calibration in this production. Options: MBD-PMT plane offline from `mbd_pmt_q`, or a
    later re-production (O+O simulation has no plane either).
+
+10. Adopt a calorimeter-plane (eta strip excluded) and / or a Psi3 flow term in the default subtraction? Needs a pass
+   on data. My advice: report as a simulation study, keep the sEPD default (calorimeter plane lowers the JES by
+   0.03-0.08, does not reduce the width without autocorrelation, fails above 60 %).
 
 ## Key results (corrected classes, 10 cones per event, |z| < 60 cm; default = rho method, with flow in Au+Au)
 - sigma( delta E_T ) [GeV], rho, 0-10 to 70-80 %: Au+Au R = 0.2: 2.34, 1.95, 1.61, 1.31, 1.05, 0.83, 0.66, 0.55;
@@ -130,6 +137,22 @@ copies. Waiting on Tanner's answers (open questions 7, 8, 9 and the physics fram
 - Jet response against the generated plane (0-10, 10-30, 30-50 %): 20-30 GeV 20.6, 22.7, 14.4 % without, 12.1, 13.1,
   9.0 % with flow term (about 60 % remains); 10-20 GeV 42, 51, 34 % and 26, 30, 21 %; data procedure 7.5, 7.8, 0.2
   (+- 2.4-4.1) with flow term.
+- Flow-term variants against the generated planes (HIJING, R = 0.4, 0-10 to 50-60 %): in - out mean calorimeter
+  Psi2 0.16, 0.21, 0.19, 0.14, 0.12, 0.06 GeV (5-8 % remains; strip excluded 8-11 %; generated plane the same as
+  calorimeter). Resolution n = 2: sEPD 0.26-0.35, calorimeter 0.59-0.77 (strip excluded 0.50-0.67). sigma / sigma(no
+  flow): sEPD 0.95-0.97, calorimeter 0.90-0.94, strip excluded 0.98-1.02 (the reduction is autocorrelation).
+  Calorimeter amplitude is noise above 60 %.
+- Third harmonic against generated Psi3: 4 a3 = 1.53, 1.06, 0.74, 0.52, 0.35, 0.19 GeV, untouched by n = 2 terms
+  (2 a3^2 = 0.29 GeV^2 in 0-10 %, 1 % of the variance); calorimeter n = 3 term leaves 0.10-0.02 (resolution 0.39-0.14,
+  sEPD < 0.08).
+- JES = < pT reco / pT truth >, uncalibrated, in / out of generated Psi2 (0-10, 10-30, 30-50, 50-80 %): 20-30 GeV no
+  flow 0.840 / 0.683, 0.836 / 0.665, 0.788 / 0.683, 0.744 / 0.716; sEPD 0.797 / 0.706, 0.788 / 0.691, 0.757 / 0.691,
+  0.729 / 0.710; strip-excluded calorimeter 0.742 / 0.710, 0.735 / 0.698, 0.719 / 0.688, 0.710 / 0.699. In - out
+  30-40 GeV: 0.104, 0.109, 0.076 -> sEPD 0.060, 0.060, 0.048 -> calorimeter 0.018, 0.020, 0.030. In GeV (20-30): 2.95,
+  3.50, 1.95 -> 1.71, 2.05, 1.08 = tower cone at the truth axis (3.40, 3.80, 2.02 -> 1.95, 2.18, 1.11): the JES
+  modulation is the background under the jet. 10-20 GeV: matched fraction 0.65-0.83 with in - out 0.09-0.10,
+  selection dominated. Average JES drops by 0.08 (calorimeter plane), 0.03 (strip excluded). Psi3: 4 j3 = 0.072,
+  0.048, 0.027 at 20-30 GeV.
 - Jet response in - out (classes 0-10, 10-30, 30-50 %): 20-30 GeV rho no flow 28.6, 28.6, 16.2 %, with flow 5.9, 5.0,
   3.4 % (+- 1.2-2.5); 10-20 GeV 48-64 % against 6.5-10 %. Probe mean in - out with flow 0.81, 0.86, 0.49 GeV, twice
   the random-cone remainder (unexplained).

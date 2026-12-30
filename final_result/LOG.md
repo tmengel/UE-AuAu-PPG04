@@ -281,3 +281,13 @@
   for Au+Au). Paper Overleaf `60ae6b7`, note `4cba638`.
 - Open: residual-flow term (question 7 reopened); 7 % excess of the reco-corrected no-flow value over truth in
   central events and the 6-9 % measured-plane remainder are not explained.
+
+## 2026-12-30: calorimeter plane, third harmonic and JES against the generated plane
+- `PPG04EPDepTruth_v2.C` (152 jobs OK, tg01 `auau/epdeptruth_v002/`): flow term rebuilt at tower level along the
+  calorimeter Psi2 (all towers / eta strip excluded), calorimeter Psi2 + Psi3 and the generated planes; jets as
+  JES = < pT reco / pT truth > in and out of plane; tower cone at the truth-jet axis; matched fraction.
+- Result: calorimeter plane closes the mean (5-8 % remains against 52 % for the sEPD), but its width reduction is
+  autocorrelation and it lowers the JES; Psi3 is not subtracted by any set (1.5 GeV in 0-10 %); the "30 %" jet bias is
+  the 2 GeV background modulation divided by a 10-20 GeV jet, in a bin with an event-plane-dependent matching.
+- Figures `plot_ep_calo_{cone,jes}.C`; paper Fig. `fig:epcalo`, `fig:epjes`; note Sec. `sec:epcalo`.
+- Open: whether to adopt a calorimeter or Psi3 term in the default subtraction (question 10); not run on data.
