@@ -1,11 +1,11 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-30 (condor passes collected: exclusion term re-derived, O+O probe and veto re-match, third harmonic)_
+_Last updated: 2026-12-30 (event-plane dependence of cones and jet response, Au+Au)_
 
 ## Current focus
-All condor passes are collected and in both drafts: paper Overleaf `1f5e992` (25 pages, Discussion section, third
-harmonic, totals v3), note `8352141` (49 pages, old-style figures). PDFs: `overleaf_final/{note,paper}/main.pdf`, the
-only working copies. Waiting on Tanner's answers (open questions 7, 8 and the physics framing).
+Event-plane study (Au+Au) is done and in both drafts: paper Overleaf `297bd5b` (28 pages), note `b7881ec` (56 pages).
+PDFs: `overleaf_final/{note,paper}/main.pdf`, the only working copies. Waiting on Tanner's answers (open questions 7,
+8, 9 and the physics framing).
 
 ## State
 - Corrected merged files (use these for any class-binned number): tg01 `centfix_v001/<pass>/` (hists_v001, v002, v003,
@@ -42,8 +42,11 @@ only working copies. Waiting on Tanner's answers (open questions 7, 8 and the ph
   `calib/paper/rc_syst_totals_v3.txt`, note figures tag `final9`), long-range harmonics (`PPG04LongHarm.C`).
 - Side-quest server `side-ue-physics` on the hub (`desks/side-ue-physics`); result goes to
   `/sphenix/user/tmengel/sidequests/2026-12-30-ue-physics/RESULT.md`.
+- Event-plane passes (2026-12-30, 304 / 304 jobs OK): tg01 `auau/epdep_v001/merged/` (`PPG04EPDep.C`) and
+  `auau/probeep_v001/merged/` (`PPG04ProbeEP.C`); figures `plot_paper_ep_{cone,jet}.C`, `plot_ep_*.C` (helpers
+  `ep_plot.h`). The flow modulation uses the sEPD Psi2 (mode 3): the plane is not independent of the subtraction.
 - Fork O stage area `/sphenix/user/tmengel/ppg04_forkO/stage/` (25 GB) can be deleted.
-- origin Working is at `93a039b`; later commits need a new approval.
+- origin Working is at `93a039b`; `9b7c00d` and later are not pushed (approval needed).
 - Never edit macros, wrappers or calib files that results depend on: write a new version.
 
 ## Next steps
@@ -69,6 +72,9 @@ only working copies. Waiting on Tanner's answers (open questions 7, 8 and the ph
 6. (decided 2026-12-29, Tanner) No unfolding; the statement in the paper only.
 7. Residual-flow term in the systematics (my advice: none).
 8. Prediction figure (iterative set) uses the rho-set systematic boxes; a pass for the iterative set is not done.
+
+9. O+O event plane: no sEPD calibration in this production. Options: MBD-PMT plane offline from `mbd_pmt_q`, or a
+   later re-production. No simulation plane without a re-production either.
 
 ## Key results (corrected classes, 10 cones per event, |z| < 60 cm; default = rho method, with flow in Au+Au)
 - sigma( delta E_T ) [GeV], rho, 0-10 to 70-80 %: Au+Au R = 0.2: 2.34, 1.95, 1.61, 1.31, 1.05, 0.83, 0.66, 0.55;
@@ -105,6 +111,14 @@ only working copies. Waiting on Tanner's answers (open questions 7, 8 and the ph
   (not a matching artifact; unexplained).
 - Third harmonic (Au+Au, long-range correlator): v3{2} 0.013-0.016 in 0-50 %, HIJING 0.011-0.012; cone variance at
   R = 0.4, 0-10 %: +0.39 GeV^2 (1.5 % of the total), first harmonic -0.75 GeV^2; harmonics together below 1 %.
+- Event plane (Au+Au, R = 0.4, resolution corrected, 0-10 to 50-60 %): in - out mean of delta E_T without modulation
+  4.14, 4.81, 4.11, 2.93, 1.86, 0.95 GeV; rho with flow 0.44, 0.45, 0.34, 0.20, 0.14, 0.06 (6-11 % remains, origin not
+  identified, variance negligible). sigma_in / sigma_out rho with flow 1.092, 1.148, 1.175, 1.188, 1.184, 1.142
+  (R = 0.2 the same, R = 0.6 0.01-0.03 lower); rho without flow up to 1.30. Exponent against the in / out density
+  ratio 0.90 to 0.58 (centrality dependence: 0.42-0.49). Statistical uncertainties only.
+- Jet response in - out (classes 0-10, 10-30, 30-50 %): 20-30 GeV rho no flow 28.6, 28.6, 16.2 %, with flow 5.9, 5.0,
+  3.4 % (+- 1.2-2.5); 10-20 GeV 48-64 % against 6.5-10 %. Probe mean in - out with flow 0.81, 0.86, 0.49 GeV, twice
+  the random-cone remainder (unexplained).
 - Flow: sEPD resolution 0.31 (0-5 %), 0.42 (5-10 %), 0.53 (20-25 %); EMCal v2 2.1-6.5 %.
 - Layer coefficients (rho, R = 0.4): Au+Au 0.692 / 0.047 / 0.261; O+O 0.796 / 0.028 / 0.176 (EM / IH / OH).
 

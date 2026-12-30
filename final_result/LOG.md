@@ -256,3 +256,16 @@
 - Discussion section added to the paper. Overleaf: paper `1f5e992`, note `8352141`.
 - Side-quest server `side-ue-physics` started on the hub.
 - Open: residual-flow term, physics framing, iterative-set systematics, WeightInput off-by-one, O+O kappa and veto excess.
+
+## 2026-12-30: event-plane dependence of cones and jet response (Au+Au)
+- New passes `epdep_v001` (data cones) and `probeep_v001` (embedding, Jet10/20/30): 304 / 304 jobs OK, merged on tg01.
+  Macros `PPG04EPDep.C`, `PPG04ProbeEP.C`, `condor/epdep/`, plotting `ep_plot.h`, `plot_paper_ep_{cone,jet}.C`,
+  `plot_ep_{cone_dphi,jet_dphi,res}.C`.
+- Results (R = 0.4, resolution corrected): in - out mean 4.1-4.8 GeV without modulation, 0.44 GeV (0-10 %) with it
+  (6-11 % remains); sigma_in / sigma_out 1.09-1.19 for the default set; jet response in - out 29-32 % (20-30 GeV)
+  without modulation, 3-6 % with it. Raw-cone v2 agrees with the long-range correlator.
+- Found: the flow modulation uses the sEPD Psi2 (mode 3), so the plane is not independent of the subtraction.
+- In both drafts: paper `297bd5b` (28 pages, Sec. "Dependence on the event-plane angle", Figs. epcone, epjet), note
+  `b7881ec` (56 pages, Secs. 6.7 and 8.5).
+- Open: origin of the residual and of the factor two under probes; O+O plane (MBD-PMT plane offline or
+  re-production); no simulation plane; no systematics on these numbers.
