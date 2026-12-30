@@ -1,0 +1,16 @@
+# PPG-04 event-plane dependence in the Au+Au simulation, truth and reconstructed plane ( PPG04EPDepTruth.C ).
+# Submit from the project directory:
+#   mkdir -p condor/logs/<tag>
+#   condor_submit condor/epdep/epdeptruth_v1.job joblist=<abs list> njobs=<lines> outdir=<abs dir> truth=<abs file> sample=<hijing|Jet10|Jet20|Jet30> tag=<name>
+Universe        = vanilla
+initialDir      = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable      = condor/epdep/epdeptruth_v1.sh
+Arguments       = "$(joblist) $(Process) $(outdir) $(truth) $(sample)"
+environment     = "PPG04_ANA=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result"
+request_memory  = 3GB
+request_disk    = 8GB
+batch_name      = ppg04_$(tag)
+Output          = condor/logs/$(tag)/job_$(Process).out
+Error           = condor/logs/$(tag)/job_$(Process).err
+Log             = /tmp/condorjob-tmengel.log
+Queue $(njobs)

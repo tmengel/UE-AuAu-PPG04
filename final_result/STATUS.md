@@ -1,11 +1,11 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-30 (event-plane dependence of cones and jet response, Au+Au)_
+_Last updated: 2026-12-30 (event-plane closure against the generated plane in HIJING)_
 
 ## Current focus
-Event-plane study (Au+Au) is done and in both drafts: paper Overleaf `297bd5b` (28 pages), note `b7881ec` (56 pages).
-PDFs: `overleaf_final/{note,paper}/main.pdf`, the only working copies. Waiting on Tanner's answers (open questions 7,
-8, 9 and the physics framing).
+Event-plane study (Au+Au) with the closure against the generated plane in HIJING is in both drafts: paper Overleaf
+`60ae6b7` (29 pages), note `4cba638` (59 pages). PDFs: `overleaf_final/{note,paper}/main.pdf`, the only working
+copies. Waiting on Tanner's answers (open questions 7, 8, 9 and the physics framing).
 
 ## State
 - Corrected merged files (use these for any class-binned number): tg01 `centfix_v001/<pass>/` (hists_v001, v002, v003,
@@ -46,6 +46,10 @@ PDFs: `overleaf_final/{note,paper}/main.pdf`, the only working copies. Waiting o
   `auau/probeep_v001/merged/` (`PPG04ProbeEP.C`); figures `plot_paper_ep_{cone,jet}.C`, `plot_ep_*.C` (helpers
   `ep_plot.h`). The flow modulation uses the sEPD Psi2 (mode 3): the plane is not independent of the subtraction.
 - Fork O stage area `/sphenix/user/tmengel/ppg04_forkO/stage/` (25 GB) can be deleted.
+- Truth-plane passes (2026-12-30, 38 + 152 jobs OK): tg01 `auau/truthpsi_v001/` (`PPG04TruthPsi.C`, generated Psi2
+  from the Jet10 DST EventHeader) and `auau/epdeptruth_v001/merged/` (`PPG04EPDepTruth.C`); figures
+  `plot_ep_truth_{cone,jet}.C` -> `plots/ep/`, `plots/final/ep_truth_*`. The Au+Au simulation trees do carry the sEPD
+  plane and the modulated sets (only O+O has none).
 - origin Working is at `93a039b`; `9b7c00d` and later are not pushed (approval needed).
 - Never edit macros, wrappers or calib files that results depend on: write a new version.
 
@@ -70,11 +74,12 @@ PDFs: `overleaf_final/{note,paper}/main.pdf`, the only working copies. Waiting o
 5. (resolved) Masked-tower cone fraction at R = 0.4 is 42 % in Au+Au; the 62 % was the R = 0.5 value (9.2, 22.7,
    42.3, 62.2, 79.4 % for R = 0.2-0.6; O+O 14.7 / 31.5 / 51.8 % for 0.2 / 0.4 / 0.6). No correction needed.
 6. (decided 2026-12-29, Tanner) No unfolding; the statement in the paper only.
-7. Residual-flow term in the systematics (my advice: none).
+7. Residual-flow term in the systematics: reopened. About half of the flow modulation remains against the true plane
+   (2 % of the variance, 1 % of the width in central Au+Au); a term, or a statement that this is what the method does?
 8. Prediction figure (iterative set) uses the rho-set systematic boxes; a pass for the iterative set is not done.
 
 9. O+O event plane: no sEPD calibration in this production. Options: MBD-PMT plane offline from `mbd_pmt_q`, or a
-   later re-production. No simulation plane without a re-production either.
+   later re-production (O+O simulation has no plane either).
 
 ## Key results (corrected classes, 10 cones per event, |z| < 60 cm; default = rho method, with flow in Au+Au)
 - sigma( delta E_T ) [GeV], rho, 0-10 to 70-80 %: Au+Au R = 0.2: 2.34, 1.95, 1.61, 1.31, 1.05, 0.83, 0.66, 0.55;
@@ -116,6 +121,15 @@ PDFs: `overleaf_final/{note,paper}/main.pdf`, the only working copies. Waiting o
   identified, variance negligible). sigma_in / sigma_out rho with flow 1.092, 1.148, 1.175, 1.188, 1.184, 1.142
   (R = 0.2 the same, R = 0.6 0.01-0.03 lower); rho without flow up to 1.30. Exponent against the in / out density
   ratio 0.90 to 0.58 (centrality dependence: 0.42-0.49). Statistical uncertainties only.
+- Generated plane (HIJING, subtraction with the sEPD plane, R = 0.4, 0-10 to 50-60 %): in - out mean without flow
+  term 3.18, 3.64, 3.14, 2.33, 1.54, 0.87 GeV, with 1.66, 1.84, 1.56, 1.16, 0.79, 0.45: 50-52 % remains (expected
+  ( 1 - < cos 4 dPsi > ) / 2 = 0.46-0.48; same for iterative and R = 0.2, 0.6). Data procedure on the same events:
+  3.40, 3.88, 3.38 without, 0.26, 0.35, 0.23 with (6-9 %, as data): the 6-11 % is a measured-plane quantity. For the
+  data resolution the fraction is 0.41-0.47: 1.8-2.2 GeV, 2 a2^2 about 0.5 GeV^2 (2 % of the variance). Width ratio
+  true plane 1.08-1.18 = data procedure. True resolution 0.26-0.35 = sub-event within 5 % up to 60 %.
+- Jet response against the generated plane (0-10, 10-30, 30-50 %): 20-30 GeV 20.6, 22.7, 14.4 % without, 12.1, 13.1,
+  9.0 % with flow term (about 60 % remains); 10-20 GeV 42, 51, 34 % and 26, 30, 21 %; data procedure 7.5, 7.8, 0.2
+  (+- 2.4-4.1) with flow term.
 - Jet response in - out (classes 0-10, 10-30, 30-50 %): 20-30 GeV rho no flow 28.6, 28.6, 16.2 %, with flow 5.9, 5.0,
   3.4 % (+- 1.2-2.5); 10-20 GeV 48-64 % against 6.5-10 %. Probe mean in - out with flow 0.81, 0.86, 0.49 GeV, twice
   the random-cone remainder (unexplained).

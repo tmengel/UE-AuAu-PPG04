@@ -269,3 +269,15 @@
   `b7881ec` (56 pages, Secs. 6.7 and 8.5).
 - Open: origin of the residual and of the factor two under probes; O+O plane (MBD-PMT plane offline or
   re-production); no simulation plane; no systematics on these numbers.
+
+## 2026-12-30: event-plane closure against the generated plane (HIJING)
+- Tanner asked for the event-plane study against the truth plane with the subtraction on the reco Psi2. Generated
+  Psi2 from the Jet10 DST EventHeader (`PPG04TruthPsi.C`, tg01 `auau/truthpsi_v001`), profiles against both planes
+  (`PPG04EPDepTruth.C`, tg01 `auau/epdeptruth_v001`, 152 / 152 jobs OK), figures `plot_ep_truth_{cone,jet}.C`.
+- Result: against the generated plane 50-52 % of the in - out mean remains with the flow term (cones), about 60 %
+  for the jet response; expected ( 1 - < cos 4 dPsi > ) / 2. The data procedure on the same events gives 6-9 %, as in
+  data. Width ratio and no-flow values confirmed. Earlier statements corrected in both drafts ("removes 89 to 94 %"
+  is a measured-plane quantity; variance of the remainder about 2 %, not 0.02 GeV^2; "no simulation plane" was wrong
+  for Au+Au). Paper Overleaf `60ae6b7`, note `4cba638`.
+- Open: residual-flow term (question 7 reopened); 7 % excess of the reco-corrected no-flow value over truth in
+  central events and the 6-9 % measured-plane remainder are not explained.
