@@ -1,6 +1,6 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-29 (Gamma description by cumulants, rho-parameter variation, vertex-dependence slides)_
+_Last updated: 2026-12-29 (rho exclusion-threshold and O+O pileup terms in the systematics)_
 
 ## Current focus
 Every class-binned number was redone after a bug in my histogram code: `cent_bin` from `CentralityReco` is 1-100 and
@@ -24,7 +24,7 @@ questions below.
   `PPG04ShowerKappa.C`.
 - Gamma (x) Gauss fixed by kappa2-4 (`PPG04GammaCum.C`, `plot_rc_gamma_cum.C`): describes Au+Au 0-30 % at R = 0.4
   (0-10 %: theta 1.65 GeV, k 4.6, sigma_G 3.71 GeV, chi2 174/206); fails in peripheral Au+Au and O+O; theta and k are
-  not source quantities (shuffled towers: theta 0.77 GeV, k 16). In both drafts (paper `b380ba1`, note `c92bf28`).
+  not source quantities (shuffled towers: theta 0.77 GeV, k 16). In both drafts (paper `b380ba1`, note `c92bf28`; systematics update: paper `6604697`, note `bd25c49`).
 - Window width is now defined as sqrt( < sigma_evt^2 > ) with an equal-weight log-log fit (removes the 3 % mean
   against quadratic-mean offset).
 - Systematics: 10-cone pass, layer scales EMCal 1.6 % (Au+Au) / 1.7 % (O+O), IHCal 1.8 %, OHCal 3.2 % (from the notes
@@ -33,7 +33,7 @@ questions below.
 - Compile the drafts with `TEXINPUTS=.:/sphenix/user/tmengel/jstgtf03/note/ananote/localtex//: BSTINPUTS=.:<same>:`.
 - Running: O+O partner data segments (cluster 672705). Fork O stage area `/sphenix/user/tmengel/ppg04_forkO/stage/`
   (25 GB) can be deleted.
-- origin Working is at `753cf20`; later commits are local (push not approved).
+- origin Working is at `c7bbc0c`; later commits are local (push not approved).
 - Never edit macros, wrappers or calib files that results depend on: write a new version.
 
 ## Next steps
@@ -44,12 +44,11 @@ questions below.
 
 ## Open questions (need Tanner)
 1. (decided 2026-12-29, Tanner) Layer scales stay 1.6 / 1.7, 1.8, 3.2 %, HCals correlated; software ZS stays 60/30/15.
-2. Rho exclusion-pT term (rhovar_v001, 250 jobs OK, paired): sigma ratio to default at R = 0.4, Au+Au 0-10 to 30-40 %:
-   5 GeV 1.020, 1.017, 1.011, 1.006; 10 GeV 0.991, 0.995, 0.997, 0.999; R = 0.6 0-10 %: 1.040 / 0.983; O+O < 0.1 %.
-   Omit 1 / 3 hardest kT jets: 0.3 % or less. Payloads were not re-derived per variation (upper bound). Proposed: half
-   the 5-10 GeV difference (1.4, 1.1, 0.7, 0.4 % at R = 0.4) in the Au+Au total; NOT in the total yet. No minimum
-   tower energy exists in the chain. Also open: O+O pileup-proxy term (one-sided 0.6 %, unverified); my advice is no
-   residual-flow term.
+2. (decided 2026-12-29, Tanner) Rho exclusion-threshold term = half the 5-to-10 GeV difference (rhovar_v001), Au+Au
+   only; O+O pileup term 0.6 %, lower side only. Both are in the totals (`plot_rc_syst_v4.C`, tag `final7`, row inputs
+   from `syst_v002`). Caveats: payloads not re-derived per variation (upper bound), R = 0.3 / 0.5 not in the pass, the
+   0.6 % is from the old class convention. Still open: residual-flow term (my advice: none); no term for omitted jets
+   (0.3 % or less); window-k uncertainty does not carry the two terms (not evaluated).
 3. Au+Au vertex dependence comes from the centrality calibration (zdep_v002: share of 0-10 % among 0-80 % is 0.992 of
    flat at |z| < 10 cm and 1.21 at |z| = 25-40 cm, 0-5 %: 0.945 / 1.42; the vertex scale over-corrects the MBD charge
    by 5-9 % at |z| = 20-35 cm; at fixed calorimeter sum E_T the width ratio is 0.996 +- 0.001). Slides for the
@@ -82,7 +81,8 @@ questions below.
 - Window k (rho): Au+Au 0.544, 0.549, 0.548, 0.543, 0.536, 0.527, 0.518, 0.510 (uncertainty 0.017-0.023: fit range and
   fit weights); O+O 0.532 to 0.520 (0.014-0.018); independent towers 0.487; pair sum 0.547, neighbors only 0.530.
 - Cumulants (R = 0.4): Au+Au skewness 0.31 to 0.57; kappa4/kappa3 4.96 to 2.73 GeV; O+O 2.7-2.9 flat.
-- Systematics total (rho, R = 0.4): Au+Au 1.8, 2.0, 2.5, 3.3, 4.2, 5.0, 5.3, 4.7 %; O+O 1.5-1.7 %.
+- Systematics total (rho, R = 0.4): Au+Au 2.3, 2.3, 2.6, 3.3, 4.2, 5.0, 5.3, 4.7 % (exclusion term 1.4, 1.1, 0.7,
+  0.4, 0.2 %); O+O +1.5-1.6 / -1.6-1.7 %. Au+Au 0-10 %: 1.8 % at R = 0.2, 3.4 % at R = 0.6 (exclusion term 2.9 %).
 - Probe (Jet20, R = 0.4, classes 0-10, 10-30, 30-50, 50-80 %), mean [GeV] / RMS ratio to random cones: Au+Au rho -0.80
   / 1.078 to -0.70 / 1.116; O+O rho -0.45 / 1.060 to -0.33 / 1.066. Slope of the estimate response: iterative -0.11 to
   -0.12 = excluded jet area, 0 with the exclusion off; rho -0.05 (Au+Au), -0.02 (O+O).

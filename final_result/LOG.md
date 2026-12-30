@@ -221,3 +221,12 @@
   `{auau,oo}/zdep_v002`, 214 jobs OK): slides `slides/2026-12-29_ppg04_centrality_zdep.pptx` and a beamer PDF of the
   same content. Decisions (Tanner): layer scales and ZS thresholds stay.
 - Open: exclusion-pT and O+O pileup terms; push of the analysis repo.
+
+## 2026-12-29: rho exclusion-threshold and O+O pileup terms in the systematics
+- Tanner: add the exclusion-pT term (half the 5-to-10 GeV difference of rhovar_v001, Au+Au only) and the O+O pileup
+  term as one-sided 0.6 %. New macro `macros/plotting/plot_rc_syst_v4.C`, figures `plots/final/rc_syst_final7_*`
+  (R = 0.2, 0.4, 0.6), row inputs unchanged (syst_v002). Totals at R = 0.4: Au+Au 2.28, 2.33, 2.62, 3.30, 4.17, 5.02,
+  5.34, 4.73 %; O+O +1.52-1.63 / -1.64-1.74 %. Both drafts updated, compiled and pushed (paper `6604697`, note `bd25c49`).
+- Pushed analysis repo up to `c7bbc0c` (approved).
+- Open: payload re-derivation for the variations, R = 0.3 / 0.5, rerun of the pileup proxy on corrected classes,
+  residual-flow term, the two terms in the window-k uncertainty.
