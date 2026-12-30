@@ -291,3 +291,11 @@
   the 2 GeV background modulation divided by a 10-20 GeV jet, in a bin with an event-plane-dependent matching.
 - Figures `plot_ep_calo_{cone,jes}.C`; paper Fig. `fig:epcalo`, `fig:epjes`; note Sec. `sec:epcalo`.
 - Open: whether to adopt a calorimeter or Psi3 term in the default subtraction (question 10); not run on data.
+
+## 2026-12-30: paper figures merged and message reworked
+- Paper `overleaf_final/paper/main.tex`: 24 figure environments (28 PDFs) merged into 11 figures by stacking the existing
+  two-panel PDFs (labels syst, width, varmu, decomp, corr, win, shape, method, probe, epcone, epjet); veto figure
+  dropped from the paper (stays in the note). Results reordered by physics statement; Gamma-fit text shortened and
+  moved to the shape subsection; abstract, last introduction paragraph and Summary rewritten. 28 pages, 0 errors.
+- Decision (mine): merge at the LaTeX level, no new plotting macros; a redraw with shared axes is left open.
+- No number changed; no analysis file touched.

@@ -1,11 +1,13 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-30 (calorimeter plane, third harmonic and JES against the generated plane)_
+_Last updated: 2026-12-30 (paper figures merged, results reordered, message rewritten)_
 
 ## Current focus
-Event-plane study (Au+Au): calorimeter-plane flow term, third harmonic and JES in / out of the generated plane are in
-both drafts (paper 31 pages, note 62 pages, Sec. 6.9 of the note). PDFs: `overleaf_final/{note,paper}/main.pdf`, the
-only working copies. Waiting on Tanner's answers (open questions 7, 8, 9, 10 and the physics framing).
+Paper restructured (2026-12-30): 24 figure environments merged into 11 multi-row figures (stacked existing panel PDFs,
+not redrawn; veto figure only in the note), Results ordered by statement (widths; cone energy and HIJING; tower
+correlations; windows; shape; methods; background under a jet; event plane; other measurements), abstract, end of the
+introduction and Summary rewritten around five results. Paper 28 pages, note 62 pages (unchanged). PDFs:
+`overleaf_final/{note,paper}/main.pdf`, the only working copies. Waiting on Tanner (open questions 7-10, framing).
 
 ## State
 - Corrected merged files (use these for any class-binned number): tg01 `centfix_v001/<pass>/` (hists_v001, v002, v003,
@@ -60,7 +62,8 @@ only working copies. Waiting on Tanner's answers (open questions 7, 8, 9, 10 and
 1. Tanner's answers (open questions 7, 8, physics framing).
 2. New version of `PPG04WeightInput_v2.C`; rerun weights only if a number depends on it.
 3. Paper `\todo`s: energy-scale references, kappa against 1.5 <pT> from published spectra, jet scale.
-4. Small: clipped legend entry in the paper veto figure; note O+O probe figures still from the three-file subset.
+4. Small: note O+O probe figures still from the three-file subset.
+5. Optional: redraw the merged paper figures with shared axes (new `plot_paper_*` macros) instead of stacked PDFs.
 
 ## Open questions (need Tanner)
 1. (decided 2026-12-29, Tanner) Layer scales stay 1.6 / 1.7, 1.8, 3.2 %, HCals correlated; software ZS stays 60/30/15.
