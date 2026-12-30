@@ -38,12 +38,11 @@ copies. Waiting on three condor passes (below) and on Tanner's answers.
   `PPG04Hists_v8.C` (tested on one Au+Au segment; weighted path of Hists_v8 and overlay mode of JetCone_v2 untested).
   `PPG04WeightInput_v2.C` (lines 232, 268, 307) still has the off-by-one: source of the old-convention weight files.
 - Running (pool full, all idle at last check): O+O probe re-match with partner segments, clusters 672786 / 672787 /
-  672789 (-> `oo/probe_v005`) and veto cones 672790 (-> `oo/jetcone_v002`); O+O pileup proxy 672788
-  (-> `oo/pileupproxy_v001`); exclusion variation with re-derived payloads and R = 0.3 / 0.5 (`rhovar_v002`,
+  672789 (-> `oo/probe_v005`) and veto cones 672790 (-> `oo/jetcone_v002`); O+O pileup proxy done (`oo/pileupproxy_v001`); exclusion variation with re-derived payloads and R = 0.3 / 0.5 (`rhovar_v002`,
   `calib/auau/rhovar_v002/`). After they finish: merge, CentShift on the jetcone merge, rerun the probe / veto /
   syst figures (one command each), update both drafts.
 - Fork O stage area `/sphenix/user/tmengel/ppg04_forkO/stage/` (25 GB) can be deleted.
-- origin Working is at `d5fe2a6`; later commits are local (push not approved).
+- origin Working is at `c4da257`; later commits need a new approval.
 - Never edit macros, wrappers or calib files that results depend on: write a new version.
 
 ## Next steps
@@ -55,7 +54,7 @@ copies. Waiting on three condor passes (below) and on Tanner's answers.
 ## Open questions (need Tanner)
 1. (decided 2026-12-29, Tanner) Layer scales stay 1.6 / 1.7, 1.8, 3.2 %, HCals correlated; software ZS stays 60/30/15.
 2. (decided 2026-12-29, Tanner) Rho exclusion-threshold term = half the 5-to-10 GeV difference (rhovar_v001), Au+Au
-   only; O+O pileup term 0.6 %, lower side only. Both are in the totals (`plot_rc_syst_v4.C`, tag `final7`, row inputs
+   only; O+O pileup term 0.3 %, lower side only (Tanner 2026-12-29, after the rerun: MBD time-spread cut alone lowers sigma by 0.1-0.3 %; the ZDC part was a centrality correlation; totals `calib/paper/rc_syst_totals_v2.txt`, note figures tag `final8`). Both are in the totals (`plot_rc_syst_v4.C`, tag `final7`, row inputs
    from `syst_v002`). Caveats: payloads not re-derived per variation (upper bound), R = 0.3 / 0.5 not in the pass, the
    0.6 % is from the old class convention. Still open: residual-flow term (my advice: none); no term for omitted jets
    (0.3 % or less); window-k uncertainty does not carry the two terms (not evaluated).
@@ -66,8 +65,7 @@ copies. Waiting on three condor passes (below) and on Tanner's answers.
 4. O+O kappa in data is 13-17 % above the spatial-spread prediction (Au+Au agrees); not explained.
 5. (resolved) Masked-tower cone fraction at R = 0.4 is 42 % in Au+Au; the 62 % was the R = 0.5 value (9.2, 22.7,
    42.3, 62.2, 79.4 % for R = 0.2-0.6; O+O 14.7 / 31.5 / 51.8 % for 0.2 / 0.4 / 0.6). No correction needed.
-6. Unfolding: my answer is no (detector-level result, stated in the paper). Add a noise-subtracted O+O width and a
-   HIJING particle-to-detector ratio figure, or the statement only?
+6. (decided 2026-12-29, Tanner) No unfolding; the statement in the paper only.
 7. Residual-flow term in the systematics (my advice: none).
 8. Prediction figure (iterative set) uses the rho-set systematic boxes; a pass for the iterative set is not done.
 
@@ -96,7 +94,7 @@ copies. Waiting on three condor passes (below) and on Tanner's answers.
   fit weights); O+O 0.532 to 0.520 (0.014-0.018); independent towers 0.487; pair sum 0.547, neighbors only 0.530.
 - Cumulants (R = 0.4): Au+Au skewness 0.31 to 0.57; kappa4/kappa3 4.96 to 2.73 GeV; O+O 2.7-2.9 flat.
 - Systematics total (rho, R = 0.4): Au+Au 2.3, 2.3, 2.6, 3.3, 4.2, 5.0, 5.3, 4.7 % (exclusion term 1.4, 1.1, 0.7,
-  0.4, 0.2 %); O+O +1.5-1.6 / -1.6-1.7 %. Au+Au 0-10 %: 1.8 % at R = 0.2, 3.4 % at R = 0.6 (exclusion term 2.9 %).
+  0.4, 0.2 %); O+O +1.5-1.6 / -1.55-1.66 %. Au+Au 0-10 %: 1.8 % at R = 0.2, 3.4 % at R = 0.6 (exclusion term 2.9 %).
 - Probe (Jet20, R = 0.4, classes 0-10, 10-30, 30-50, 50-80 %), mean [GeV] / RMS ratio to random cones: Au+Au rho -0.80
   / 1.078 to -0.70 / 1.116; O+O rho -0.45 / 1.060 to -0.33 / 1.066. Slope of the estimate response: iterative -0.11 to
   -0.12 = excluded jet area, 0 with the exclusion off; rho -0.05 (Au+Au), -0.02 (O+O).
