@@ -313,3 +313,14 @@
 - Side quests read: sEPD calibration (trees not affected), EMCal noise and zero suppression in O+O.
 - Open: n = 3 term in the default (Tanner expects a benefit, the width result says no), centrality class width,
   truth-matched fake fraction, jet-level n = 3 test.
+
+## 2026-12-30: 1 % centrality classes and the cone-energy message
+- Tanner: bin as finely in centrality as possible; rethink the main message. The histogram passes are per percentile,
+  so no reprocessing: `macros/plotting/plot_paper_fine.C` -> `plots/paper/paper_{sigma,var_mu,methods}_p3.pdf`
+  (copies in `plots/final/`, paper `fig/final/`). Checks: stat 0.1-0.4 % per percentile, scatter 0.1-0.3 %, vertex
+  ratio smooth.
+- New result: sigma^2 = s^2 + kappa E + lambda E^2; O+O and Au+Au agree within 1.2 % at equal cone energy; HIJING has
+  kappa within 3 % and lambda within 10 %, its differences to data are the noise term and the cone energy per class.
+  Paper abstract, widths, cone-energy section, discussion and summary rewritten; equal-energy todo resolved.
+- Left at 10 %: pair-sum decomposition / correlator (needs a corr rerun), HIJING weights, systematic rows (interpolated
+  for the bands), window k, probe (4 classes), event-plane resolution.

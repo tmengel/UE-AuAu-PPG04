@@ -1,12 +1,12 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-30 (paper figures redrawn, v3 term on data, jet yield against fluctuations)_
+_Last updated: 2026-12-30 (1 % centrality classes; variance against cone energy with a quadratic term)_
 
 ## Current focus
-Paper figures 4, 9, 10, 11 redrawn (`plot_paper_{decomp,probe,epcone,epjet}_v2.C`, `_p2` PDFs), all figures at one
-width, complex expressions as display equations. Third-harmonic term tested on data (it widens the cones) and jet
-yield compared with the fluctuation-only yield; both in the paper. Paper 28 pages (Overleaf `cd4a159`), note 62 pages
-(unchanged). Working copies: `overleaf_final/{note,paper}/main.pdf`. Waiting on Tanner (open questions 7-12).
+Finest centrality binning (Tanner 2026-12-30): widths, cone-energy dependence and methods now in 1 % classes
+(`plot_paper_fine.C`, `_p3` PDFs); message rewritten around the equal-cone-energy comparison and the three-term
+variance law. Paper 29 pages (Overleaf `02cbd08`), note 62 pages (unchanged). Working copies:
+`overleaf_final/{note,paper}/main.pdf`. Waiting on Tanner (open questions 7-10, 12).
 
 ## State
 - Corrected merged files (use these for any class-binned number): tg01 `centfix_v001/<pass>/`,
@@ -43,7 +43,9 @@ yield compared with the fluctuation-only yield; both in the paper. Paper 28 page
 2. Truth-matched fake fraction from the Jet10/20/30 trees; jet-level test of the n = 3 term on overlay.
 3. O+O cross-check with the EMCal hot spot masked.
 4. New version of `PPG04WeightInput_v2.C`; rerun weights only if a number depends on it.
-5. Paper `\todo`s (four); note: add the v3 and jet-yield plots, O+O probe figures from all segments.
+5. Finer classes for what is still at 10 %: pair-sum decomposition and correlator (`corr` rerun with 2 or 5 %
+   classes), HIJING weights per class, systematic rows, window k, kappa4/kappa3 (2-5 %), skewness (1 %).
+6. Paper `\todo`s (three); note: add the v3 and jet-yield plots, O+O probe figures from all segments.
 
 ## Open questions (need Tanner)
 Decided: layer scales and ZS 60/30/15 (1); exclusion term = half the 5-to-10 GeV difference, O+O pileup 0.3 % (2);
@@ -56,11 +58,21 @@ no unfolding (6). Resolved: masked-tower fraction (5). Reported, Tanner's action
 10. Calorimeter plane and / or n = 3 term in the default. Data result (epdep_v002): the n = 3 term as built widens the
     cones by 2.7-3.5 %; with the optimal scale (0.2) the variance drops by 0.4 % at most. My advice: no n = 3 term
     for the width; a jet-level test is not done. Tanner expects the term to help: his decision.
-11. Centrality classes: the paper uses 10 %; no recorded decision. 5 % needs no reprocessing.
 12. Does the zero-suppression energy difference change the layer-scale / ZS decision; the two plots suggested by
     side-ue-physics (kappa4 kappa2 / kappa3^2 against R; O+O against Au+Au at equal raw cone E_T).
 
 ## Key results (corrected classes, 10 cones per event, |z| < 60 cm; default = rho method, with flow in Au+Au)
+- 1 % classes (`plot_paper_fine.C`, hists_v002 / hists_v003): 36-38 k Au+Au, 48-54 k O+O events per percentile; stat
+  0.1-0.4 % on sigma, scatter about neighbors 0.1-0.3 %, z10 / z60 ratio smooth (1.012 to 1.002 Au+Au, 1.000 O+O).
+  sigma rho R = 0.4, Au+Au 0-1 % 5.44, 9-10 % 4.74, 19-20 % 3.94, 39-40 % 2.57, 59-60 % 1.57, 79-80 % 1.05 GeV;
+  O+O 0-1 % 1.53, 9-10 % 1.39, 39-40 % 1.13, 79-80 % 0.94 GeV. R = 0.2 / 0.6 Au+Au 0-1 %: 2.49 / 8.45 GeV.
+- sigma^2 = s^2 + kappa E + lambda E^2 over percentiles 0-90 (R = 0.2 / 0.4 / 0.6), Au+Au data: kappa 0.493 / 0.588 /
+  0.613 GeV, lambda 2.6e-3 / 1.44e-3 / 1.13e-3 (6 / 11 / 17 % of the variance at 0-1 %); HIJING Au+Au kappa 0.479 /
+  0.568 / 0.596, lambda 2.6e-3 / 1.31e-3 / 0.92e-3. O+O does not constrain lambda. s (R = 0.4): data 0.88 / 0.86,
+  HIJING 1.00 (Au+Au) / 0.75 (O+O no pileup). Shuffled towers kappa 0.36-0.38 everywhere.
+- Equal cone energy (R = 0.4): O+O / Au+Au sigma 0.988-0.995 at 1.3-2.8 GeV, 0.96 at 0.25 GeV; HIJING / data Au+Au
+  1.105 (0.25 GeV), 1.03 (4), 1.02 (6), 0.98 (15-40 GeV); O+O no pileup 0.90-0.94. Iterative without flow is above
+  the default only in 8-40 % (max 2.3 %).
 - sigma( delta E_T ) [GeV], rho, 0-10 to 70-80 %: Au+Au R = 0.2: 2.34, 1.95, 1.61, 1.31, 1.05, 0.83, 0.66, 0.55;
   R = 0.4: 5.13, 4.31, 3.55, 2.86, 2.26, 1.76, 1.38, 1.13; R = 0.6: 8.01, 6.76, 5.55, 4.43, 3.46, 2.67, 2.08, 1.69.
   O+O R = 0.2: 0.68 to 0.45; R = 0.4: 1.45, 1.34, 1.25, 1.16, 1.09, 1.03, 0.99, 0.96; R = 0.6: 2.22 to 1.46.

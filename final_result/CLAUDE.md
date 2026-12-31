@@ -41,6 +41,8 @@ reuse of the preliminary analysis code.
 - 2026-12-23: default method is the rho method, with flow modulation in Au+Au (set `rho`) and without in O+O; the
   method comparison (rho / iterative, with / without flow) is a result of the paper, not an uncertainty. The
   predicted-width decomposition stays on iterative without flow (the v2 term applies there).
+- 2026-12-30: centrality binning as fine as the data hold (Tanner): 1 % classes for cone widths, the cone-energy
+  dependence and the method comparison (statistics 0.1-0.4 % per percentile); coarser only where a result needs it.
 - 2026-12-22: no scaled-HIJING pass. O+O sim rho payloads from no-pileup HIJING accepted for the 220 kHz samples.
 
 ## Where things live
