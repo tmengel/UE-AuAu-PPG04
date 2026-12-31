@@ -11,7 +11,8 @@ reuse of the preliminary analysis code.
 
 ## Data and simulation
 - Release ana.589, CDB tag calo004, DST_CALOFITTING ana588_pcdb004_v001.
-- Data runs: Au+Au 54911, 54912, 54913; O+O 82546, 82548, 82571 (30 segments per run).
+- Data runs: Au+Au 54909, 54911-54914, 54918, 54931, 54933-54935 (253 segments); O+O 82546, 82548, 82571 (349 segments).
+  Original sample (systematics, overlay): 54911-54913 and the first O+O segments, 3.36 M / 4.84 M events.
 - Simulation: Au+Au run 31 PYTHIA-in-HIJING (Jet10/20/30, CDB MDC2, timestamp 31); O+O run 35 with 220 kHz pileup
   (Jet12/20/30 and MB HIJING, timestamp 35).
 - Overlay: PYTHIA Jet10/20/30 + GEANT embedded at waveform level into selected min-bias data events, about 1.5M

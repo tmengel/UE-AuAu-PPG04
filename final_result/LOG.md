@@ -324,3 +324,15 @@
   Paper abstract, widths, cone-energy section, discussion and summary rewritten; equal-energy todo resolved.
 - Left at 10 %: pair-sum decomposition / correlator (needs a corr rerun), HIJING weights, systematic rows (interpolated
   for the bands), window k, probe (4 classes), event-plane resolution.
+
+## 2026-12-31: extended sample and 1 % centrality classes for the whole analysis
+- Tanner: rerun the other aspects in 1 % classes where feasible, more runs if warranted. New trees (177 Au+Au segments of seven
+  more runs, `calib/auau_ext/`; O+O segments of the same runs; O+O HIJING without pileup) and passes hists v8, corr v3, winput,
+  probe v5, epdep: `condor/fine/chain_v1.{sh,job}`, `condor/fine/submit_v001.sh`; `auau/epdep_v004` 89 / 89 OK (cluster 672980).
+- Weights per percentile `calib/sim/weights_hijing_c1_v1.root`, `calib/oo_sim/weights_nopileup_c1_v1.root`.
+- Window exponent: k of the within-event variance is lower from run 54918 on. Not hot towers (tower and small-window widths agree
+  within 0.3 %): one more masked EMCal tower removes 12x12 windows. The total variance is stable and equals the pair sum
+  (`PPG04WindowKTotal.C`). Both are in the drafts; choice of the definition left to Tanner.
+- Corrected claims: Gamma description 0-20 % (was 0-30 %), sigma_in / sigma_out in 70-80 % 1.10 (was 1.05), HIJING / data k.
+- Paper Overleaf `136473b` and the event-plane update after it (30 pages), note Sec. 6.13 (65 pages), 0 errors.
+- Left open: systematics, jet yields and event-plane jets still on the original sample.

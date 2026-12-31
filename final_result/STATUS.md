@@ -1,14 +1,23 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-30 (1 % centrality classes; variance against cone energy with a quadratic term)_
+_Last updated: 2026-12-31 (extended sample, 1 % classes for the whole cone / window / correlator analysis)_
 
 ## Current focus
-Finest centrality binning (Tanner 2026-12-30): widths, cone-energy dependence and methods now in 1 % classes
-(`plot_paper_fine.C`, `_p3` PDFs); message rewritten around the equal-cone-energy comparison and the three-term
-variance law. Paper 29 pages (Overleaf `02cbd08`), note 62 pages (unchanged). Working copies:
-`overleaf_final/{note,paper}/main.pdf`. Waiting on Tanner (open questions 7-10, 12).
+Tanner 2026-12-31: everything in 1 % classes where feasible, more runs if warranted. Done and in both drafts: paper 30 pages,
+note 65 pages (new Sec. 6.13). Working copies: `overleaf_final/{paper,note}/main.pdf`. Waiting on Tanner: definition of
+the window exponent k (13) and the older open questions.
 
 ## State
+- Extended sample: Au+Au 253 segments, 10 runs (54909, 54911-54914, 54918, 54931, 54933-54935), 14.9 M events, 157-166 k per
+  percentile; O+O 349 segments of the same 3 runs, 18.8 M, 173-209 k. Merged files on tg01: `{auau,oo}/hists_v008/merged/`,
+  `{auau,oo}/corr_v003/merged/` (1 % classes; data `_data_v002`), `{auau,oo}/probe_v006/merged/`, `{auau,oo}/winput_v005/merged/`,
+  `auau/epdep_v003/merged/` (`PPG04EPDep_v2.C`), `auau/epdep_v004/merged/` (`PPG04EPDep.C`, all 253 segments; paper figure).
+- Class width in the paper: 1 % widths, var-mu, methods, decomposition, v2, window k, skewness, HIJING / data, probe ratio; 2 %
+  kappa4/kappa3 and event-plane cones; 10 % systematics (interpolated), HIJING kappa4/kappa3, Gamma, correlator shape.
+- Not repeated on the extended sample: systematic rows, rho variation, fakejet, probe against the event plane, n = 3 terms text.
+  The Au+Au weights `calib/sim/weights_hijing_c1_v1.root` use the target of 221 of the 253 segments.
+- Figures `_p4`: `plot_paper_fine.C`, `plot_paper_fine_v2.C`, `plot_paper_corr_{rc,short_dphi}_v2.C`, `plot_paper_epcone_v2.C` (step 2);
+  text numbers: `PPG04{ClassNumbers,EqualEnergy,WindowKTotal,GammaCum}.C`.
 - Corrected merged files (use these for any class-binned number): tg01 `centfix_v001/<pass>/`,
   `{auau,oo}/probe_v004/merged/`, `oo/probe_v005/merged/`, `{auau,oo}/corr_v002/merged/`, `rhovar_v002/`,
   `oo/jetcone_v002/merged/`. Older merged files and the weight files in `calib/` keep the old class convention.
@@ -35,6 +44,7 @@ variance law. Paper 29 pages (Overleaf `02cbd08`), note 62 pages (unchanged). Wo
 - `context/`: internal notes and slides. Never commit, never send outside. `slides/`, `desks/` uncommitted.
 - Compile the drafts with `TEXINPUTS=.:/sphenix/user/tmengel/jstgtf03/note/ananote/localtex//: BSTINPUTS=.:<same>:`.
 - origin Working is at `93a039b`; `9b7c00d` and later are not pushed (approval needed).
+- 20 of 140 new O+O HIJING segments are unreadable (15 on Lustre OST 700); 9 straggler tree jobs were removed on purpose.
 - Never edit macros, wrappers or calib files that results depend on: write a new version.
 - `/sphenix/user/tmengel/ppg04_forkO/stage/` (25 GB) can be deleted.
 
@@ -43,8 +53,7 @@ variance law. Paper 29 pages (Overleaf `02cbd08`), note 62 pages (unchanged). Wo
 2. Truth-matched fake fraction from the Jet10/20/30 trees; jet-level test of the n = 3 term on overlay.
 3. O+O cross-check with the EMCal hot spot masked.
 4. New version of `PPG04WeightInput_v2.C`; rerun weights only if a number depends on it.
-5. Finer classes for what is still at 10 %: pair-sum decomposition and correlator (`corr` rerun with 2 or 5 %
-   classes), HIJING weights per class, systematic rows, window k, kappa4/kappa3 (2-5 %), skewness (1 %).
+5. Systematic rows on the extended sample; then finer classes than 10 % for the centrality term.
 6. Paper `\todo`s (three); note: add the v3 and jet-yield plots, O+O probe figures from all segments.
 
 ## Open questions (need Tanner)
@@ -58,21 +67,28 @@ no unfolding (6). Resolved: masked-tower fraction (5). Reported, Tanner's action
 10. Calorimeter plane and / or n = 3 term in the default. Data result (epdep_v002): the n = 3 term as built widens the
     cones by 2.7-3.5 %; with the optimal scale (0.2) the variance drops by 0.4 % at most. My advice: no n = 3 term
     for the width; a jet-level test is not done. Tanner expects the term to help: his decision.
+13. Window exponent k: within-event variance (current, comparable to the pair-sum and independent-tower lines) or total
+    variance (adds the variance of the event mean)? The first depends on the mask of the run (EMCal tower (2, 44) masked from
+    run 54918 on: 0.544 to 0.539), the second does not and agrees with the pair sum within 0.003 and with the R dependence
+    of the Au+Au cones. My advice: total variance; the figure and the uncertainty of k then have to be redone.
 12. Does the zero-suppression energy difference change the layer-scale / ZS decision; the two plots suggested by
     side-ue-physics (kappa4 kappa2 / kappa3^2 against R; O+O against Au+Au at equal raw cone E_T).
 
 ## Key results (corrected classes, 10 cones per event, |z| < 60 cm; default = rho method, with flow in Au+Au)
-- 1 % classes (`plot_paper_fine.C`, hists_v002 / hists_v003): 36-38 k Au+Au, 48-54 k O+O events per percentile; stat
-  0.1-0.4 % on sigma, scatter about neighbors 0.1-0.3 %, z10 / z60 ratio smooth (1.012 to 1.002 Au+Au, 1.000 O+O).
-  sigma rho R = 0.4, Au+Au 0-1 % 5.44, 9-10 % 4.74, 19-20 % 3.94, 39-40 % 2.57, 59-60 % 1.57, 79-80 % 1.05 GeV;
-  O+O 0-1 % 1.53, 9-10 % 1.39, 39-40 % 1.13, 79-80 % 0.94 GeV. R = 0.2 / 0.6 Au+Au 0-1 %: 2.49 / 8.45 GeV.
-- sigma^2 = s^2 + kappa E + lambda E^2 over percentiles 0-90 (R = 0.2 / 0.4 / 0.6), Au+Au data: kappa 0.493 / 0.588 /
-  0.613 GeV, lambda 2.6e-3 / 1.44e-3 / 1.13e-3 (6 / 11 / 17 % of the variance at 0-1 %); HIJING Au+Au kappa 0.479 /
-  0.568 / 0.596, lambda 2.6e-3 / 1.31e-3 / 0.92e-3. O+O does not constrain lambda. s (R = 0.4): data 0.88 / 0.86,
-  HIJING 1.00 (Au+Au) / 0.75 (O+O no pileup). Shuffled towers kappa 0.36-0.38 everywhere.
-- Equal cone energy (R = 0.4): O+O / Au+Au sigma 0.988-0.995 at 1.3-2.8 GeV, 0.96 at 0.25 GeV; HIJING / data Au+Au
-  1.105 (0.25 GeV), 1.03 (4), 1.02 (6), 0.98 (15-40 GeV); O+O no pileup 0.90-0.94. Iterative without flow is above
-  the default only in 8-40 % (max 2.3 %).
+- Extended sample, 1 % classes: neighbor scatter 0.1 %, z10 / z60 1.002-1.008 (Au+Au), 1.000 (O+O). sigma rho R = 0.4, Au+Au 0-1 %
+  5.47, 9-10 % 4.75, 20 % 3.87, 40 % 2.50, 60 % 1.53, 70 % 1.22 GeV; O+O 1.53, 1.40, 1.29, 1.12, 1.01, 0.97 GeV. The 10 % widths
+  below (three runs) change by 0.4 % or less (R = 0.4, 0-10 %: 5.141, 1.449). Runs agree within 0.6 % (Au+Au 0-60 %), 1.7 % in 70-80 %.
+- sigma^2 = s^2 + kappa E + lambda E^2 (R = 0.2 / 0.4 / 0.6), Au+Au data: s 0.434 / 0.879 / 1.300, kappa 0.494 / 0.588 / 0.614, lambda
+  2.5e-3 / 1.42e-3 / 1.10e-3 (6 / 10 / 16 % at 0-1 %); HIJING kappa 0.481 / 0.570 / 0.598, lambda 2.8e-3 / 1.40e-3 / 0.94e-3. Linear:
+  O+O data s 0.857 kappa 0.570, HIJING O+O s 0.748 kappa 0.572 (R = 0.4). Shuffled towers kappa 0.36-0.38.
+- Equal cone energy (R = 0.4): O+O / Au+Au 0.989-0.995 at 1-2.8 GeV, 0.96 at 0.25; HIJING / data Au+Au 1.11 (0.25), 1.03 (4), 1.02 (6),
+  0.99 (15-40 GeV); O+O no pileup 0.90-0.95.
+- Window k, extended sample (0-10 / 40-50 / 70-80 %): within event Au+Au 0.542 / 0.533 / 0.507 (pair sum 0.547 / 0.538 / 0.509), O+O 0.532 /
+  0.525 / 0.520; total variance Au+Au 0.567 / 0.554 / 0.529 (pair sum 0.567 / 0.555 / 0.525), O+O 0.549 / 0.542 / 0.536. HIJING - data in
+  Au+Au: +0.006 to +0.010 within event, -0.001 to -0.005 total: no difference can be claimed.
+- Modulation over-subtracts (long-range v2 negative) in 0-4 % and above 47 % Au+Au. Gamma (x) Gauss: acceptable in 0-20 % only
+  (221/206, 195/172; 263/142 in 20-30 %). kappa4/kappa3 R = 0.4: 4.9 (0-10 %) to 2.7 GeV.
+- sigma_in / sigma_out (rho with flow, R = 0.4): 1.06 in 0-2 %, 1.19 at 30-45 %, 1.11 in 60-70 %, 1.10 +- 0.01 in 70-80 %.
 - sigma( delta E_T ) [GeV], rho, 0-10 to 70-80 %: Au+Au R = 0.2: 2.34, 1.95, 1.61, 1.31, 1.05, 0.83, 0.66, 0.55;
   R = 0.4: 5.13, 4.31, 3.55, 2.86, 2.26, 1.76, 1.38, 1.13; R = 0.6: 8.01, 6.76, 5.55, 4.43, 3.46, 2.67, 2.08, 1.69.
   O+O R = 0.2: 0.68 to 0.45; R = 0.4: 1.45, 1.34, 1.25, 1.16, 1.09, 1.03, 0.99, 0.96; R = 0.6: 2.22 to 1.46.

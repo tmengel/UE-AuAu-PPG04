@@ -1,0 +1,16 @@
+# Several passes over the same trees ( chain_v1.sh ). Submit from the project directory:
+#   mkdir -p condor/logs/<tag>
+#   condor_submit condor/fine/chain_v1.job joblist=<abs list> njobs=<lines> base=<abs species dir> block=<name> passes=<comma list> \
+#       weights=<abs file or none> jetweights=<abs file or none> scales=<em,ih,oh> sumetbins=<n> sumetmax=<GeV> jetpt=<GeV> tag=<name>
+Universe        = vanilla
+initialDir      = /sphenix/user/tmengel/UE-AuAu-PPG04/final_result
+Executable      = condor/fine/chain_v1.sh
+Arguments       = "$(joblist) $(Process) $(base) $(block) $(passes) $(weights) $(jetweights) $(scales) $(sumetbins) $(sumetmax) $(jetpt)"
+environment     = "PPG04_ANA=/sphenix/user/tmengel/UE-AuAu-PPG04/final_result"
+request_memory  = 2GB
+request_disk    = 16GB
+batch_name      = ppg04_$(tag)
+Output          = condor/logs/$(tag)/job_$(Process).out
+Error           = condor/logs/$(tag)/job_$(Process).err
+Log             = /tmp/condorjob-tmengel.log
+Queue $(njobs)
