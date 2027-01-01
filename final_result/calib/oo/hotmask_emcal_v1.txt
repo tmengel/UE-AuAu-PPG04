@@ -1,0 +1,55 @@
+# O+O EMCal correlated-noise towers ( hotmask v1, 2026-12-31 ). Lines: layer ieta iphi ( combined towers, layer 0 = EMCal ).
+# Criterion: member of a neighbor pair ( eta or phi ) with covariance of the subtracted tower E_T above 2.5e-3 GeV^2
+# ( detector median 0.56e-3 / 0.15e-3 ) in peripheral events ( 50-100 %, no tower above 1 GeV ) in each of the runs
+# 82546, 82548, 82571; the main block ieta 16-23, iphi 7-9 filled to a rectangle. 51 towers.
+0 16 7
+0 16 8
+0 16 9
+0 17 7
+0 17 8
+0 17 9
+0 18 7
+0 18 8
+0 18 9
+0 19 7
+0 19 8
+0 19 9
+0 20 7
+0 20 8
+0 20 9
+0 21 7
+0 21 8
+0 21 9
+0 22 7
+0 22 8
+0 22 9
+0 23 7
+0 23 8
+0 23 9
+0 0 35
+0 0 36
+0 0 37
+0 1 36
+0 3 0
+0 4 0
+0 4 1
+0 4 63
+0 5 0
+0 6 0
+0 6 2
+0 7 0
+0 7 2
+0 8 0
+0 9 0
+0 10 0
+0 11 0
+0 12 36
+0 13 36
+0 20 24
+0 21 23
+0 21 24
+0 22 24
+0 22 26
+0 23 25
+0 23 26
+0 23 27

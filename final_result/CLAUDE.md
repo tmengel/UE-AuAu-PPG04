@@ -45,6 +45,10 @@ reuse of the preliminary analysis code.
 - 2026-12-30: centrality binning as fine as the data hold (Tanner): 1 % classes for cone widths, the cone-energy
   dependence and the method comparison (statistics 0.1-0.4 % per percentile); coarser only where a result needs it.
 - 2026-12-22: no scaled-HIJING pass. O+O sim rho payloads from no-pileup HIJING accepted for the 220 kHz samples.
+- 2027-01-01: O+O cones are full-area cones: no production-masked tower and no tower of the EMCal correlated-noise
+  region (`calib/oo/hotmask_emcal_v1.txt`) in the cone, in data and simulation. Au+Au keeps all cones.
+- 2027-01-01: the window exponent k is defined with the total variance (within-event variance + variance of the event
+  mean), equal-weight fit over the 17 window sizes.
 
 ## Where things live
 - Outputs: `/sphenix/tg/tg01/jets/tmengel/ppg04/` (README.md there). Repo tmengel/UE-AuAu-PPG04, branch Working.

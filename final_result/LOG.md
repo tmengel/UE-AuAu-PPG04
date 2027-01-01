@@ -336,3 +336,16 @@
 - Corrected claims: Gamma description 0-20 % (was 0-30 %), sigma_in / sigma_out in 70-80 % 1.10 (was 1.05), HIJING / data k.
 - Paper Overleaf `136473b` and the event-plane update after it (30 pages), note Sec. 6.13 (65 pages), 0 errors.
 - Left open: systematics, jet yields and event-plane jets still on the original sample.
+
+## 2027-01-01: O+O full-area cones, total-variance window exponent, preliminary archive
+- Tanner: O+O cones must avoid the EMCal correlated-noise region; k from the total variance; finish the paper; archive the
+  preliminary analysis. Mask `calib/oo/hotmask_emcal_v1.txt` (51 towers), passes `PPG04Hists_v10_clean.C` and
+  `PPG04Corr_v4_hotmask.C` on all 349 O+O segments (18.77 M events; a first pass had covered only 223 segments).
+- O+O R = 0.4 width 0.2-0.6 % lower than with all cones; s / kappa 0.846 / 0.572; HIJING / data 0.903-0.890.
+- k from the total variance (`plot_paper_window_total.C`): Au+Au 0.567 to 0.529, O+O 0.550 to 0.537; uncertainty 0.0004-0.006
+  (fit range), ten times below the within-event value. Open: HIJING and pair sum below data in O+O; no statistical uncertainty.
+- Systematic rows on the extended sample: `PPG04Syst_v3.C`, `calib/paper/rc_syst_totals_v4.txt` (O+O equal to v3 within 0.01).
+- Paper Overleaf `0a020e7` (29 pages, figures `_p5` / `_p6`), note `223eca2` (68 pages, Sec. 6.14), 0 errors each.
+- Preliminary archive `../preliminary_archive/`, commit `f8f4182`.
+- Left open: probe pass, Jet samples and systematic rows on the clean-cone selection; agent passes (jescal, ep3, wtr) not
+  verified; cleanup scripts wait for Tanner; analysis repo not pushed after `6be8dca`.

@@ -1,78 +1,69 @@
 # ppg04-ceo: status
 
-_Last updated: 2026-12-31 (extended sample, 1 % classes for the whole cone / window / correlator analysis)_
+_Last updated: 2027-01-01 (O+O full-area cones, total-variance window exponent, preliminary archive)_
 
 ## Current focus
-Tanner 2026-12-31: everything in 1 % classes where feasible, more runs if warranted. Done and in both drafts: paper 30 pages,
-note 65 pages (new Sec. 6.13). Working copies: `overleaf_final/{paper,note}/main.pdf`. Waiting on Tanner: definition of
-the window exponent k (13) and the older open questions.
+Tanner 2027-01-01: O+O cones avoid the EMCal noise region, k from the total variance, "finish the paper". Both drafts
+updated and pushed to Overleaf: paper 29 pages (`0a020e7`), note 68 pages (`223eca2`, new Sec. 6.14). Working copies:
+`overleaf_final/{paper,note}/main.pdf`. Four `\todo`s remain in the paper (layer scales, O+O kappa, detector-level scale,
+kappa against 1.5 <pT>).
 
 ## State
-- Extended sample: Au+Au 253 segments, 10 runs (54909, 54911-54914, 54918, 54931, 54933-54935), 14.9 M events, 157-166 k per
-  percentile; O+O 349 segments of the same 3 runs, 18.8 M, 173-209 k. Merged files on tg01: `{auau,oo}/hists_v008/merged/`,
-  `{auau,oo}/corr_v003/merged/` (1 % classes; data `_data_v002`), `{auau,oo}/probe_v006/merged/`, `{auau,oo}/winput_v005/merged/`,
-  `auau/epdep_v003/merged/` (`PPG04EPDep_v2.C`), `auau/epdep_v004/merged/` (`PPG04EPDep.C`, all 253 segments; paper figure).
-- Class width in the paper: 1 % widths, var-mu, methods, decomposition, v2, window k, skewness, HIJING / data, probe ratio; 2 %
-  kappa4/kappa3 and event-plane cones; 10 % systematics (interpolated), HIJING kappa4/kappa3, Gamma, correlator shape.
-- Not repeated on the extended sample: systematic rows, rho variation, fakejet, probe against the event plane, n = 3 terms text.
-  The Au+Au weights `calib/sim/weights_hijing_c1_v1.root` use the target of 221 of the 253 segments.
-- Figures `_p4`: `plot_paper_fine.C`, `plot_paper_fine_v2.C`, `plot_paper_corr_{rc,short_dphi}_v2.C`, `plot_paper_epcone_v2.C` (step 2);
-  text numbers: `PPG04{ClassNumbers,EqualEnergy,WindowKTotal,GammaCum}.C`.
-- Corrected merged files (use these for any class-binned number): tg01 `centfix_v001/<pass>/`,
-  `{auau,oo}/probe_v004/merged/`, `oo/probe_v005/merged/`, `{auau,oo}/corr_v002/merged/`, `rhovar_v002/`,
-  `oo/jetcone_v002/merged/`. Older merged files and the weight files in `calib/` keep the old class convention.
-- Still with the off-by-one, not used for a quoted number: `PPG04JetCone.C`, `PPG04TruthRecoMap_v2.C`,
-  `PPG04ZDep.C:211`, `PPG04DiagTree.C`, `PPG04WeightInput_v2.C` (232, 268, 307); fixed versions: `PPG04JetCone_v2.C`,
-  `PPG04TruthRecoMap_v3.C`, `PPG04DiagTree_v2.C`, `PPG04Hists_v8.C` (weighted path / overlay mode untested).
-- Event-plane passes, all Au+Au, all jobs OK: `auau/epdep_v001` (data, sEPD plane), `auau/probeep_v001`,
-  `auau/truthpsi_v001`, `auau/epdeptruth_v00{1,2}` (HIJING, generated and calorimeter planes), `auau/epdep_v002`
-  (data, calorimeter planes and n = 3 terms, `PPG04EPDep_v2.C`, 76 jobs). Plots `plot_ep_*.C`, `plot_ep_v3.C`.
-- Jet yield against fluctuations: `auau/fakejet_v001` (data 76 jobs, HIJING 38 jobs, `PPG04FakeJet.C`), plots
-  `plot_fakejet.C` -> `plots/fakejet/`, `plots/final/fakejet_rho_r0{4,6}_final.pdf`. Unweighted; no truth match.
-- Paper figures: `macros/plotting/paper_plot.h` and `plot_paper_<name>.C` (run from the project root) ->
-  `plots/paper/`, copies in `plots/final/` and the paper `fig/final/`. Systematic boxes
-  `calib/paper/rc_syst_totals_v3.txt`. O+O HIJING in the paper figures is the no-pileup sample.
-- Systematics: 10-cone pass, layer scales EMCal 1.6 / 1.7 %, IHCal 1.8 %, OHCal 3.2 % (HCals correlated), O+O
-  minimum-bias efficiency 89.5 +- 1.1 %, exclusion term (Au+Au), O+O pileup 0.3 % one-sided.
-- The PPG-04 trees use the new sEPD calibration (stored Psi2 flat); the wrong one is the CDB payload of tag calo004
-  (Au+Au jet side quest, `/sphenix/user/tmengel/sidequests/2026-12-30-auau-jet-question/`).
-- Data EMCal: per-tower `e_raw - e_rhonf` is 1.040 x `bkg_rho_ue` for most towers (origin not investigated;
-  `PPG04EPDep_v2.C` uses the tower's own subtracted UE).
-- Side quest `side-ue-physics` (`desks/side-ue-physics/`, plots in `plots/` there): correlated EMCal noise in O+O
-  data (hot spot north, +0.043 GeV^2 at R = 0.4); 60 ADC zero suppression = 78 MeV (Au+Au) / 180 MeV (O+O), EM / IH
-  double ratio O+O / Au+Au 1.26-1.12 with, 1.08-1.07 without.
-- `context/`: internal notes and slides. Never commit, never send outside. `slides/`, `desks/` uncommitted.
+- Samples: Au+Au 253 segments (10 runs), 14.9 M events; O+O 349 segments (3 runs), 18.77 M. Merged files on tg01:
+  `{auau,oo}/hists_v008/merged/`, `corr_v003`, `probe_v006`, `winput_v005`, `auau/epdep_v00{3,4}`.
+- O+O default (2027-01-01): `PPG04Hists_v10_clean.C`, `PPG04Corr_v4_hotmask.C`, mask `calib/oo/hotmask_emcal_v1.txt` (51
+  towers). Figure inputs: scratch `ppg04_scratch_20261230/in2/` (`hists_oo_data.root`, `corr_oo_data.root` = 349 segments).
+  Kept cone fraction 0.752, 0.636, 0.499, 0.350, 0.246 (R = 0.2-0.6).
+- Not on the clean-cone selection: probe pass, Jet12/20/30, 220 kHz samples, systematic rows (`rc_syst_totals_v4.txt`,
+  extended sample, all cones), event weights and the sum E_T axis. Stored rho / iterative estimates and jets include the
+  noise towers.
+- Paper figures: `_p5` (`plot_paper_fine.C`, `plot_paper_fine_v2.C`, `plot_paper_corr_*_v2.C`), `_p6` windows
+  (`plot_paper_window_total.C`); unchanged `rc_syst_p1`, `gammacum_p4`, `epcone_p4`, `probe_dist_p1`, `probe_slope_p2`,
+  `epjet_p2`. Copies in `plots/final/` and the paper `fig/final/`.
+- Agent passes of 2026-12-31 / 2027-01-01, results NOT verified by me and not in the drafts: `*_jescal` (emfrac JES
+  calibration, in-situ fraction for overlay jets, truth-matched fake fraction), `PPG04EP3*` (sEPD resolution in HIJING, n = 3
+  term), `*_wtr` (reweighting checks, pair levels, shower kappa). Scratch `ppg04_scratch_20261230/{jescal,ep3,wtr}/`.
+- Open item: HIJING Au+Au rho-set cone mean +0.41 GeV against -0.04 GeV in data.
+- Preliminary archive: `../preliminary_archive/` (tree maker, analysis macros, reproduced figures, change list), commit
+  `f8f4182`.
+- Still with the class off-by-one, not used for a quoted number: `PPG04JetCone.C`, `PPG04TruthRecoMap_v2.C`,
+  `PPG04ZDep.C:211`, `PPG04DiagTree.C`, `PPG04WeightInput_v2.C`.
+- The trees use the new sEPD calibration (stored Psi2 flat); the CDB payload of tag calo004 is the wrong one.
+- `context/`, `ppg04_context/`: internal, never commit. `slides/`, `desks/` uncommitted.
 - Compile the drafts with `TEXINPUTS=.:/sphenix/user/tmengel/jstgtf03/note/ananote/localtex//: BSTINPUTS=.:<same>:`.
-- origin Working is at `93a039b`; `9b7c00d` and later are not pushed (approval needed).
-- 20 of 140 new O+O HIJING segments are unreadable (15 on Lustre OST 700); 9 straggler tree jobs were removed on purpose.
-- Never edit macros, wrappers or calib files that results depend on: write a new version.
-- `/sphenix/user/tmengel/ppg04_forkO/stage/` (25 GB) can be deleted.
+- origin Working is at `6be8dca`; `f8f4182` and later are not pushed (approval needed).
+- Cleanup scripts for Tanner to run (my `rm -rf` calls are refused): scratch `cleanup_tg01_superseded.sh`,
+  `cleanup_tg01_perjob.sh`, `cleanup_old_scratch.sh`. To do by me: move the scratch to `final_result/scratch/`, move the
+  per-job hot-mask files off tg01, update the tg01 README.
 
 ## Next steps
-1. Tanner's answers (open questions 7-12).
-2. Truth-matched fake fraction from the Jet10/20/30 trees; jet-level test of the n = 3 term on overlay.
-3. O+O cross-check with the EMCal hot spot masked.
-4. New version of `PPG04WeightInput_v2.C`; rerun weights only if a number depends on it.
-5. Systematic rows on the extended sample; then finer classes than 10 % for the centrality term.
-6. Paper `\todo`s (three); note: add the v3 and jet-yield plots, O+O probe figures from all segments.
+1. Verify the agent results (jescal, ep3, wtr) and bring what holds into the drafts.
+2. Probe pass, Jet12/20/30 and systematic rows on the clean-cone selection; statistical uncertainty of k.
+3. O+O: HIJING k 0.005-0.015 below data, pair sum 0.002-0.007 below, closure 0.96-0.985: find the cause.
+4. Paper `\todo`s (four).
+5. Cleanup follow-ups above; legacy removal script once `condor/EMBEDDED_DST_OUT` (98 G) is decided.
 
 ## Open questions (need Tanner)
-Decided: layer scales and ZS 60/30/15 (1); exclusion term = half the 5-to-10 GeV difference, O+O pileup 0.3 % (2);
-no unfolding (6). Resolved: masked-tower fraction (5). Reported, Tanner's action: centrality z dependence slides (3).
-4. O+O kappa in data 13-17 % above the spatial-spread prediction; not explained.
-7. Residual-flow term: about half of the modulation remains against the true plane (1 % of the width in central
-   Au+Au). A term, or a statement that this is what the method does?
+Decided 2027-01-01: O+O full-area cones avoiding the noise region; k from the total variance (13).
+4. O+O kappa in data 14-15 % above the spatial-spread prediction; not explained (O+O HIJING shows the same).
+7. Residual-flow term: half of the modulation remains against the true plane (1 % of the width in central Au+Au).
+   A term, or a statement that this is what the method does?
 8. Prediction figure (iterative set) uses the rho-set systematic boxes; no pass for the iterative set.
-9. O+O event plane: no sEPD calibration in this production (MBD-PMT plane offline, or a later re-production).
-10. Calorimeter plane and / or n = 3 term in the default. Data result (epdep_v002): the n = 3 term as built widens the
-    cones by 2.7-3.5 %; with the optimal scale (0.2) the variance drops by 0.4 % at most. My advice: no n = 3 term
-    for the width; a jet-level test is not done. Tanner expects the term to help: his decision.
-13. Window exponent k: within-event variance (current, comparable to the pair-sum and independent-tower lines) or total
-    variance (adds the variance of the event mean)? The first depends on the mask of the run (EMCal tower (2, 44) masked from
-    run 54918 on: 0.544 to 0.539), the second does not and agrees with the pair sum within 0.003 and with the R dependence
-    of the Au+Au cones. My advice: total variance; the figure and the uncertainty of k then have to be redone.
-12. Does the zero-suppression energy difference change the layer-scale / ZS decision; the two plots suggested by
-    side-ue-physics (kappa4 kappa2 / kappa3^2 against R; O+O against Au+Au at equal raw cone E_T).
+9. O+O event plane: no sEPD calibration in this production.
+10. n = 3 term in the default: as built it widens the cones by 2.7-3.5 %; optimal scale 0.2 gains 0.4 % of the variance
+    at most. My advice: no. Tanner expects it to help: his decision.
+12. Zero-suppression energy difference against the layer-scale / ZS decision; the two side-ue-physics plots.
+14. `condor/EMBEDDED_DST_OUT` (top level, 98 G): keep or remove with the legacy cleanup?
+
+## Final definitions (2027-01-01; replace the O+O cone and all k numbers below)
+- O+O sigma rho [GeV], 0-10 to 70-80 %: R = 0.2 0.676, 0.626, 0.583, 0.544, 0.511, 0.485, 0.465, 0.450; R = 0.4 1.450, 1.341,
+  1.245, 1.159, 1.087, 1.028, 0.983, 0.948; R = 0.6 2.244 to 1.469; iterative R = 0.4 1.368 to 0.900. 0.2-0.6 % below all cones.
+- O+O s / kappa: 0.405 / 0.479, 0.846 / 0.572, 1.311 / 0.608; HIJING no pileup 0.368 / 0.477, 0.750 / 0.576, 1.128 / 0.618;
+  HIJING / data R = 0.4 0.903-0.890. O+O / Au+Au at equal cone energy 0.952 (0.25 GeV), 0.981 (1), 0.986-0.990 (1.3-2.8).
+- k, total variance (10 % classes): Au+Au 0.567, 0.570, 0.567, 0.562, 0.554, 0.545, 0.536, 0.529 (unc. 0.0006-0.0058), pair sum
+  within 0.003, HIJING 0.002-0.005 lower; O+O 0.550 to 0.537 (unc. 0.0004-0.0021), pair sum 0.547 to 0.530, HIJING 0.545 to
+  0.522. Iterative: Au+Au 0.564, 0.577, ... 0.514; O+O 0.531 to 0.520.
+- O+O skewness 0.58-0.61 (0-30 %), 0.33 at 70 %; kappa4/kappa3 2.61-2.76 GeV; neighbor coefficient in phi 0.053 (HIJING 0.050).
 
 ## Key results (corrected classes, 10 cones per event, |z| < 60 cm; default = rho method, with flow in Au+Au)
 - Extended sample, 1 % classes: neighbor scatter 0.1 %, z10 / z60 1.002-1.008 (Au+Au), 1.000 (O+O). sigma rho R = 0.4, Au+Au 0-1 %
