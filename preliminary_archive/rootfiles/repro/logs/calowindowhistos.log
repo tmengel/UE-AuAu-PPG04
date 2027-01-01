@@ -1,0 +1,22 @@
+
+Processing CaloWindowHistos_repro.C("/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/trees","/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/calowindowhistos_macro")...
+sPhenixStyle: Applying nominal settings.
+sPhenixStyle: ROOT6 mode
+Input file: /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/trees/feb10_basic.root
+Global plots: /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/calowindowhistos_macro/feb10_basic/global
+Calo plots: /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/calowindowhistos_macro/feb10_basic/calo_tower
+Calo window plots: /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/calowindowhistos_macro/feb10_basic/calo_window
+Background plots: /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/calowindowhistos_macro/feb10_basic/background_density
+Random cone plots: /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/calowindowhistos_macro/feb10_basic/random_cone
+ProcessGlobal: Begin
+Number of events: 1025145
+ProcessGlobal: End
+Warning in <TCanvas::Constructor>: Deleting canvas with same name: c2
+Warning in <TCanvas::Constructor>: Deleting canvas with same name: c2
+Warning in <TCanvas::Constructor>: Deleting canvas with same name: c2
+Warning in <TCanvas::Constructor>: Deleting canvas with same name: c2
+Warning in <TCanvas::Constructor>: Deleting canvas with same name: c2
+Warning in <TCanvas::Constructor>: Deleting canvas with same name: c2
+Warning in <TCanvas::Constructor>: Deleting canvas with same name: c2
+Processing HCAL geo Calowindows
+Processing HCAL geo Calowindows

@@ -1,0 +1,100 @@
+#ifdef __CLING__
+#pragma cling optimize(0)
+#endif
+void h2_rho_area_vs_x_cent8()
+{
+//=========Macro generated from canvas: c/c
+//=========  (Fri Jan  1 04:33:24 2027) by ROOT version 6.32.06
+   TCanvas *c = new TCanvas("c", "c",0,0,800,600);
+   gStyle->SetOptStat(0);
+   gStyle->SetOptTitle(0);
+   c->Range(-1.65,-4.9375,9.35,1.3125);
+   c->SetFillColor(0);
+   c->SetBorderMode(0);
+   c->SetBorderSize(2);
+   c->SetLogy();
+   c->SetTickx(1);
+   c->SetTicky(1);
+   c->SetLeftMargin(0.15);
+   c->SetTopMargin(0.05);
+   c->SetBottomMargin(0.15);
+   c->SetFrameBorderMode(0);
+   c->SetFrameBorderMode(0);
+   Double_t xAxis70[201] = {0, 0.75, 1.5, 2.25, 3, 3.75, 4.5, 5.25, 6, 6.75, 7.5, 8.25, 9, 9.75, 10.5, 11.25, 12, 12.75, 13.5, 14.25, 15, 15.75, 16.5, 17.25, 18, 18.75, 19.5, 20.25, 21, 21.75, 22.5, 23.25, 24, 24.75, 25.5, 26.25, 27, 27.75, 28.5, 29.25, 30, 30.75, 31.5, 32.25, 33, 33.75, 34.5, 35.25, 36, 36.75, 37.5, 38.25, 39, 39.75, 40.5, 41.25, 42, 42.75, 43.5, 44.25, 45, 45.75, 46.5, 47.25, 48, 48.75, 49.5, 50.25, 51, 51.75, 52.5, 53.25, 54, 54.75, 55.5, 56.25, 57, 57.75, 58.5, 59.25, 60, 60.75, 61.5, 62.25, 63, 63.75, 64.5, 65.25, 66, 66.75, 67.5, 68.25, 69, 69.75, 70.5, 71.25, 72, 72.75, 73.5, 74.25, 75, 75.75, 76.5, 77.25, 78, 78.75, 79.5, 80.25, 81, 81.75, 82.5, 83.25, 84, 84.75, 85.5, 86.25, 87, 87.75, 88.5, 89.25, 90, 90.75, 91.5, 92.25, 93, 93.75, 94.5, 95.25, 96, 96.75, 97.5, 98.25, 99, 99.75, 100.5, 101.25, 102, 102.75, 103.5, 104.25, 105, 105.75, 106.5, 107.25, 108, 108.75, 109.5, 110.25, 111, 111.75, 112.5, 113.25, 114, 114.75, 115.5, 116.25, 117, 117.75, 118.5, 119.25, 120, 120.75, 121.5, 122.25, 123, 123.75, 124.5, 125.25, 126, 126.75, 127.5, 128.25, 129, 129.75, 130.5, 131.25, 132, 132.75, 133.5, 134.25, 135, 135.75, 136.5, 137.25, 138, 138.75, 139.5, 140.25, 141, 141.75, 142.5, 143.25, 144, 144.75, 145.5, 146.25, 147, 147.75, 148.5, 149.25, 150}; 
+   
+   TH1D *h1_h2_rho_area_vs_x_8__54 = new TH1D("h1_h2_rho_area_vs_x_8__54","h2_rho_area_vs_x",200, xAxis70);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(1,2.711276e-05);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(2,0.06226898);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(3,0.3583313);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(4,0.321711);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(5,0.1520936);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(6,0.0634529);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(7,0.02692297);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(8,0.009860008);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(9,0.003605997);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(10,0.001211037);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(11,0.0003976538);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(12,4.518794e-05);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(13,5.422552e-05);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(14,9.037587e-06);
+   h1_h2_rho_area_vs_x_8__54->SetBinContent(16,9.037587e-06);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(1,1.565356e-05);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(2,0.0007501742);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(3,0.00179957);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(4,0.001705137);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(5,0.001172416);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(6,0.0007572722);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(7,0.0004932735);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(8,0.0002985141);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(9,0.0001805257);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(10,0.0001046176);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(11,5.994857e-05);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(12,2.020866e-05);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(13,2.213748e-05);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(14,9.037587e-06);
+   h1_h2_rho_area_vs_x_8__54->SetBinError(16,9.037587e-06);
+   h1_h2_rho_area_vs_x_8__54->SetMinimum(0.0001);
+   h1_h2_rho_area_vs_x_8__54->SetMaximum(10);
+   h1_h2_rho_area_vs_x_8__54->SetEntries(110649);
+   h1_h2_rho_area_vs_x_8__54->SetStats(0);
+   h1_h2_rho_area_vs_x_8__54->SetLineWidth(2);
+   h1_h2_rho_area_vs_x_8__54->SetMarkerStyle(20);
+   h1_h2_rho_area_vs_x_8__54->SetMarkerSize(1.2);
+   h1_h2_rho_area_vs_x_8__54->GetXaxis()->SetTitle("#rho_{A} [GeV]");
+   h1_h2_rho_area_vs_x_8__54->GetXaxis()->SetRange(1,11);
+   h1_h2_rho_area_vs_x_8__54->GetXaxis()->SetNdivisions(505);
+   h1_h2_rho_area_vs_x_8__54->GetXaxis()->SetLabelFont(42);
+   h1_h2_rho_area_vs_x_8__54->GetXaxis()->SetLabelSize(0.05);
+   h1_h2_rho_area_vs_x_8__54->GetXaxis()->SetTitleSize(0.05);
+   h1_h2_rho_area_vs_x_8__54->GetXaxis()->SetTitleOffset(1.4);
+   h1_h2_rho_area_vs_x_8__54->GetXaxis()->SetTitleFont(42);
+   h1_h2_rho_area_vs_x_8__54->GetYaxis()->SetTitle("Probability Density [a.u.]");
+   h1_h2_rho_area_vs_x_8__54->GetYaxis()->SetLabelFont(42);
+   h1_h2_rho_area_vs_x_8__54->GetYaxis()->SetLabelSize(0.05);
+   h1_h2_rho_area_vs_x_8__54->GetYaxis()->SetTitleSize(0.05);
+   h1_h2_rho_area_vs_x_8__54->GetYaxis()->SetTitleOffset(1.4);
+   h1_h2_rho_area_vs_x_8__54->GetYaxis()->SetTitleFont(42);
+   h1_h2_rho_area_vs_x_8__54->GetZaxis()->SetLabelFont(42);
+   h1_h2_rho_area_vs_x_8__54->GetZaxis()->SetLabelSize(0.05);
+   h1_h2_rho_area_vs_x_8__54->GetZaxis()->SetTitleSize(0.05);
+   h1_h2_rho_area_vs_x_8__54->GetZaxis()->SetTitleOffset(1);
+   h1_h2_rho_area_vs_x_8__54->GetZaxis()->SetTitleFont(42);
+   h1_h2_rho_area_vs_x_8__54->Draw("P");
+   TLatex *   tex = new TLatex(0.19,0.85,"#it{#bf{sPHENIX}} Internal");
+   tex->SetNDC();
+   tex->SetTextFont(42);
+   tex->SetLineWidth(2);
+   tex->Draw();
+      tex = new TLatex(0.19,0.8,"2024 Au+Au 200 GeV");
+   tex->SetNDC();
+   tex->SetTextFont(42);
+   tex->SetLineWidth(2);
+   tex->Draw();
+      tex = new TLatex(0.19,0.75,"80-0 %");
+   tex->SetNDC();
+   tex->SetTextFont(42);
+   tex->SetLineWidth(2);
+   tex->Draw();
+   c->Modified();
+   c->SetSelected(c);
+}

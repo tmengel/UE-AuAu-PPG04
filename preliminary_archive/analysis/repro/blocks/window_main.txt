@@ -1,0 +1,20 @@
+    const std::string input_file_basic = trees_dir + "/feb10_basic.root";
+    const std::string input_file_random = trees_dir + "/feb10_random.root";
+    const std::string input_file_embed = trees_dir + "/feb7_embed.root";
+    output_dir = MakeGetDir(out_dir);
+
+    std::cout << "PPG04 plots starting." << std::endl;
+    std::cout << "Output directory: " << output_dir << std::endl;
+    std::vector<std::string> infiles = {input_file_basic, input_file_random, input_file_embed};
+    std::cout << "Input files: " << std::endl;
+    for ( auto infile : infiles ) {
+        std::cout << infile << std::endl;
+    }
+
+    OVERRIDE = true;
+    auto window_file = ProcessWindowTree(input_file_basic, "window.root");
+
+    std::cout << "PPG04 creating plots finished." << std::endl;
+
+    WindowFits(window_file, "window");
+    WindowFitSys(window_file, "windowsys");

@@ -1,0 +1,13 @@
+Universe            = vanilla
+initialDir          = /sphenix/user/tmengel/UE-AuAu-PPG04/condor/scripts
+Executable          = $(initialDir)/runPPG04_2024.sh
+PeriodicHold        = (NumJobStarts>=1 && JobStatus == 1)
+concurrency_limits  = CONCURRENCY_LIMIT_DEFAULT:1000
+request_memory      = 10GB
+Priority            = 20
+condorDir           = /sphenix/user/tmengel/UE-AuAu-PPG04/condor
+Output              = $(condorDir)/logs/job-$(datatype)-$(calomanip)-$(prod)-$INT(jobnum,%05d)-$INT(Process,%05d).out
+Error               = $(condorDir)/logs/job-$(datatype)-$(calomanip)-$(prod)-$INT(jobnum,%05d)-$INT(Process,%05d).err
+Log                 = /tmp/condor-$(datatype)-$(calomanip)-$(prod)-$ENV(USER)-$INT(Process,%05d).log
+Arguments           = "$(jobnum) $(datatype) $(calomanip) $(prod)"
+Queue jobnum, datatype, calomanip, prod from $(condorDir)/args/data-job-args.list

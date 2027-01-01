@@ -1,0 +1,121 @@
+227c227
+< void PPG04_Plots_Window() {
+---
+> void PPG04_Plots_Window_repro( const std::string & trees_dir, const std::string & out_dir ) {
+241,245c241,244
+<     
+<     const std::string & input_file_basic = "/sphenix/user/tmengel/UE-AuAu-PPG04/rootfiles/NEW/feb10_basic.root";
+<     const std::string & input_file_random = "/sphenix/user/tmengel/UE-AuAu-PPG04/rootfiles/NEW/feb10_random.root";
+<     const std::string & input_file_embed = "/sphenix/user/tmengel/UE-AuAu-PPG04/rootfiles/FEB7/feb7_embed.root";
+<     output_dir = MakeGetDir("prelim/");
+---
+>     const std::string input_file_basic = trees_dir + "/feb10_basic.root";
+>     const std::string input_file_random = trees_dir + "/feb10_random.root";
+>     const std::string input_file_embed = trees_dir + "/feb7_embed.root";
+>     output_dir = MakeGetDir(out_dir);
+255,262c254
+<     OVERRIDE = false;
+<     // LoadNevents(input_file_basic);
+<     // auto global_file = ProcessGlobal(input_file_basic, "global.root");
+<     // auto rho_file = ProcessRhoTree(input_file_basic, "rho.root");
+<     // auto rho_file_random = ProcessRhoTree(input_file_random, "rho-random.root");
+<     // auto cone_file_basic = ProcessConeTree(input_file_basic, "basic.root");
+<     // auto cone_file_random = ProcessConeTree(input_file_random, "random.root");
+<     // auto poisson_file = ProcessPoisson(input_file_basic, "poisson.root");
+---
+>     OVERRIDE = true;
+264,267d255
+<     // auto mbd_window_file = ProcessWindowTreeMBD(input_file_basic, "windowMBD.root");
+<     // auto window_slice_file = ProcessWindowSlices(input_file_basic, "window-slices.root");
+<     // auto probe_file = ProcessProbeTree(input_file_basic, "probe.root");
+<     // auto embed_file = "/sphenix/user/tmengel/UE-AuAu-PPG04/offline/plots/Embed-Mar23/probes/embed/embed.root";
+271,274d258
+<     // GlobalPlots(global_file, "global");
+<     // RhoPlots(rho_file, "rho");
+<     // RhoPlots(rho_file_random, "rho/random");
+<     // MultCurves(embed_file, "mult_method");
+277,282d260
+<     // WindowFitsMBD(mbd_window_file, "windowMBD");
+<     // DeltaPlotsXcheck(cone_file_basic, cone_file_random, "deltaX");
+<     // DO_GAMMA = true;
+<     // DeltaPlots(cone_file_basic, cone_file_random, probe_file, embed_file, "delta-gamma");
+<     // DO_GAMMA = false;
+<     // DeltaPlots(cone_file_basic, cone_file_random, probe_file, embed_file, "delta");
+2810a2789,2790
+>         c->SaveAs(Form("%s/%s.png", outdir.c_str(), h1_names[i].c_str()));
+>         c->SaveAs(Form("%s/%s.C", outdir.c_str(), h1_names[i].c_str()));
+2877a2858,2859
+>         c->SaveAs(Form("%s/%s.png", outdir.c_str(), names[i].c_str()));
+>         c->SaveAs(Form("%s/%s.C", outdir.c_str(), names[i].c_str()));
+2936a2919,2920
+>         c->SaveAs(Form("%s/%s.png", outdir.c_str(), names[ihist].c_str()));
+>         c->SaveAs(Form("%s/%s.C", outdir.c_str(), names[ihist].c_str()));
+3076a3061,3062
+>     c->SaveAs(Form("%s/rho_comp.png", outdir.c_str()));
+>     c->SaveAs(Form("%s/rho_comp.C", outdir.c_str()));
+3231a3218,3219
+>     c->SaveAs(Form("%s/nsignal_curves.png", outdir.c_str()));
+>     c->SaveAs(Form("%s/nsignal_curves.C", outdir.c_str()));
+3418a3407,3408
+>     c->SaveAs(Form("%s/sigma_fits_sys.C", outdir.c_str()));
+>     c->SaveAs(Form("%s/sigma_fits_sys.png", outdir.c_str()));
+3599a3590,3591
+>         c->SaveAs(Form("%s/sigma_fit_cent%d.C", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/sigma_fit_cent%d.png", outdir.c_str(), i));
+3623a3616,3617
+>         c->SaveAs(Form("%s/avg_cent%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/avg_cent%d.C", outdir.c_str(), i));
+3649a3644,3645
+>         c->SaveAs(Form("%s/nwindows_cent%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/nwindows_cent%d.C", outdir.c_str(), i));
+3675a3672,3673
+>         c->SaveAs(Form("%s/avget2_cent%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/avget2_cent%d.C", outdir.c_str(), i));
+3723a3722,3723
+>     c->SaveAs(Form("%s/sigma_fits.C", outdir.c_str()));
+>     c->SaveAs(Form("%s/sigma_fits.png", outdir.c_str()));
+3897a3898,3899
+>         c->SaveAs(Form("%s/sigma_fit_cent%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/sigma_fit_cent%d.C", outdir.c_str(), i));
+3921a3924,3925
+>         c->SaveAs(Form("%s/avg_cent%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/avg_cent%d.C", outdir.c_str(), i));
+3947a3952,3953
+>         c->SaveAs(Form("%s/nwindows_cent%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/nwindows_cent%d.C", outdir.c_str(), i));
+3973a3980,3981
+>         c->SaveAs(Form("%s/avget2_cent%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/avget2_cent%d.C", outdir.c_str(), i));
+4006a4015,4016
+>     c->SaveAs(Form("%s/sigma_fits.png", outdir.c_str()));
+>     c->SaveAs(Form("%s/sigma_fits.C", outdir.c_str()));
+4465a4476,4477
+>         c->SaveAs(Form("%s/area_basic_%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/area_basic_%d.C", outdir.c_str(), i));
+4663a4676,4677
+>         c->SaveAs(Form("%s/mult_basic_%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/mult_basic_%d.C", outdir.c_str(), i));
+4858a4873,4874
+>         c->SaveAs(Form("%s/sub1_basic_%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/sub1_basic_%d.C", outdir.c_str(), i));
+4935a4952,4953
+>         c->SaveAs(Form("%s/area_mult_sub1_basic_%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/area_mult_sub1_basic_%d.C", outdir.c_str(), i));
+5008a5027,5028
+>         c->SaveAs(Form("%s/area_mult_sub1_random_%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/area_mult_sub1_random_%d.C", outdir.c_str(), i));
+5082a5103,5104
+>         c->SaveAs(Form("%s/area_mult_sub1_probe_%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/area_mult_sub1_probe_%d.C", outdir.c_str(), i));
+5155a5178,5179
+>         c->SaveAs(Form("%s/area_mult_sub1_embed_%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/area_mult_sub1_embed_%d.C", outdir.c_str(), i));
+5473a5498,5499
+>         c->SaveAs(Form("%s/area_basic_%d.png", outdir.c_str(), i));
+>         c->SaveAs(Form("%s/area_basic_%d.C", outdir.c_str(), i));
+5650a5677,5678
+>     //     c->SaveAs(Form("%s/mult_basic_%d.png", outdir.c_str(), i));
+>     //     c->SaveAs(Form("%s/mult_basic_%d.C", outdir.c_str(), i));
+5818a5847,5848
+>     //     c->SaveAs(Form("%s/sub1_basic_%d.png", outdir.c_str(), i));
+>     //     c->SaveAs(Form("%s/sub1_basic_%d.C", outdir.c_str(), i));

@@ -1,0 +1,31 @@
+12e88a7 2026-05-14 update
+eb660bf 2025-03-17 fixed embedding trees
+eb30359 2025-02-17 new plotting macros
+3c2ad5c 2025-02-10 trying different random towers
+157ffba 2025-02-07 helper scripts
+5ccc7c7 2025-02-07 setup
+1055ceb 2025-02-07 initial
+7e46d8c 2025-02-07 creating new branch
+b7cb431 2025-02-07 clean up single use scripts
+477577d 2025-02-07 makeing central macro
+f591cbc 2025-02-07 update macros
+28bf36e 2025-02-07 Calo macros
+301735a 2025-02-06 undo stupid plots
+e7723d3 2025-02-04 clean up
+20df988 2025-02-04 update ppg04 macro
+8a0fa74 2025-02-04 2024 macros
+565935a 2025-02-04 update ana writer
+486e015 2025-02-03 sys macro
+fbbcd67 2025-02-03 update
+1b75b14 2025-02-03 new macros for 2024 data
+82d356f 2025-01-30 add gitignore for filelists dir
+729dbf7 2025-01-30 scripts to gen filelists
+a924036 2025-01-30 PPG04 macro
+85b91d0 2025-01-30 removed neta nphi args in add_node
+08d58c0 2025-01-30 update to underlyingevent
+6f5ab49 2025-01-29 remove old macros
+937d989 2025-01-29 added leadjet cut
+e1d65cf 2025-01-29 update src
+a345a28 2024-12-03 eventselector module
+af5d7b0 2024-12-03 trying to remove smylinks
+5202889 2024-12-03 initial commit

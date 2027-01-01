@@ -1,0 +1,79 @@
+34c34
+< const float X_CENT_BINS[]= {0, 20, 40, 60, 80, 100};
+---
+> const float X_CENT_BINS[]= {0, 5, 10, 20, 30, 40, 50, 60, 70, 80};
+59c59
+< const float AREA_CONE = TMath::Pi()*0.2*0.2;
+---
+> const float AREA_CONE = TMath::Pi()*0.4*0.4;
+496c496
+< void Pois() 
+---
+> void Pois_repro( const std::string & trees_dir, const std::string & out_dir, const std::string & vn_file, const std::string & pois_in )
+510,513c510,511
+<     // const std::string & input_file = "/sphenix/user/tmengel/UE-AuAu-PPG04/rootfiles/NEW/feb10_basic.root";
+<     // const std::string & random_file = "/sphenix/user/tmengel/UE-AuAu-PPG04/rootfiles/NEW/feb10_random.root";
+<     const std::string & input_file = "/sphenix/user/tmengel/UE-AuAu-PPG04/rootfiles/APRIL15_R02/basic_r02.root";
+<     const std::string & random_file = "/sphenix/user/tmengel/UE-AuAu-PPG04/rootfiles/APRIL15_R02/random_r02.root";
+---
+>     const std::string input_file = trees_dir + "/feb10_basic.root";
+>     const std::string random_file = trees_dir + "/feb10_random.root";
+529c527
+<     ConfigureOutputDirs("RandomCones", "auaujets/");
+---
+>     ConfigureOutputDirs("RandomCones", out_dir + "/");
+539c537
+<     std::string pois_hist = "/sphenix/user/tmengel/UE-AuAu-PPG04/offline/plots/RandomCones/poisson.root";
+---
+>     std::string pois_hist = pois_in.empty() ? CalcPois(input_file, vn_file) : pois_in;
+847a846,847
+>     c->SaveAs((outdir+"/cone_res_vs_x_slices.C").c_str());
+>     c->SaveAs((outdir+"/cone_res_vs_x_slices.png").c_str());
+954a955,956
+>         c->SaveAs((outdir+"/cone_res_vs_x_slice_"+std::to_string(ibin)+".C").c_str());
+>         c->SaveAs((outdir+"/cone_res_vs_x_slice_"+std::to_string(ibin)+".png").c_str());
+995a998,999
+>     c->SaveAs((outdir+"/cone_res_vs_x.C").c_str());
+>     c->SaveAs((outdir+"/cone_res_vs_x.png").c_str());
+1190a1195,1196
+>     c->SaveAs((outdir+"/pois_debug.C").c_str());
+>     c->SaveAs((outdir+"/pois_debug.png").c_str());
+1291a1298,1299
+>         // c->SaveAs((outdir+"/sigma_et_vs_centrality.png").c_str());
+>         // c->SaveAs((outdir+"/sigma_et_vs_centrality.C").c_str());
+1299a1308,1309
+>         c->SaveAs((outdir+"/sigma_et_vs_centrality_"+labs_file[i]+".C").c_str());
+>         c->SaveAs((outdir+"/sigma_et_vs_centrality_"+labs_file[i]+".png").c_str());
+1327c1337
+<             graphs_basic[i]->GetYaxis()->SetRangeUser(0.0, 3.1);
+---
+>             graphs_basic[i]->GetYaxis()->SetRangeUser(0.0, 6.1);
+1341,1343c1351,1353
+<     // g_poission_basic->Draw("Lsame");
+<     // g_poission_v2_basic->Draw("Lsame");
+<     // g_poission_v3_basic->Draw("Lsame");
+---
+>     g_poission_basic->Draw("Lsame");
+>     g_poission_v2_basic->Draw("Lsame");
+>     g_poission_v3_basic->Draw("Lsame");
+1345,1346c1355,1356
+<     // leg2->AddEntry(g_poission_v2_basic, "#sigma_{P}#kern[0.05]{#oplus}#kern[0.05]{#sigma_{NS}(v_{2})}", "l");
+<     // leg2->AddEntry(g_poission_v3_basic, "#sigma_{P}#kern[0.05]{#oplus}#kern[0.05]{#sigma_{NS}(v_{2} + v_{3})}", "l");
+---
+>     leg2->AddEntry(g_poission_v2_basic, "#sigma_{P}#kern[0.05]{#oplus}#kern[0.05]{#sigma_{NS}(v_{2})}", "l");
+>     leg2->AddEntry(g_poission_v3_basic, "#sigma_{P}#kern[0.05]{#oplus}#kern[0.05]{#sigma_{NS}(v_{2} + v_{3})}", "l");
+1357a1368,1369
+>     c->SaveAs((outdir+"/sigma_et_vs_centrality.C").c_str());
+>     c->SaveAs((outdir+"/sigma_et_vs_centrality.png").c_str());
+1479a1492,1493
+>     c->SaveAs((outdir+"/sigma_et_vs_centrality_oversigma.C").c_str());
+>     c->SaveAs((outdir+"/sigma_et_vs_centrality_oversigma.png").c_str());
+1758a1773,1774
+>         c->SaveAs((outdir+"/sigma_et_vs_centrality_"+labs[i]+".C").c_str());
+>         c->SaveAs((outdir+"/sigma_et_vs_centrality_"+labs[i]+".png").c_str());
+1837a1854,1855
+>     c->SaveAs((outdir+"/sigma_et_vs_centrality_rx.png").c_str());
+>     c->SaveAs((outdir+"/sigma_et_vs_centrality_rx.C").c_str());
+1955a1974,1975
+>     c->SaveAs((outdir+"/sigma_et_vs_centrality_oversigma_rx.png").c_str());
+>     c->SaveAs((outdir+"/sigma_et_vs_centrality_oversigma_rx.C").c_str());

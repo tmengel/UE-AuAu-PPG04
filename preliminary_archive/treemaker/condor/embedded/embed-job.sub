@@ -1,0 +1,13 @@
+Universe            = vanilla
+initialDir          = /sphenix/user/tmengel/UE-AuAu-PPG04/condor/embedded/scripts
+Executable          = $(initialDir)/runEmbed.sh
+PeriodicHold        = (NumJobStarts>=1 && JobStatus == 1)
+concurrency_limits  = CONCURRENCY_LIMIT_DEFAULT:1000
+request_memory      = 40GB
+Priority            = 20
+condorDir           = /sphenix/user/tmengel/UE-AuAu-PPG04/condor/embedded
+Output              = $(condorDir)/logs/job-jet-$INT(Process,%05d).out
+Error               = $(condorDir)/logs/job-jet-$INT(Process,%05d).err
+Log                 = /tmp/condor-jet-jobs-$ENV(USER)-$INT(Process,%05d).log
+Arguments           = "$(jobnum) $(outputfile) $(infile1) $(infile2) $(infile3)"
+Queue jobnum, outputfile, infile1, infile2, infile3 from $(condorDir)/args/jet-embed-args.list

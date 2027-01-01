@@ -1,0 +1,52 @@
+void RunAll(const std::string & input_file, const std::string & plotting_dir) {
+   
+    IS_DATA= true;
+    DataType_Tag = IS_DATA ? "2024 Au+Au 200 GeV" : "HIJING MDC2";
+
+    // get base name of input file
+    std::string input_file_base = input_file;
+    size_t found = input_file.find_last_of("/");
+    if (found != std::string::npos) {
+        input_file_base = input_file.substr(found+1);
+    }
+    found = input_file_base.find_last_of(".");
+    if (found != std::string::npos) {
+        input_file_base = input_file_base.substr(0, found);
+    }
+
+    ConfigureOutputDirs(input_file_base, plotting_dir + "/");
+    std::cout << "Input file: " << input_file << std::endl;
+    std::cout << "Global plots: " << global_plots << std::endl;
+    std::cout << "Calo plots: " << calo_plots << std::endl;
+    std::cout << "Calo window plots: " << calo_window_plots << std::endl;
+    std::cout << "Background plots: " << bkgd_plots << std::endl;
+    std::cout << "Random cone plots: " << random_cone_plots << std::endl;
+    SetBins();
+
+    // repro: all passes of the macro on (the frozen state runs only the two calo-window passes)
+    ProcessGlobal(input_file);
+    ProcessBackgroundTree(input_file, true); // x-axis = cent
+    ProcessCaloWindowTree(input_file, true); // x-axis = cent
+    ProcessCaloWindowHistograms(input_file);
+
+    return ;
+   
+}
+
+void CaloWindowHistos_repro( const std::string & trees_dir, const std::string & out_dir, const std::string & tree_name = "feb10_basic.root" ) {
+
+    TH1::SetDefaultSumw2();
+    TH2::SetDefaultSumw2();
+    TH3::SetDefaultSumw2();
+    SetsPhenixStyle();
+    
+    gErrorIgnoreLevel = kWarning;
+    gStyle->SetOptStat(0);
+    gStyle->SetOptFit(0);
+    gStyle->SetOptTitle(0);
+    gStyle->SetPalette(kRainBow);
+
+    RunAll(trees_dir + "/" + tree_name, out_dir);
+    gSystem->Exit(0);
+
+}

@@ -1,0 +1,94 @@
+167c167
+< void RunAll(const std::string & input_file = "/sphenix/user/tmengel/UE-AuAu-PPG04/dsts/DATA/feb7_basic.root") {
+---
+> void RunAll(const std::string & input_file, const std::string & plotting_dir) {
+183,184c183
+<     
+<     ConfigureOutputDirs(input_file_base);
+---
+>     ConfigureOutputDirs(input_file_base, plotting_dir + "/");
+192,194d190
+<     
+<     // ProcessGlobal(input_file);
+< 
+196,204c192,196
+<     bool do_calo_window = false;
+<     bool do_background = true;
+<     bool do_random_cone = true;
+< 
+<     // if ( do_background ) {
+<         // ProcessBackgroundTree(input_file, true); // x-axis = cent
+<         // ProcessBackgroundTree(input_file, false); // x-axis = SUM_Et
+<     // }
+<     
+---
+>     // repro: all passes of the macro on (the frozen state runs only the two calo-window passes)
+>     ProcessGlobal(input_file);
+>     ProcessBackgroundTree(input_file, true); // x-axis = cent
+>     ProcessCaloWindowTree(input_file, true); // x-axis = cent
+>     ProcessCaloWindowHistograms(input_file);
+206,211d197
+<     // if ( do_calo_window ) {
+<         ProcessCaloWindowTree(input_file, true); // x-axis = cent
+<         // ProcessCaloWindowTree(input_file, false); // x-axis = SUM_Et
+<         ProcessCaloWindowHistograms(input_file);
+<     // }
+<     
+216,219c202
+< void CaloWindowHistos() {
+< 
+<     
+< 
+---
+> void CaloWindowHistos_repro( const std::string & trees_dir, const std::string & out_dir, const std::string & tree_name = "feb10_basic.root" ) {
+232,235c215
+<     // RunAll("/sphenix/user/tmengel/UE-AuAu-PPG04/rootfiles/FEB7/feb7_basic.root");
+<     // std::string basic_hist ="/sphenix/user/tmengel/UE-AuAu-PPG04/offline/plots/RandomCones/basic/cones.root";
+<     // std::string rand_hist = "/sphenix/user/tmengel/UE-AuAu-PPG04/offline/plots/RandomCones/random/cones.root";
+<     RunAll("/sphenix/user/tmengel/UE-AuAu-PPG04/rootfiles/NEW/feb10_basic.root");
+---
+>     RunAll(trees_dir + "/" + tree_name, out_dir);
+240d219
+< 
+468a448,449
+>         c->SaveAs((outdir_png+"/"+h2->GetTitle()+".pdf").c_str());
+>         c->SaveAs((outdir_png+"/"+h2->GetTitle()+".C").c_str());
+493a475,476
+>         c->SaveAs((outdir_png+"/"+h2->GetTitle()+".pdf").c_str());
+>         c->SaveAs((outdir_png+"/"+h2->GetTitle()+".C").c_str());
+519a503,504
+>         c->SaveAs((outdir_png+"/"+h1_titles[i]+".pdf").c_str());
+>         c->SaveAs((outdir_png+"/"+h1_titles[i]+".C").c_str());
+867a853,854
+>             c->SaveAs((outdir+"/"+h2->GetTitle()+".pdf").c_str());
+>             c->SaveAs((outdir+"/"+h2->GetTitle()+".C").c_str());
+889a877,878
+>             c->SaveAs((outdir+"/"+p2->GetTitle()+".pdf").c_str());
+>             c->SaveAs((outdir+"/"+p2->GetTitle()+".C").c_str());
+940a930,931
+>     c->SaveAs((outdir+"/p2_sigma_vs_SUM_Et.pdf").c_str());
+>     c->SaveAs((outdir+"/p2_sigma_vs_SUM_Et.C").c_str());
+982a974,975
+>         c->SaveAs((outdir+"/g_sigma_vs_towerarea_"+std::to_string(j)+".pdf").c_str());
+>         c->SaveAs((outdir+"/g_sigma_vs_towerarea_"+std::to_string(j)+".C").c_str());
+994a988,989
+>             c2->SaveAs((outdir+"/g_sigma_vs_towerarea_ratio_"+std::to_string(j)+".pdf").c_str());
+>             c2->SaveAs((outdir+"/g_sigma_vs_towerarea_ratio_"+std::to_string(j)+".C").c_str());
+1417a1413,1414
+>         c->SaveAs((outdir+"/"+h2->GetTitle()+".pdf").c_str());
+>         c->SaveAs((outdir+"/"+h2->GetTitle()+".C").c_str());
+1440a1438,1439
+>         c->SaveAs((outdir+"/"+h2_avgNcone_comp_sub1_vs_x[i]->GetTitle()+".pdf").c_str());
+>         c->SaveAs((outdir+"/"+h2_avgNcone_comp_sub1_vs_x[i]->GetTitle()+".C").c_str());
+1497a1497,1498
+>         c->SaveAs((outdir+"/"+h2->GetTitle()+".pdf").c_str());
+>         c->SaveAs((outdir+"/"+h2->GetTitle()+".C").c_str());
+1534a1536,1537
+>                 c->SaveAs((outdir+"/"+h2->GetTitle()+"_cent"+std::to_string(ibin)+".pdf").c_str());
+>                 c->SaveAs((outdir+"/"+h2->GetTitle()+"_cent"+std::to_string(ibin)+".C").c_str());
+1881a1885,1886
+>         c->SaveAs(Form("%s/%s_%dx%d.pdf", output_location.c_str(), pngbase.c_str(), window_dim.first, window_dim.second));
+>         c->SaveAs(Form("%s/%s_%dx%d.C", output_location.c_str(), pngbase.c_str(), window_dim.first, window_dim.second));
+2031a2037,2038
+>         c->SaveAs(Form("%s/%s_%dx%d.pdf", output_location.c_str(), pngbase.c_str(), window_dim.first, window_dim.second));
+>         c->SaveAs(Form("%s/%s_%dx%d.C", output_location.c_str(), pngbase.c_str(), window_dim.first, window_dim.second));

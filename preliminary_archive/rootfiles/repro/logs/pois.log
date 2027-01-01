@@ -1,0 +1,42 @@
+
+Processing Pois_repro.C("/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/trees","/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/pois_macro","/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/stored/vn.root","/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/stored/plots/RandomCones/poisson.root")...
+sPhenixStyle: Applying nominal settings.
+sPhenixStyle: ROOT6 mode
+RandomCone plots: /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/pois_macro/RandomCones/
+Processing 1025642 events
+done with slice 0
+done with slice 1
+done with slice 2
+done with slice 3
+done with slice 4
+done with slice 5
+done with slice 6
+done with slice 7
+done with slice 8
+Processing 1021323 events
+done with slice 0
+done with slice 1
+done with slice 2
+done with slice 3
+done with slice 4
+done with slice 5
+done with slice 6
+done with slice 7
+done with slice 8
+Opened files /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/pois_macro/RandomCones//basic/cones.root and /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/pois_macro/RandomCones//random/cones.root
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used

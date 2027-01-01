@@ -1,0 +1,133 @@
+
+Processing Pois_repro.C("/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/trees","/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/pois_macro_calcpois","/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/stored/vn.root","")...
+sPhenixStyle: Applying nominal settings.
+sPhenixStyle: ROOT6 mode
+RandomCone plots: /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/pois_macro_calcpois/RandomCones/
+Processing 1025642 events
+done with slice 0
+done with slice 1
+done with slice 2
+done with slice 3
+done with slice 4
+done with slice 5
+done with slice 6
+done with slice 7
+done with slice 8
+Processing 1021323 events
+done with slice 0
+done with slice 1
+done with slice 2
+done with slice 3
+done with slice 4
+done with slice 5
+done with slice 6
+done with slice 7
+done with slice 8
+Processing 1025642 events
+V2: 0.5 0
+V2: 1.5 5.39127
+V2: 2.5 5.33195
+V2: 3.5 5.27997
+V2: 4.5 5.2154
+V2: 5.5 5.13492
+V2: 6.5 5.06441
+V2: 7.5 4.9891
+V2: 8.5 4.92238
+V2: 9.5 4.85629
+V2: 10.5 4.78131
+V2: 11.5 4.71028
+V2: 12.5 4.63764
+V2: 13.5 4.56899
+V2: 14.5 4.49729
+V2: 15.5 4.41929
+V2: 16.5 4.34398
+V2: 17.5 4.27167
+V2: 18.5 4.19806
+V2: 19.5 4.12778
+V2: 20.5 4.0494
+V2: 21.5 3.97589
+V2: 22.5 3.89109
+V2: 23.5 3.82118
+V2: 24.5 3.74233
+V2: 25.5 3.66438
+V2: 26.5 3.58721
+V2: 27.5 3.51048
+V2: 28.5 3.43161
+V2: 29.5 3.35759
+V2: 30.5 3.28886
+V2: 31.5 3.21246
+V2: 32.5 3.14097
+V2: 33.5 3.06367
+V2: 34.5 2.99555
+V2: 35.5 2.92142
+V2: 36.5 2.85223
+V2: 37.5 2.77704
+V2: 38.5 2.7071
+V2: 39.5 2.64318
+V2: 40.5 2.5785
+V2: 41.5 2.51069
+V2: 42.5 2.44673
+V2: 43.5 2.39096
+V2: 44.5 2.32868
+V2: 45.5 2.2693
+V2: 46.5 2.21032
+V2: 47.5 2.15468
+V2: 48.5 2.10541
+V2: 49.5 2.05473
+V2: 50.5 2.00128
+V2: 51.5 1.95227
+V2: 52.5 1.90289
+V2: 53.5 1.85619
+V2: 54.5 1.81143
+V2: 55.5 1.77003
+V2: 56.5 1.72992
+V2: 57.5 1.68978
+V2: 58.5 1.64788
+V2: 59.5 1.61569
+V2: 60.5 1.57898
+V2: 61.5 1.54557
+V2: 62.5 1.51439
+V2: 63.5 1.48434
+V2: 64.5 1.45468
+V2: 65.5 1.42655
+V2: 66.5 1.40059
+V2: 67.5 1.37345
+V2: 68.5 1.34998
+V2: 69.5 1.32894
+V2: 70.5 1.30609
+V2: 71.5 1.28645
+V2: 72.5 1.26464
+V2: 73.5 1.24824
+V2: 74.5 1.23043
+V2: 75.5 1.216
+V2: 76.5 1.19998
+V2: 77.5 1.18563
+V2: 78.5 1.1729
+V2: 79.5 1.16023
+V2: 80.5 1.1462
+V2: 81.5 0
+V2: 82.5 0
+V2: 83.5 0
+V2: 84.5 0
+V2: 85.5 0
+V2: 86.5 0
+V2: 87.5 0
+V2: 88.5 0
+V2: 89.5 0
+Opened files /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/pois_macro_calcpois/RandomCones//basic/cones.root and /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/pois_macro_calcpois/RandomCones//random/cones.root
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used

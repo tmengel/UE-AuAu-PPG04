@@ -1,0 +1,179 @@
+
+Processing PPG04_Plots_Window_repro.C("/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/trees","/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/window_macro/")...
+sPhenixStyle: Applying nominal settings.
+sPhenixStyle: ROOT6 mode
+PPG04 plots starting.
+Output directory: /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/window_macro/
+Input files: 
+/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/trees/feb10_basic.root
+/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/trees/feb10_random.root
+/sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/trees/feb7_embed.root
+ProcessWindowTree: /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/window_macro/rootfiles/window.root
+ProcessWindowTree: Processing 1025642 events
+TEST
+ProcessWindowTree: Wrote to /sphenix/user/tmengel/UE-AuAu-PPG04/preliminary_archive/rootfiles/repro/window_macro/rootfiles/window.root
+PPG04 creating plots finished.
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ulast > fXmax, fXmax is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Cent: 0, Full Fit: k_fit = 0.565804 +/- 0.000137336, Chi2/ndf = 237.561, Tight Fit: k_fit = 0.568725 +/- 0.000164723, Chi2/ndf = 34.9103, Ratio = 1.00516, Systematic Error = -0.00292115, Average Fit: k_fit = 0.567265 +/- 0.000107232
+Cent: 1, Full Fit: k_fit = 0.566529 +/- 0.000101285, Chi2/ndf = 381.762, Tight Fit: k_fit = 0.569399 +/- 0.000121868, Chi2/ndf = 46.9531, Ratio = 1.00507, Systematic Error = -0.00286979, Average Fit: k_fit = 0.567964 +/- 7.92314e-05
+Cent: 2, Full Fit: k_fit = 0.568028 +/- 0.000103939, Chi2/ndf = 320.664, Tight Fit: k_fit = 0.570832 +/- 0.000125183, Chi2/ndf = 38.6906, Ratio = 1.00494, Systematic Error = -0.00280425, Average Fit: k_fit = 0.56943 +/- 8.13544e-05
+Cent: 3, Full Fit: k_fit = 0.569508 +/- 0.000107593, Chi2/ndf = 257.467, Tight Fit: k_fit = 0.572154 +/- 0.000129869, Chi2/ndf = 35.1478, Ratio = 1.00465, Systematic Error = -0.00264624, Average Fit: k_fit = 0.570831 +/- 8.43243e-05
+Cent: 4, Full Fit: k_fit = 0.571106 +/- 0.000109576, Chi2/ndf = 212.074, Tight Fit: k_fit = 0.57354 +/- 0.000132257, Chi2/ndf = 44.0489, Ratio = 1.00426, Systematic Error = -0.00243383, Average Fit: k_fit = 0.572323 +/- 8.58762e-05
+Cent: 5, Full Fit: k_fit = 0.572553 +/- 0.000112466, Chi2/ndf = 177.616, Tight Fit: k_fit = 0.574795 +/- 0.000136014, Chi2/ndf = 59.5529, Ratio = 1.00392, Systematic Error = -0.0022422, Average Fit: k_fit = 0.573674 +/- 8.82446e-05
+Cent: 6, Full Fit: k_fit = 0.573496 +/- 0.000115745, Chi2/ndf = 167.626, Tight Fit: k_fit = 0.575688 +/- 0.000140122, Chi2/ndf = 72.8317, Ratio = 1.00382, Systematic Error = -0.00219209, Average Fit: k_fit = 0.574592 +/- 9.08724e-05
+Cent: 7, Full Fit: k_fit = 0.574747 +/- 0.000117731, Chi2/ndf = 156.012, Tight Fit: k_fit = 0.576813 +/- 0.000143138, Chi2/ndf = 87.3479, Ratio = 1.00359, Systematic Error = -0.00206621, Average Fit: k_fit = 0.57578 +/- 9.26675e-05
+Cent: 8, Full Fit: k_fit = 0.574734 +/- 0.000119728, Chi2/ndf = 150.731, Tight Fit: k_fit = 0.576738 +/- 0.000145632, Chi2/ndf = 94.4171, Ratio = 1.00349, Systematic Error = -0.00200478, Average Fit: k_fit = 0.575736 +/- 9.42648e-05
+Cent: 9, Full Fit: k_fit = 0.575237 +/- 0.000122468, Chi2/ndf = 147.407, Tight Fit: k_fit = 0.577216 +/- 0.000149294, Chi2/ndf = 102.724, Ratio = 1.00344, Systematic Error = -0.00197849, Average Fit: k_fit = 0.576227 +/- 9.65494e-05
+Cent: 10, Full Fit: k_fit = 0.574929 +/- 0.00012566, Chi2/ndf = 137.707, Tight Fit: k_fit = 0.57688 +/- 0.000153647, Chi2/ndf = 98.5894, Ratio = 1.00339, Systematic Error = -0.00195152, Average Fit: k_fit = 0.575905 +/- 9.92446e-05
+Cent: 11, Full Fit: k_fit = 0.574377 +/- 0.000127761, Chi2/ndf = 123.961, Tight Fit: k_fit = 0.576268 +/- 0.000156278, Chi2/ndf = 86.2758, Ratio = 1.00329, Systematic Error = -0.00189056, Average Fit: k_fit = 0.575322 +/- 0.000100928
+Cent: 12, Full Fit: k_fit = 0.573721 +/- 0.000130178, Chi2/ndf = 120.365, Tight Fit: k_fit = 0.575652 +/- 0.000159683, Chi2/ndf = 80.7842, Ratio = 1.00337, Systematic Error = -0.00193135, Average Fit: k_fit = 0.574687 +/- 0.000103011
+Cent: 13, Full Fit: k_fit = 0.572941 +/- 0.000133005, Chi2/ndf = 115.535, Tight Fit: k_fit = 0.574915 +/- 0.000163435, Chi2/ndf = 73.5323, Ratio = 1.00345, Systematic Error = -0.00197407, Average Fit: k_fit = 0.573928 +/- 0.000105358
+Cent: 14, Full Fit: k_fit = 0.57189 +/- 0.000134067, Chi2/ndf = 115.567, Tight Fit: k_fit = 0.573957 +/- 0.000164799, Chi2/ndf = 63.3644, Ratio = 1.00361, Systematic Error = -0.00206705, Average Fit: k_fit = 0.572924 +/- 0.000106222
+Cent: 15, Full Fit: k_fit = 0.570608 +/- 0.000136372, Chi2/ndf = 112.107, Tight Fit: k_fit = 0.572786 +/- 0.000168303, Chi2/ndf = 51.0912, Ratio = 1.00382, Systematic Error = -0.00217846, Average Fit: k_fit = 0.571697 +/- 0.000108309
+Cent: 16, Full Fit: k_fit = 0.568578 +/- 0.000137212, Chi2/ndf = 117.365, Tight Fit: k_fit = 0.570934 +/- 0.000169566, Chi2/ndf = 37.1276, Ratio = 1.00414, Systematic Error = -0.0023563, Average Fit: k_fit = 0.569756 +/- 0.000109064
+Cent: 17, Full Fit: k_fit = 0.567225 +/- 0.000140284, Chi2/ndf = 117.222, Tight Fit: k_fit = 0.569707 +/- 0.000173953, Chi2/ndf = 28.2087, Ratio = 1.00438, Systematic Error = -0.00248194, Average Fit: k_fit = 0.568466 +/- 0.000111735
+Cent: 18, Full Fit: k_fit = 0.565383 +/- 0.000142515, Chi2/ndf = 128.223, Tight Fit: k_fit = 0.568093 +/- 0.000177019, Chi2/ndf = 22.4143, Ratio = 1.00479, Systematic Error = -0.00270997, Average Fit: k_fit = 0.566738 +/- 0.000113629
+Cent: 19, Full Fit: k_fit = 0.563947 +/- 0.000143668, Chi2/ndf = 124.599, Tight Fit: k_fit = 0.566662 +/- 0.000178956, Chi2/ndf = 18.6268, Ratio = 1.00481, Systematic Error = -0.00271512, Average Fit: k_fit = 0.565304 +/- 0.000114745
+Cent: 20, Full Fit: k_fit = 0.561282 +/- 0.000144481, Chi2/ndf = 150.073, Tight Fit: k_fit = 0.56433 +/- 0.000180235, Chi2/ndf = 13.0323, Ratio = 1.00543, Systematic Error = -0.00304809, Average Fit: k_fit = 0.562806 +/- 0.000115499
+Cent: 21, Full Fit: k_fit = 0.559219 +/- 0.000146833, Chi2/ndf = 156.444, Tight Fit: k_fit = 0.562414 +/- 0.000183773, Chi2/ndf = 12.7324, Ratio = 1.00571, Systematic Error = -0.00319508, Average Fit: k_fit = 0.560817 +/- 0.000117614
+Cent: 22, Full Fit: k_fit = 0.557341 +/- 0.000148673, Chi2/ndf = 165.356, Tight Fit: k_fit = 0.56068 +/- 0.000186537, Chi2/ndf = 12.3886, Ratio = 1.00599, Systematic Error = -0.00333955, Average Fit: k_fit = 0.55901 +/- 0.000119268
+Cent: 23, Full Fit: k_fit = 0.554951 +/- 0.000150138, Chi2/ndf = 176.413, Tight Fit: k_fit = 0.55842 +/- 0.000188671, Chi2/ndf = 14.9628, Ratio = 1.00625, Systematic Error = -0.00346912, Average Fit: k_fit = 0.556686 +/- 0.000120559
+Cent: 24, Full Fit: k_fit = 0.552722 +/- 0.000151768, Chi2/ndf = 196.931, Tight Fit: k_fit = 0.556435 +/- 0.00019118, Chi2/ndf = 20.0855, Ratio = 1.00672, Systematic Error = -0.00371334, Average Fit: k_fit = 0.554579 +/- 0.000122048
+Cent: 25, Full Fit: k_fit = 0.550533 +/- 0.000152853, Chi2/ndf = 214.01, Tight Fit: k_fit = 0.554438 +/- 0.000193043, Chi2/ndf = 24.0892, Ratio = 1.00709, Systematic Error = -0.00390419, Average Fit: k_fit = 0.552486 +/- 0.000123115
+Cent: 26, Full Fit: k_fit = 0.547891 +/- 0.00015328, Chi2/ndf = 237.09, Tight Fit: k_fit = 0.55201 +/- 0.00019394, Chi2/ndf = 33.3951, Ratio = 1.00752, Systematic Error = -0.00411907, Average Fit: k_fit = 0.549951 +/- 0.0001236
+Cent: 27, Full Fit: k_fit = 0.545753 +/- 0.000153839, Chi2/ndf = 272.642, Tight Fit: k_fit = 0.550216 +/- 0.000195137, Chi2/ndf = 42.08, Ratio = 1.00818, Systematic Error = -0.00446362, Average Fit: k_fit = 0.547984 +/- 0.000124243
+Cent: 28, Full Fit: k_fit = 0.543197 +/- 0.000155092, Chi2/ndf = 270.955, Tight Fit: k_fit = 0.547654 +/- 0.000197038, Chi2/ndf = 48.3164, Ratio = 1.00821, Systematic Error = -0.00445741, Average Fit: k_fit = 0.545426 +/- 0.000125377
+Cent: 29, Full Fit: k_fit = 0.540863 +/- 0.000155941, Chi2/ndf = 293.579, Tight Fit: k_fit = 0.545539 +/- 0.000198407, Chi2/ndf = 53.3687, Ratio = 1.00865, Systematic Error = -0.00467599, Average Fit: k_fit = 0.543201 +/- 0.000126178
+Cent: 30, Full Fit: k_fit = 0.538895 +/- 0.000155938, Chi2/ndf = 293.404, Tight Fit: k_fit = 0.543504 +/- 0.000198125, Chi2/ndf = 58.9541, Ratio = 1.00855, Systematic Error = -0.00460867, Average Fit: k_fit = 0.5412 +/- 0.000126066
+Cent: 31, Full Fit: k_fit = 0.536448 +/- 0.000155511, Chi2/ndf = 315.077, Tight Fit: k_fit = 0.541265 +/- 0.000198213, Chi2/ndf = 64.3232, Ratio = 1.00898, Systematic Error = -0.00481668, Average Fit: k_fit = 0.538856 +/- 0.000125968
+Cent: 32, Full Fit: k_fit = 0.534197 +/- 0.000155358, Chi2/ndf = 324.5, Tight Fit: k_fit = 0.539048 +/- 0.000198024, Chi2/ndf = 71.6181, Ratio = 1.00908, Systematic Error = -0.00485136, Average Fit: k_fit = 0.536622 +/- 0.000125847
+Cent: 33, Full Fit: k_fit = 0.532354 +/- 0.000155183, Chi2/ndf = 335.238, Tight Fit: k_fit = 0.537287 +/- 0.000197762, Chi2/ndf = 72.6064, Ratio = 1.00927, Systematic Error = -0.00493331, Average Fit: k_fit = 0.534821 +/- 0.00012569
+Cent: 34, Full Fit: k_fit = 0.530378 +/- 0.000153716, Chi2/ndf = 339.495, Tight Fit: k_fit = 0.535309 +/- 0.000196094, Chi2/ndf = 75.2137, Ratio = 1.0093, Systematic Error = -0.00493093, Average Fit: k_fit = 0.532844 +/- 0.000124581
+Cent: 35, Full Fit: k_fit = 0.527884 +/- 0.000151305, Chi2/ndf = 356.305, Tight Fit: k_fit = 0.532763 +/- 0.000192303, Chi2/ndf = 85.3261, Ratio = 1.00924, Systematic Error = -0.00487993, Average Fit: k_fit = 0.530324 +/- 0.000122346
+Cent: 36, Full Fit: k_fit = 0.525994 +/- 0.00014936, Chi2/ndf = 383.117, Tight Fit: k_fit = 0.531036 +/- 0.000190338, Chi2/ndf = 87.5826, Ratio = 1.00959, Systematic Error = -0.00504267, Average Fit: k_fit = 0.528515 +/- 0.000120972
+Cent: 37, Full Fit: k_fit = 0.524176 +/- 0.000146771, Chi2/ndf = 378.255, Tight Fit: k_fit = 0.528958 +/- 0.000185797, Chi2/ndf = 89.171, Ratio = 1.00912, Systematic Error = -0.00478217, Average Fit: k_fit = 0.526567 +/- 0.000118387
+Cent: 38, Full Fit: k_fit = 0.522674 +/- 0.0001444, Chi2/ndf = 382.353, Tight Fit: k_fit = 0.527353 +/- 0.000182341, Chi2/ndf = 91.0953, Ratio = 1.00895, Systematic Error = -0.00467868, Average Fit: k_fit = 0.525014 +/- 0.000116297
+Cent: 39, Full Fit: k_fit = 0.521149 +/- 0.000138646, Chi2/ndf = 404.919, Tight Fit: k_fit = 0.525753 +/- 0.000174783, Chi2/ndf = 95.5236, Ratio = 1.00883, Systematic Error = -0.00460389, Average Fit: k_fit = 0.523451 +/- 0.000111548
+Warning in <TCanvas::Constructor>: Deleting canvas with same name: c
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used
+Warning in <TAxis::TAxis::SetRangeUser>: ufirst < fXmin, fXmin is used

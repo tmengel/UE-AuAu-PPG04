@@ -1,0 +1,102 @@
+#ifdef __CLING__
+#pragma cling optimize(0)
+#endif
+void h2_towerbackground_vs_x_cent7()
+{
+//=========Macro generated from canvas: c/c
+//=========  (Fri Jan  1 04:44:10 2027) by ROOT version 6.32.06
+   TCanvas *c = new TCanvas("c", "c",0,0,800,600);
+   gStyle->SetOptStat(0);
+   gStyle->SetOptTitle(0);
+   c->Range(-0.026,-4.9375,0.1473333,1.3125);
+   c->SetFillColor(0);
+   c->SetBorderMode(0);
+   c->SetBorderSize(2);
+   c->SetLogy();
+   c->SetTickx(1);
+   c->SetTicky(1);
+   c->SetLeftMargin(0.15);
+   c->SetTopMargin(0.05);
+   c->SetBottomMargin(0.15);
+   c->SetFrameBorderMode(0);
+   c->SetFrameBorderMode(0);
+   Double_t xAxis69[201] = {0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.19, 0.2, 0.21, 0.22, 0.23, 0.24, 0.25, 0.26, 0.27, 0.28, 0.29, 0.3, 0.31, 0.32, 0.33, 0.34, 0.35, 0.36, 0.37, 0.38, 0.39, 0.4, 0.41, 0.42, 0.43, 0.44, 0.45, 0.46, 0.47, 0.48, 0.49, 0.5, 0.51, 0.52, 0.53, 0.54, 0.55, 0.56, 0.57, 0.58, 0.59, 0.6, 0.61, 0.62, 0.63, 0.64, 0.65, 0.66, 0.67, 0.68, 0.69, 0.7, 0.71, 0.72, 0.73, 0.74, 0.75, 0.76, 0.77, 0.78, 0.79, 0.8, 0.81, 0.82, 0.83, 0.84, 0.85, 0.86, 0.87, 0.88, 0.89, 0.9, 0.91, 0.92, 0.93, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99, 1, 1.01, 1.02, 1.03, 1.04, 1.05, 1.06, 1.07, 1.08, 1.09, 1.1, 1.11, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.2, 1.21, 1.22, 1.23, 1.24, 1.25, 1.26, 1.27, 1.28, 1.29, 1.3, 1.31, 1.32, 1.33, 1.34, 1.35, 1.36, 1.37, 1.38, 1.39, 1.4, 1.41, 1.42, 1.43, 1.44, 1.45, 1.46, 1.47, 1.48, 1.49, 1.5, 1.51, 1.52, 1.53, 1.54, 1.55, 1.56, 1.57, 1.58, 1.59, 1.6, 1.61, 1.62, 1.63, 1.64, 1.65, 1.66, 1.67, 1.68, 1.69, 1.7, 1.71, 1.72, 1.73, 1.74, 1.75, 1.76, 1.77, 1.78, 1.79, 1.8, 1.81, 1.82, 1.83, 1.84, 1.85, 1.86, 1.87, 1.88, 1.89, 1.9, 1.91, 1.92, 1.93, 1.94, 1.95, 1.96, 1.97, 1.98, 1.99, 2}; 
+   
+   TH1D *h1_h2_towerbackground_vs_x_7__53 = new TH1D("h1_h2_towerbackground_vs_x_7__53","h2_towerbackground_vs_x",200, xAxis69);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(0,2.692394e-05);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(1,0.003320619);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(2,0.03942562);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(3,0.1383262);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(4,0.2235405);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(5,0.2269419);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(6,0.1722145);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(7,0.1063496);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(8,0.05426969);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(9,0.02324433);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(10,0.00851694);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(11,0.002773166);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(12,0.0007897689);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(13,0.0002064169);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(14,7.179717e-05);
+   h1_h2_towerbackground_vs_x_7__53->SetBinContent(15,8.974647e-06);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(0,1.554454e-05);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(1,0.0001726308);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(2,0.000594837);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(3,0.001114194);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(4,0.001416403);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(5,0.001427138);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(6,0.001243207);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(7,0.0009769594);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(8,0.0006978906);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(9,0.0004567381);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(10,0.0002764716);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(11,0.0001577599);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(12,8.418965e-05);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(13,4.304089e-05);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(14,2.538413e-05);
+   h1_h2_towerbackground_vs_x_7__53->SetBinError(15,8.974647e-06);
+   h1_h2_towerbackground_vs_x_7__53->SetMinimum(0.0001);
+   h1_h2_towerbackground_vs_x_7__53->SetMaximum(10);
+   h1_h2_towerbackground_vs_x_7__53->SetEntries(111425);
+   h1_h2_towerbackground_vs_x_7__53->SetStats(0);
+   h1_h2_towerbackground_vs_x_7__53->SetLineWidth(2);
+   h1_h2_towerbackground_vs_x_7__53->SetMarkerStyle(20);
+   h1_h2_towerbackground_vs_x_7__53->SetMarkerSize(1.2);
+   h1_h2_towerbackground_vs_x_7__53->GetXaxis()->SetTitle("E_{T}^{Bkgd}(#eta, #phi) [GeV]");
+   h1_h2_towerbackground_vs_x_7__53->GetXaxis()->SetRange(1,13);
+   h1_h2_towerbackground_vs_x_7__53->GetXaxis()->SetNdivisions(505);
+   h1_h2_towerbackground_vs_x_7__53->GetXaxis()->SetLabelFont(42);
+   h1_h2_towerbackground_vs_x_7__53->GetXaxis()->SetLabelSize(0.05);
+   h1_h2_towerbackground_vs_x_7__53->GetXaxis()->SetTitleSize(0.05);
+   h1_h2_towerbackground_vs_x_7__53->GetXaxis()->SetTitleOffset(1.4);
+   h1_h2_towerbackground_vs_x_7__53->GetXaxis()->SetTitleFont(42);
+   h1_h2_towerbackground_vs_x_7__53->GetYaxis()->SetTitle("Probability Density [a.u.]");
+   h1_h2_towerbackground_vs_x_7__53->GetYaxis()->SetLabelFont(42);
+   h1_h2_towerbackground_vs_x_7__53->GetYaxis()->SetLabelSize(0.05);
+   h1_h2_towerbackground_vs_x_7__53->GetYaxis()->SetTitleSize(0.05);
+   h1_h2_towerbackground_vs_x_7__53->GetYaxis()->SetTitleOffset(1.4);
+   h1_h2_towerbackground_vs_x_7__53->GetYaxis()->SetTitleFont(42);
+   h1_h2_towerbackground_vs_x_7__53->GetZaxis()->SetLabelFont(42);
+   h1_h2_towerbackground_vs_x_7__53->GetZaxis()->SetLabelSize(0.05);
+   h1_h2_towerbackground_vs_x_7__53->GetZaxis()->SetTitleSize(0.05);
+   h1_h2_towerbackground_vs_x_7__53->GetZaxis()->SetTitleOffset(1);
+   h1_h2_towerbackground_vs_x_7__53->GetZaxis()->SetTitleFont(42);
+   h1_h2_towerbackground_vs_x_7__53->Draw("P");
+   TLatex *   tex = new TLatex(0.19,0.85,"#it{#bf{sPHENIX}} Internal");
+   tex->SetNDC();
+   tex->SetTextFont(42);
+   tex->SetLineWidth(2);
+   tex->Draw();
+      tex = new TLatex(0.19,0.8,"2024 Au+Au 200 GeV");
+   tex->SetNDC();
+   tex->SetTextFont(42);
+   tex->SetLineWidth(2);
+   tex->Draw();
+      tex = new TLatex(0.19,0.75,"70-80 %");
+   tex->SetNDC();
+   tex->SetTextFont(42);
+   tex->SetLineWidth(2);
+   tex->Draw();
+   c->Modified();
+   c->SetSelected(c);
+}

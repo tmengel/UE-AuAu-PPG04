@@ -1,0 +1,13 @@
+Universe           = vanilla
+initialDir         = /sphenix/user/tmengel/UE-AuAu-PPG04/condor
+Executable         = $(initialDir)/MergeOutput.sh
+PeriodicHold       = (NumJobStarts>=1 && JobStatus == 1)
+concurrency_limits = CONCURRENCY_LIMIT_DEFAULT:1000
+request_memory     = 2GB
+Priority           = 20
+condorDir          = $(initialDir)
+Output             = $(condorDir)/logs/condor-$(type)-$(mode)-$(prod)-$(tag)-filemerger-job-$INT(Process,%05d).out
+Error              = $(condorDir)/logs/condor-$(type)-$(mode)-$(prod)-$(tag)-filemerger-job-$INT(Process,%05d).out
+Log                = /tmp/condor-$(type)-$(mode)-$(prod)-$(tag)-filemerger-$ENV(USER)-$INT(Process).log
+Arguments          = $INT(Process) $(type) $(mode) $(prod) $(tag)
+Queue type, mode, prod, tag from merger_args.list
